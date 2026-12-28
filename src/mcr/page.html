@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search with several conditions</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1d2327; --soft: #5b666e; --line: #d9dee2; --paper: #fbfcfc;
+          --field: #fff; --accent: #0b6e69; --on-accent: #fff; --mark: #ffe9a8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6eaec; --soft: #a0abb2; --line: #38424a; --paper: #171b1e; --field: #1f2529;
+            --accent: #5cc4bd; --on-accent: #10201f; --mark: #6b5514; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+  h1 { font-size: 1.15rem; margin: 0 0 1rem; }
+  form { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; }
+  input, select, button { font: inherit; color: inherit; min-height: 2.75rem; padding: 0 .8rem;
+    border: 1px solid var(--line); border-radius: .4rem; background: var(--field); min-width: 0; }
+  button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { min-height: 1.55em; margin: .9rem 0 0; color: var(--soft); font-size: .9rem; }
+  ol { list-style: none; margin: .5rem 0 0; padding: 0; }
+  li { padding: 1.1rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 2.2rem 1fr; }
+  .rank { color: var(--soft); font-variant-numeric: tabular-nums; }
+  h2 { font-size: 1.02rem; margin: 0; overflow-wrap: anywhere; }
+  .place { color: var(--soft); font-size: .87rem; overflow-wrap: anywhere; }
+  .text { margin: .35rem 0 0; overflow-wrap: anywhere; }
+  mark { background: var(--mark); color: inherit; padding: 0 .12em; border-radius: .15em; }
+  .note { color: var(--soft); font-size: .87rem; margin-top: 2rem; }
+  #deeper { border-top: 1px solid var(--line); padding-top: 1.1rem; color: var(--soft); font-size: .9rem; }
+  #deeper button { margin-right: .6rem; }
+  @media (max-width: 34rem) { form { grid-template-columns: 1fr auto; } form input { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Search with several conditions</h1>
+  <form id="form">
+    <input id="words" type="search" aria-label="Search" placeholder="All conditions in one sentence" required autofocus>
+    <select id="collection" aria-label="Collection"></select>
+    <button>Search</button>
+  </form>
+  <p id="status" role="status"></p>
+  <ol id="results"></ol>
+  <p id="deeper" hidden><button type="button" id="deep">Search deeper</button>
+    Reads more documents and shows the best 100. Takes about 15 seconds.</p>
+  <p class="note" id="note" hidden>Marked words are the closest matches to the words of your search. Point at one to see which.
+    They are a hint: read the text to check that every condition holds.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let running = null;
+
+function element(tag, name, text) {
+  const made = document.createElement(tag);
+  if (name) made.className = name;
+  if (text !== undefined) made.textContent = text;
+  return made;
+}
+
+function show(results) {
+  $("results").replaceChildren(...results.map((result, i) => {
+    const row = element("li"), body = element("div"), text = element("p", "text");
+    for (const [piece, word] of result.pieces) {
+      const part = word ? element("mark", "", piece) : document.createTextNode(piece);
+      if (word) part.title = "closest to “" + word + "”";
+      text.append(part);
+    }
+    body.append(element("h2", "", result.title || result.place || "Untitled"));
+    const place = [result.file, result.title ? result.place : ""].filter(Boolean).join(", ");
+    if (place) body.append(element("div", "place", place));
+    body.append(text);
+    row.append(element("span", "rank", i + 1), body);
+    return row;
+  }));
+  $("note").hidden = !results.length;
+}
+
+function describe(step, deep) {
+  const after = " after " + step.seconds.toFixed(1) + " s.";
+  if (deep && step.last) return "Deeper list" + after;
+  if (deep) return step.name === "first" ? "Searching deeper …"
+                                         : "Searching deeper: " + step.name.match(/\d+/)[0] + " documents read …";
+  if (step.last) return step.results.length ? "Final list" + after : "Nothing found.";
+  return step.name === "first" ? "First list" + after + " Reading the best documents …"
+                               : "Better list" + after + " Reading more documents …";
+}
+
+// A deep search keeps the list on the page until the deeper one is finished.
+async function search(words, collection, deep = false) {
+  if (running) running.abort();
+  const own = running = new AbortController();
+  $("status").textContent = deep ? "Searching deeper …" : "Searching …";
+  $("deeper").hidden = true;
+  if (!deep) {
+    $("results").replaceChildren();
+    $("note").hidden = true;
+  }
+  try {
+    const asked = new URLSearchParams({ q: words, in: collection });
+    if (deep) asked.set("deep", "1");
+    const answer = await fetch("/search?" + asked, { signal: own.signal });
+    if (!answer.ok) throw new Error(await answer.text());
+    const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader();
+    let waiting = "", finished = false;
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (waiting + value).split("\n");
+      waiting = lines.pop();
+      for (const line of lines) {
+        const step = JSON.parse(line);
+        if (step.problem) throw new Error(step.problem);
+        if (!deep || step.last) show(step.results);
+        $("status").textContent = describe(step, deep);
+        finished = step.last;
+        if (step.last && step.more) {
+          $("deep").onclick = () => { $("status").scrollIntoView(); search(words, collection, true); };
+          $("deeper").hidden = false;
+        }
+      }
+    }
+    if (!finished) throw new Error("the search stopped early");
+  } catch (problem) {
+    if (own.signal.aborted) return;
+    $("status").textContent = "This search failed: " + problem.message;
+  }
+}
+
+$("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const words = $("words").value.trim(), collection = $("collection").value;
+  if (!words || !collection) return;
+  history.replaceState(null, "", "?" + new URLSearchParams({ q: words, in: collection }));
+  search(words, collection);
+});
+
+(async () => {
+  try {
+    const collections = await (await fetch("/collections")).json();
+    $("collection").replaceChildren(...collections.map(({ name, size }) => {
+      const option = element("option", "", name + " (" + size.toLocaleString("en") + ")");
+      option.value = name;
+      return option;
+    }));
+    if (!collections.length) $("status").textContent = "There are no collections yet. Add one with “mcr add”.";
+    const asked = new URLSearchParams(location.search);
+    if (collections.some(c => c.name === asked.get("in"))) $("collection").value = asked.get("in");
+    if (asked.get("q")) { $("words").value = asked.get("q"); $("form").requestSubmit(); }
+  } catch { $("status").textContent = "The search tool isn’t answering. Is “mcr serve” still running?"; }
+})();
+</script>
+</body>
+</html>

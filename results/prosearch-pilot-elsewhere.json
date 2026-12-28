@@ -1,0 +1,3577 @@
+{
+ "settings": {
+  "trained_search": "runs/full/models/part-final-rate-2e-05-check-2",
+  "trained_reranker": "runs/full/models/reranker-part-3-check-2",
+  "query_tokens": 128,
+  "per_type": 100,
+  "weight": 0.75,
+  "harm": 0.1,
+  "published": 0.474
+ },
+ "rules": {
+  "training on QUEST": "no difference shown",
+  "beats the best published result": true
+ },
+ "groups": {
+  "ALL": {
+   "queries": 20,
+   "recall@20": {
+    "keywords": [
+     0.8759178321678321,
+     0.7489947552447552,
+     0.975
+    ],
+    "plain": [
+     0.9687062937062937,
+     0.9215034965034965,
+     1.0
+    ],
+    "trained": [
+     0.9624562937062937,
+     0.9152534965034965,
+     1.0
+    ],
+    "plain-pair": [
+     0.9832167832167833,
+     0.9573426573426573,
+     1.0
+    ],
+    "trained-pair": [
+     0.987062937062937,
+     0.965034965034965,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.984659090909091,
+     0.9602272727272727,
+     1.0
+    ],
+    "trained reranker alone": [
+     0.990909090909091,
+     0.9727272727272727,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.003846153846153849,
+     0.0,
+     0.011538461538461548
+    ],
+    "trained minus plain": [
+     -0.00625,
+     -0.01875,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.014510489510489517,
+     0.0,
+     0.036713286713286726
+    ],
+    "trained-pair minus trained": [
+     0.024606643356643365,
+     0.0,
+     0.05489510489510491
+    ],
+    "trained-pair minus keywords": [
+     0.11114510489510492,
+     0.019318181818181825,
+     0.2336680506993005
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.00625,
+     0.0,
+     0.01875
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     0.9711538461538461,
+     0.9173076923076924,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.028846153846153844,
+     0.0,
+     0.08269230769230769
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     0.9711538461538461,
+     0.9173076923076924,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.028846153846153844,
+     0.0,
+     0.08269230769230769
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.7004164332623452,
+     0.5652369810219,
+     0.8230404576629733
+    ],
+    "plain": [
+     0.9112624323746449,
+     0.8445013888919893,
+     0.9654373747308931
+    ],
+    "trained": [
+     0.9189500177036486,
+     0.8590824190726031,
+     0.9676629033259749
+    ],
+    "plain-pair": [
+     0.9391323819803944,
+     0.8982684298656648,
+     0.9747631772752147
+    ],
+    "trained-pair": [
+     0.9752727402375381,
+     0.9541313526638427,
+     0.9920661260084757
+    ],
+    "plain reranker alone": [
+     0.9170144753557704,
+     0.8704086445078841,
+     0.9584989011548473
+    ],
+    "trained reranker alone": [
+     0.9731818056217619,
+     0.9494134209946773,
+     0.9919077229539651
+    ],
+    "trained-pair minus plain-pair": [
+     0.03614035825714386,
+     0.01129854707079848,
+     0.06555620920842986
+    ],
+    "trained minus plain": [
+     0.007687585329003899,
+     0.0013566215486801258,
+     0.017435810639326393
+    ],
+    "plain-pair minus plain": [
+     0.02786994960574961,
+     -0.028151634414505848,
+     0.08278962725485751
+    ],
+    "trained-pair minus trained": [
+     0.05632272253388958,
+     0.013320678341120074,
+     0.10739794104381965
+    ],
+    "trained-pair minus keywords": [
+     0.27485630697519303,
+     0.16246367109766727,
+     0.39912463544313576
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.056167330265991786,
+     0.025992523414753714,
+     0.0910902380405194
+    ]
+   }
+  },
+  "3 conditions": {
+   "queries": 8,
+   "recall@20": {
+    "keywords": [
+     0.8076923076923077,
+     0.5480769230769231,
+     1.0
+    ],
+    "plain": [
+     0.9615384615384616,
+     0.8846153846153846,
+     1.0
+    ],
+    "trained": [
+     0.9615384615384616,
+     0.8846153846153846,
+     1.0
+    ],
+    "plain-pair": [
+     0.9807692307692308,
+     0.9423076923076923,
+     1.0
+    ],
+    "trained-pair": [
+     0.9903846153846154,
+     0.9711538461538463,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.009615384615384623,
+     0.0,
+     0.02884615384615387
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.019230769230769232,
+     0.0,
+     0.057692307692307696
+    ],
+    "trained-pair minus trained": [
+     0.028846153846153855,
+     0.0,
+     0.08653846153846156
+    ],
+    "trained-pair minus keywords": [
+     0.1826923076923077,
+     0.0,
+     0.4326923076923077
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     0.9278846153846154,
+     0.8028846153846154,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.07211538461538461,
+     0.0,
+     0.1971153846153846
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     0.9278846153846154,
+     0.8028846153846154,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.07211538461538461,
+     0.0,
+     0.1971153846153846
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.6766094211461693,
+     0.4325365897426623,
+     0.8860772648371578
+    ],
+    "plain": [
+     0.9333380245874343,
+     0.8443409009947166,
+     0.991565136494353
+    ],
+    "trained": [
+     0.9344542116099437,
+     0.8455099086876321,
+     0.991565136494353
+    ],
+    "plain-pair": [
+     0.9426005472413093,
+     0.865957148145627,
+     0.991565136494353
+    ],
+    "trained-pair": [
+     0.9801653150211891,
+     0.9510010818883281,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9288360939532141,
+     0.8415663264049973,
+     0.9902233598745259
+    ],
+    "trained reranker alone": [
+     0.9758216995478411,
+     0.9274650986435234,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.037564767779879826,
+     0.0008431060828682224,
+     0.09413836416260901
+    ],
+    "trained minus plain": [
+     0.001116187022509374,
+     0.0,
+     0.003348561067528122
+    ],
+    "plain-pair minus plain": [
+     0.00926252265387488,
+     -0.1012101381977606,
+     0.11075030792173444
+    ],
+    "trained-pair minus trained": [
+     0.04571110341124533,
+     -0.013234977058135644,
+     0.12509074044536472
+    ],
+    "trained-pair minus keywords": [
+     0.30355589387501974,
+     0.1122558692486766,
+     0.5261100595817787
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.04698560559462708,
+     0.009776640125474106,
+     0.09397121118925417
+    ]
+   }
+  },
+  "4 conditions": {
+   "queries": 9,
+   "recall@20": {
+    "keywords": [
+     0.9507575757575757,
+     0.880050505050505,
+     1.0
+    ],
+    "plain": [
+     0.9646464646464646,
+     0.8939393939393939,
+     1.0
+    ],
+    "trained": [
+     0.9646464646464646,
+     0.8939393939393939,
+     1.0
+    ],
+    "plain-pair": [
+     0.9797979797979798,
+     0.9393939393939394,
+     1.0
+    ],
+    "trained-pair": [
+     0.9797979797979798,
+     0.9393939393939394,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9659090909090909,
+     0.9179292929292929,
+     1.0
+    ],
+    "trained reranker alone": [
+     0.9797979797979798,
+     0.9393939393939394,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.015151515151515162,
+     0.0,
+     0.04545454545454549
+    ],
+    "trained-pair minus trained": [
+     0.015151515151515162,
+     0.0,
+     0.04545454545454549
+    ],
+    "trained-pair minus keywords": [
+     0.02904040404040405,
+     0.0,
+     0.07196969696969699
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.013888888888888888,
+     0.0,
+     0.041666666666666664
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.7536248035944456,
+     0.5361036819910955,
+     0.927032989792458
+    ],
+    "plain": [
+     0.9098864866163279,
+     0.7959660834004809,
+     1.0
+    ],
+    "trained": [
+     0.92115113516478,
+     0.8279948744749621,
+     1.0
+    ],
+    "plain-pair": [
+     0.9402259602710301,
+     0.8795529514464673,
+     1.0
+    ],
+    "trained-pair": [
+     0.9726924770259578,
+     0.9360167058012618,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9220544119181378,
+     0.8525817237285371,
+     0.9800822376989389
+    ],
+    "trained reranker alone": [
+     0.9768147701636806,
+     0.9507486623992764,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.03246651675492772,
+     0.0,
+     0.07494125235273899
+    ],
+    "trained minus plain": [
+     0.011264648548452019,
+     0.0,
+     0.03059809285176709
+    ],
+    "plain-pair minus plain": [
+     0.030339473654702315,
+     -0.029156683891631507,
+     0.10031109964975243
+    ],
+    "trained-pair minus trained": [
+     0.051541341861178015,
+     0.0,
+     0.12498829366269582
+    ],
+    "trained-pair minus keywords": [
+     0.21906767343151232,
+     0.05677469641749064,
+     0.4128714510903164
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.054760358245542845,
+     0.0066133195156654985,
+     0.11770996923551039
+    ]
+   }
+  },
+  "5 conditions": {
+   "queries": 3,
+   "recall@20": {
+    "keywords": [
+     0.8333333333333334,
+     0.5,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.9583333333333334,
+     0.875,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     -0.041666666666666664,
+     -0.125,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.041666666666666664,
+     0.0,
+     0.125
+    ],
+    "trained-pair minus keywords": [
+     0.16666666666666666,
+     0.0,
+     0.5
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.6042766879091803,
+     0.5135312443624667,
+     0.6819258474835787
+    ],
+    "plain": [
+     0.8565220237488237,
+     0.6836127878533236,
+     0.9838048780283076
+    ],
+    "trained": [
+     0.8710021482368019,
+     0.7100281367210132,
+     0.9930783166417602
+    ],
+    "plain-pair": [
+     0.9266032064127144,
+     0.8927537907700455,
+     0.9930783166417602
+    ],
+    "trained-pair": [
+     0.969966663782544,
+     0.9098999913476323,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.8703703494088177,
+     0.8141829732638892,
+     0.904717229487075
+    ],
+    "trained reranker alone": [
+     0.9552431948597956,
+     0.9098999913476323,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.04336345736982972,
+     0.0069216833582398385,
+     0.10724620922995443
+    ],
+    "trained minus plain": [
+     0.014480124487978271,
+     0.007751585982792686,
+     0.026415348867689592
+    ],
+    "plain-pair minus plain": [
+     0.07008118266389078,
+     -0.0081708935385022,
+     0.209141002916722
+    ],
+    "trained-pair minus trained": [
+     0.09896451554574222,
+     0.0,
+     0.28997186327898683
+    ],
+    "trained-pair minus keywords": [
+     0.36568997587336377,
+     0.22797414386405368,
+     0.48646875563753333
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0848728454509778,
+     0.05111236374467931,
+     0.10778915452451099
+    ]
+   }
+  },
+  "ask": {
+   "queries": 9,
+   "recall@20": {
+    "keywords": [
+     0.9305555555555556,
+     0.8194444444444444,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.9861111111111112,
+     0.9583333333333334,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9861111111111112,
+     0.9583333333333334,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     -0.013888888888888888,
+     -0.041666666666666664,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.013888888888888888,
+     0.0,
+     0.041666666666666664
+    ],
+    "trained-pair minus keywords": [
+     0.06944444444444445,
+     0.0,
+     0.18055555555555555
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.013888888888888888,
+     0.0,
+     0.041666666666666664
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.7537883337267027,
+     0.592705301534362,
+     0.9011209993229525
+    ],
+    "plain": [
+     0.8938078059307482,
+     0.7775993994610074,
+     0.9850046871010719
+    ],
+    "trained": [
+     0.9072708541769039,
+     0.8073290374053336,
+     0.9850046871010719
+    ],
+    "plain-pair": [
+     0.9292561181626853,
+     0.8779261382448293,
+     0.9763034780662648
+    ],
+    "trained-pair": [
+     0.9806206396768609,
+     0.9525158949248989,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9238509980184806,
+     0.8782000217633829,
+     0.9677660230465077
+    ],
+    "trained reranker alone": [
+     0.9749708500227735,
+     0.949746233921561,
+     0.9950921770257506
+    ],
+    "trained-pair minus plain-pair": [
+     0.05136452151417555,
+     0.015454574252504912,
+     0.08951959429855474
+    ],
+    "trained minus plain": [
+     0.013463048246155566,
+     0.0008612873314214095,
+     0.03279649254947064
+    ],
+    "plain-pair minus plain": [
+     0.03544831223193696,
+     -0.03097243801129866,
+     0.11078656809846871
+    ],
+    "trained-pair minus trained": [
+     0.07334978549995694,
+     0.0,
+     0.1639233540208733
+    ],
+    "trained-pair minus keywords": [
+     0.22683230595015808,
+     0.08939852946566747,
+     0.3785514569963814
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.05111985200429314,
+     0.022895090575937763,
+     0.0803068950691632
+    ]
+   }
+  },
+  "cell_culture": {
+   "queries": 2,
+   "recall@20": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.8693487508469246,
+     0.8318724637288826,
+     0.9068250379649666
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.1306512491530754,
+     0.09317496203503339,
+     0.16812753627111743
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "electrochemistry": {
+   "queries": 3,
+   "recall@20": {
+    "keywords": [
+     0.3811188811188811,
+     0.0,
+     0.6818181818181818
+    ],
+    "plain": [
+     0.7913752913752914,
+     0.6818181818181818,
+     1.0
+    ],
+    "trained": [
+     0.7913752913752914,
+     0.6818181818181818,
+     1.0
+    ],
+    "plain-pair": [
+     0.888111888111888,
+     0.8181818181818182,
+     1.0
+    ],
+    "trained-pair": [
+     0.9137529137529138,
+     0.8181818181818182,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9393939393939394,
+     0.8181818181818182,
+     1.0
+    ],
+    "trained reranker alone": [
+     0.9393939393939394,
+     0.8181818181818182,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.02564102564102566,
+     0.0,
+     0.07692307692307698
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.09673659673659678,
+     0.0,
+     0.15384615384615385
+    ],
+    "trained-pair minus trained": [
+     0.12237762237762244,
+     0.0,
+     0.23076923076923084
+    ],
+    "trained-pair minus keywords": [
+     0.5326340326340326,
+     0.13636363636363646,
+     1.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     0.8076923076923078,
+     0.5,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.1923076923076923,
+     0.0,
+     0.5
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     0.8076923076923078,
+     0.5,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.1923076923076923,
+     0.0,
+     0.5
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.4394465163197907,
+     0.0,
+     0.9266360779006403
+    ],
+    "plain": [
+     0.8381159255524709,
+     0.6442227883107536,
+     1.0
+    ],
+    "trained": [
+     0.8381159255524709,
+     0.6442227883107536,
+     1.0
+    ],
+    "plain-pair": [
+     0.8694277619918834,
+     0.6934264036172708,
+     1.0000000000000002
+    ],
+    "trained-pair": [
+     0.9471075067231709,
+     0.9197207891481876,
+     1.0000000000000002
+    ],
+    "plain reranker alone": [
+     0.8118459835100488,
+     0.6509209298071326,
+     0.9266360779006403
+    ],
+    "trained reranker alone": [
+     0.9071434929137029,
+     0.8065735963827293,
+     1.0000000000000002
+    ],
+    "trained-pair minus plain-pair": [
+     0.07767974473128751,
+     0.0,
+     0.22629438553091674
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.03131183643941238,
+     -0.3065735963827292,
+     0.2706340940476255
+    ],
+    "trained-pair minus trained": [
+     0.10899158117069989,
+     -0.08027921085181244,
+     0.2773789427105713
+    ],
+    "trained-pair minus keywords": [
+     0.5076609904033802,
+     0.07336392209936005,
+     0.9197207891481876
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.09529750940365427,
+     -0.011779195542261034,
+     0.15565266657559673
+    ]
+   }
+  },
+  "excludes something": {
+   "queries": 4,
+   "recall@20": {
+    "keywords": [
+     0.96875,
+     0.90625,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.96875,
+     0.90625,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.03125,
+     0.0,
+     0.09375
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.03125,
+     0.0,
+     0.09375
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.7746671728327237,
+     0.4916319558337328,
+     0.9610636585709882
+    ],
+    "plain": [
+     0.8646272650396427,
+     0.6444909761528101,
+     1.0
+    ],
+    "trained": [
+     0.8863773898808722,
+     0.7097413506764986,
+     1.0
+    ],
+    "plain-pair": [
+     0.8941434402169459,
+     0.8145735828076821,
+     0.9671987306219145
+    ],
+    "trained-pair": [
+     0.9789214414360285,
+     0.9367643243080856,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9070726989815477,
+     0.8532519584649919,
+     0.9671987306219145
+    ],
+    "trained reranker alone": [
+     0.977252016406394,
+     0.9317560492191821,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.08477800121908266,
+     0.032801269378085446,
+     0.13581654841557728
+    ],
+    "trained minus plain": [
+     0.021750124841229457,
+     0.0,
+     0.06525037452368837
+    ],
+    "plain-pair minus plain": [
+     0.029516175177303206,
+     -0.09840380813425634,
+     0.18695233366616595
+    ],
+    "trained-pair minus trained": [
+     0.09254405155515641,
+     0.0,
+     0.22702297363158716
+    ],
+    "trained-pair minus keywords": [
+     0.2042542686033049,
+     0.03893634142901181,
+     0.4451323684743529
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.07017931742484629,
+     0.019553280250948213,
+     0.11622857593006897
+    ]
+   }
+  },
+  "find": {
+   "queries": 11,
+   "recall@20": {
+    "keywords": [
+     0.8312142403051493,
+     0.6223776223776224,
+     1.0
+    ],
+    "plain": [
+     0.9431023521932612,
+     0.8582326764144945,
+     1.0
+    ],
+    "trained": [
+     0.9431023521932612,
+     0.8582326764144945,
+     1.0
+    ],
+    "plain-pair": [
+     0.9694850603941514,
+     0.9249841068022886,
+     1.0
+    ],
+    "trained-pair": [
+     0.9764780673871584,
+     0.936427209154482,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9834710743801653,
+     0.9504132231404959,
+     1.0
+    ],
+    "trained reranker alone": [
+     0.9834710743801653,
+     0.9504132231404959,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.006993006993006998,
+     0.0,
+     0.020979020979020994
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.026382708200890028,
+     0.0,
+     0.0651621106166561
+    ],
+    "trained-pair minus trained": [
+     0.03337571519389703,
+     0.0,
+     0.08391608391608395
+    ],
+    "trained-pair minus keywords": [
+     0.1452638270820089,
+     0.0,
+     0.35187539732994283
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     0.9475524475524476,
+     0.8566433566433567,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.05244755244755244,
+     0.0,
+     0.14335664335664336
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     0.9475524475524476,
+     0.8566433566433567,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.05244755244755244,
+     0.0,
+     0.14335664335664336
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.6567485147005984,
+     0.4573280977175935,
+     0.8463932618904276
+    ],
+    "plain": [
+     0.9255434903741965,
+     0.8523254008312052,
+     0.9852486131275704
+    ],
+    "trained": [
+     0.9285056969528038,
+     0.8556527058489224,
+     0.986934692875471
+    ],
+    "plain-pair": [
+     0.9472129614676109,
+     0.8832946507185849,
+     0.9987415121166837
+    ],
+    "trained-pair": [
+     0.9708971861508199,
+     0.934667256939942,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9114209568135528,
+     0.8333975609713108,
+     0.9768620910251609
+    ],
+    "trained reranker alone": [
+     0.9717180420209343,
+     0.9317667776240861,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.023684224683208844,
+     0.0006292439416581672,
+     0.06544182647637059
+    ],
+    "trained minus plain": [
+     0.002962206578607079,
+     0.0,
+     0.006240563592577761
+    ],
+    "plain-pair minus plain": [
+     0.021669471093414508,
+     -0.05966661784988513,
+     0.0973935163266975
+    ],
+    "trained-pair minus trained": [
+     0.042391489198016274,
+     -0.005430676143631786,
+     0.10210787439638248
+    ],
+    "trained-pair minus keywords": [
+     0.3141486714502216,
+     0.1431829467363507,
+     0.4966502658540745
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.06029708520738158,
+     0.01093773454080124,
+     0.116125378933926
+    ]
+   }
+  },
+  "immunotechnology": {
+   "queries": 4,
+   "recall@20": {
+    "keywords": [
+     0.84375,
+     0.625,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     0.96875,
+     0.90625,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.96875,
+     0.90625,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     -0.03125,
+     -0.09375,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.03125,
+     0.0,
+     0.09375
+    ],
+    "trained-pair minus keywords": [
+     0.15625,
+     0.0,
+     0.375
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.03125,
+     0.0,
+     0.09375
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.46952350921275476,
+     0.3413184725024869,
+     0.5977285459230226
+    ],
+    "plain": [
+     0.7261536461046136,
+     0.5927073319019462,
+     0.8475145009869607
+    ],
+    "trained": [
+     0.7600408390512512,
+     0.6615083021448389,
+     0.8599320276909775
+    ],
+    "plain-pair": [
+     0.844992505636999,
+     0.7966193599758065,
+     0.8933656512981916
+    ],
+    "trained-pair": [
+     0.9160330711453132,
+     0.8578313370531583,
+     0.977474997836908
+    ],
+    "plain reranker alone": [
+     0.813622731534184,
+     0.7328385453181657,
+     0.8820836654312787
+    ],
+    "trained reranker alone": [
+     0.935551408423533,
+     0.9094540284866042,
+     0.9616487883604619
+    ],
+    "trained-pair minus plain-pair": [
+     0.07104056550831425,
+     0.018244016742244906,
+     0.1238371142743836
+    ],
+    "trained minus plain": [
+     0.03388719294663761,
+     0.011066461776971515,
+     0.06884570891647596
+    ],
+    "plain-pair minus plain": [
+     0.1188388595323854,
+     0.008472328495632508,
+     0.2292053905691383
+    ],
+    "trained-pair minus trained": [
+     0.15599223209406204,
+     0.0156498834609059,
+     0.2963345807272182
+    ],
+    "trained-pair minus keywords": [
+     0.4465095619325584,
+     0.2961252311341823,
+     0.5498798303724423
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.12192867688934914,
+     0.061205717463964915,
+     0.22001445870510533
+    ]
+   }
+  },
+  "inorganic_materials": {
+   "queries": 4,
+   "recall@20": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.8556225780795519,
+     0.6174769152725379,
+     1.0
+    ],
+    "plain": [
+     0.9831302729887059,
+     0.949390818966118,
+     1.0
+    ],
+    "trained": [
+     0.9831302729887059,
+     0.949390818966118,
+     1.0
+    ],
+    "plain-pair": [
+     0.9831302729887059,
+     0.949390818966118,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9804467197490518,
+     0.9413401592471553,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.016869727011294022,
+     0.0,
+     0.05060918103388207
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.016869727011294022,
+     0.0,
+     0.05060918103388207
+    ],
+    "trained-pair minus keywords": [
+     0.14437742192044806,
+     0.0,
+     0.3825230847274621
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.019553280250948213,
+     0.0,
+     0.05865984075284464
+    ]
+   }
+  },
+  "organic_synthesis": {
+   "queries": 6,
+   "recall@20": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     0.7751178775707429,
+     0.5358231554703097,
+     0.9594025578751141
+    ],
+    "plain": [
+     0.9789608657437009,
+     0.9422809712216665,
+     1.0
+    ],
+    "trained": [
+     0.9819946882092886,
+     0.9482912924139462,
+     1.0
+    ],
+    "plain-pair": [
+     0.9769788731882364,
+     0.9332438473507891,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     0.9547456252420528,
+     0.9094912504841055,
+     0.9945779972481948
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.023021126811763604,
+     0.0,
+     0.06675615264921086
+    ],
+    "trained minus plain": [
+     0.003033822465587921,
+     0.0,
+     0.006124968670072099
+    ],
+    "plain-pair minus plain": [
+     -0.0019819925554644215,
+     -0.06405696565392881,
+     0.05501984178305136
+    ],
+    "trained-pair minus trained": [
+     0.01800531179071126,
+     0.0,
+     0.05170870758605384
+    ],
+    "trained-pair minus keywords": [
+     0.22488212242925718,
+     0.040597442124885884,
+     0.4641768445296903
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.04525437475794725,
+     0.005422002751805118,
+     0.0905087495158945
+    ]
+   }
+  },
+  "polymer_materials": {
+   "queries": 1,
+   "recall@20": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@50": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "recall@100": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nDCG@10": {
+    "keywords": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "plain reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained reranker alone": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "trained-pair minus plain-pair": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plain-pair minus plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus trained": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained-pair minus keywords": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trained reranker alone minus plain reranker alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "nDCG@10, average of the fields": {
+   "keywords": [
+    0.7348432053382942,
+    0.645116494957078,
+    0.823468608115462
+   ],
+   "plain": [
+    0.9210601183982486,
+    0.8840780823627928,
+    0.9556376270453957
+   ],
+   "trained": [
+    0.9272136209669527,
+    0.8926943076511906,
+    0.9593474053761819
+   ],
+   "plain-pair": [
+    0.9457549023009708,
+    0.9178195208207198,
+    0.9698754632327697
+   ],
+   "trained-pair": [
+    0.9771900963114141,
+    0.9660029121317093,
+    0.9886183544243053
+   ],
+   "plain reranker alone": [
+    0.9267768433392228,
+    0.8992719676870018,
+    0.9517300707204169
+   ],
+   "trained reranker alone": [
+    0.973782483556206,
+    0.9584867981905756,
+    0.9892585680705889
+   ]
+  }
+ }
+}

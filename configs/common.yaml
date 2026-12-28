@@ -1,0 +1,130 @@
+# Settings shared by the pilot and the full run.
+seed: 0
+depth: 1000            # results kept per query
+quest_dir: data/quest
+docs_per_block: 5000   # finished blocks are kept, so a stopped run can continue
+search_block: 100000   # vectors compared at a time
+
+models:
+  main:
+    name: google/embeddinggemma-2
+    revision: f9972ac22e696a105c482202646979e33e4b5a1e
+    query_prompt: "task: search result | query: {query}"
+    document_prompt: "title: {title} | text: {text}"
+    config: {vision_config: null, audio_config: null}   # text only
+  check:
+    name: Qwen/Qwen3-Embedding-0.6B
+    revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+    query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:{query}"
+    document_prompt: "{title}\n{text}"
+  dense:   # one vector per text; twin of "words", with the same size and training
+    name: lightonai/DenseOn
+    revision: cb9947ebccb33862d24e3c7ca2edb25e51acd887
+    query_prompt: "query: {query}"
+    document_prompt: "document: {title}\n{text}"
+  words:   # one vector per word piece; adds its own markers to queries and documents
+    name: lightonai/LateOn
+    revision: 62911e105059585d244384c7d17826e35f669c17
+  reranker:
+    name: Qwen/Qwen3-Reranker-0.6B
+    revision: e61197ed45024b0ed8a2d74b80b4d909f1255473
+    instruction: "Given a web search query, retrieve relevant passages that answer the query"
+  pairs:   # reads a query and a document together; trained on QUEST in test M
+    name: cross-encoder/ettin-reranker-400m-v1
+    revision: 5dca36282a5d85f368d2544002513a29159b4c9e
+
+# token_budget: longest text in a batch x number of texts. 4096 was the fastest size tested,
+# and uses about 1 GB of GPU memory; 65536 ran out of memory.
+indexes:
+  whole: {model: main, split: whole, max_tokens: 2048, token_budget: 4096}
+  chunks: {model: main, split: chunks, max_tokens: 512, token_budget: 4096}
+  sentences: {model: main, split: sentences, max_tokens: 512, token_budget: 4096}
+  check: {model: check, split: whole, max_tokens: 2048, token_budget: 4096}
+  # Test D in PLAN-2.md. Both read the same tokens; 300 is the side check at LateOn's own default.
+  dense: {model: dense, split: whole, max_tokens: 512, token_budget: 4096}
+  words: {model: words, max_tokens: 512, texts_per_batch: 32}
+  dense-300: {model: dense, split: whole, max_tokens: 300, token_budget: 4096}
+  words-300: {model: words, max_tokens: 300, texts_per_batch: 32}
+
+word_search_block: 10000   # word vectors compared at a time; 50000 was 5 times slower
+rerank: {candidates: 300, max_doc_tokens: 512, token_budget: 4096}
+
+# Revised plan, stage 1 (PLAN-2.md). All fixed before any result was seen.
+attention:
+  temperatures: [0, 0.005, 0.02, 0.08]  # 0 = best sentence only; sentence scores in a document vary by about 0.02
+  whole_query: [1, 0.75, 0.5, 0.25, 0]  # weight of the whole query; its conditions share the rest
+  neighbours: [0, 0.5, 1]               # weight of the sentences beside, against 1 for the sentence itself
+  document: [0, 0.5, 1, 2]              # weight of the whole document, against 1 for the sentence itself
+  folds: 5
+  block: 50000                          # sentences at a time; 100000 filled the GPU's memory and was 3 times slower
+links: {per_document: 16, batch: 16}
+
+# Learning while searching (PLAN-3.md, test F). All fixed before any result was seen.
+learn:
+  first_look: 150                # of the 300 documents the reranker reads
+  strength: [0.03, 0.3, 3]       # how strongly the fit is held back from extreme answers
+  start: [0, 1, 4]               # weight of the search model's own query vector
+  merge: [false, true]           # merge the learned list with the rest of the first search
+  folds: 5
+
+# Training LateOn on QUEST (PLAN-3.md, test J). All fixed before any result was seen.
+train:
+  parts: 3                  # each part is scored by a model trained on the others; no shared conditions
+  inner_parts: 6            # one sixth of the training queries chooses between the settings below
+  per_step: 16              # queries in each training step
+  correct: 2                # correct documents per query in each step
+  wrong: 6                  # wrong ones, from the query's top 300 of plain LateOn
+  rates: [0.000005, 0.00002]  # learning rate: how much each step changes the model
+  steps: 400
+  final_rate: 0.00002       # for the test-set run: what all three parts chose, with all 400 steps
+  checks: 2                 # keep the model after half of the steps and after all of them
+  temperature: 0.001        # as LateOn's makers used for their own fine-tuning
+  token_budget: 8192        # 7 GB of GPU memory
+
+# Components (PLAN-4.md, test K). All fixed before any result was seen.
+components:
+  sizes: [1, 2, 4, 8, 16, 32, 64, 128]   # components per document
+  decide: [32, 16, 8, 4, 2, 1]           # tried in this order, stopping at the first failure
+  margin: 0.03                           # a loss of recall@100 below this, for certain, is "about the same"
+  docs_per_block: 1000
+  save_every: 50                         # blocks between saves, so a stopped run can continue
+  workers: 4                             # processes that group vectors
+
+# Training the reranker (PLAN-5.md, test M). All fixed before any result was seen.
+train_reranker:
+  steps: 400
+  per_step: 8                       # queries in each training step
+  correct: 2                        # correct documents per query in each step
+  wrong: 10                         # wrong ones, from the top 300 of the part's own trained LateOn
+  rate: 0.00001
+  checks: 2                         # keep the model after half of the steps and after all of them
+  save_every: 100                   # steps between saves, so a stopped run can continue
+  weights: [0, 0.25, 0.5, 0.75, 1]  # how much the reranker counts against LateOn
+  final_weight: 0.75                # for the test-set run: what all three parts chose, with all 400 steps
+  token_budget: 4096
+  margin: 0.03                      # recall@100 it must gain on AND queries to pass
+
+# Shared points (PLAN-5.md, test N). All fixed before any result was seen.
+shared:
+  sizes: [4096, 16384, 65536]
+  decide: 65536                     # used by rarity and the walk
+  sample: 8000                      # documents to learn the points from
+  rounds: 10
+  strength: [0.5, 1]                # how much more a rare query word counts
+  first: [3, 10]                    # best documents to start the walk from
+  added: [8, 16, 32]                # points added to the query
+  weight: [0.1, 0.3, 0.7]           # of each added point, against 1 for a query word
+  docs_per_block: 1000
+  assign_block: 5000                # vectors at a time when finding their points
+  link_block: 50000                 # links compared at a time
+  margin: 0.03
+
+# Outside QUEST (PLAN-6.md). All fixed before any result was seen; the rest is as on QUEST.
+elsewhere:
+  trained_search: runs/full/models/part-final-rate-2e-05-check-2
+  trained_reranker: runs/full/models/reranker-part-3-check-2
+  query_tokens: 128        # LateOn's own limit of 32 would cut 17% of ProSearch's queries
+  per_type: 100            # LIMIT+ queries of each type
+  weight: 0.75             # of the reranker, against 0.25 for the search
+  harm: 0.1                # a sure loss of recall@100 above this on LIMIT+ is a breakdown
+  published: 0.474         # best nDCG@10 in ProSearch's paper, https://arxiv.org/abs/2610.41396, table 8

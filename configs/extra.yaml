@@ -1,0 +1,15 @@
+# PLAN-9.md: the reranker also learns from QUEST's 5,000 extra training searches. Fixed before any result was seen.
+# The second training uses the settings of test M (train_reranker in common.yaml), unchanged.
+base: deeper.yaml
+rerank: {candidates: 300, max_doc_tokens: 512, token_budget: 4096}   # for training and choosing, as in test M
+extra:
+  mark: X                        # the start of its file names
+  folder: extra
+  least: 2                       # correct documents of a made AND search, as in QUEST
+  most: 20
+  search_at_once: 1500           # searches that plain LateOn answers together
+  steps: 1250                    # of the first training, with as many searches per step as the second
+  limit: null                    # searches of each kind, only for the small run
+  now: 300                       # documents that a normal search reads
+  deep: 1000                     # and a deeper one
+  gain: 0.02                     # rule 1: recall@100 on AND queries, in a deeper search

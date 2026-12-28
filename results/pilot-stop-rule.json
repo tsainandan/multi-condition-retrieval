@@ -1,0 +1,27 @@
+{
+  "strongest baseline": "B10",
+  "recall@100": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "recoverable recall": {
+    "chunks": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sentences": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "whole": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rule 1 (mostly solved)": "not valid on the pilot",
+  "rule 2 (splitting can't fix it)": "not valid on the pilot"
+}

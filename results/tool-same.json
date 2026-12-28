@@ -1,0 +1,15 @@
+{
+ "passes": false,
+ "queries": 20,
+ "queries with the same first 300 before the reranker": 0,
+ "documents shared in the top 100, fewest": 99,
+ "queries with the same documents in the top 100": 19,
+ "queries with the same order in the top 100": 2,
+ "with_the_batches_of_the_experiment": {
+  "queries": 20,
+  "queries with the same first 300 before the reranker": 14,
+  "documents shared in the top 100, fewest": 100,
+  "queries with the same documents in the top 100": 20,
+  "queries with the same order in the top 100": 19
+ }
+}

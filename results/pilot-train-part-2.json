@@ -1,0 +1,22 @@
+{
+ "loss": {
+  "5e-06": [
+   0.786
+  ],
+  "2e-05": [
+   0.521
+  ]
+ },
+ "recall@100 on the queries kept aside": {
+  "untrained": 1.0,
+  "runs/pilot/models/part-2-rate-5e-06-check-1": 1.0,
+  "runs/pilot/models/part-2-rate-5e-06-check-2": 1.0,
+  "runs/pilot/models/part-2-rate-2e-05-check-1": 1.0,
+  "runs/pilot/models/part-2-rate-2e-05-check-2": 1.0
+ },
+ "queries": [
+  11,
+  3
+ ],
+ "chosen": "untrained"
+}

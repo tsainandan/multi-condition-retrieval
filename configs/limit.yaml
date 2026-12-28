@@ -1,0 +1,4 @@
+base: common.yaml
+name: limit
+folder: data/limit
+pilot: null             # --pilot takes 20 queries and 500 documents

@@ -1,0 +1,34 @@
+# The local search tool (PLAN-7.md).
+base: common.yaml
+name: tool
+pilot: null
+tool:
+  folder: collections            # each collection is one folder in here; never committed
+  search_model: runs/full/models/part-final-rate-2e-05-check-2   # ours, from the test-set runs; not published
+  reranker: runs/full/models/reranker-part-3-check-2
+  published:                     # used instead where those two folders don't exist; the same as in common.yaml
+    search_model: lightonai/LateOn
+    search_revision: 62911e105059585d244384c7d17826e35f669c17
+    reranker: cross-encoder/ettin-reranker-400m-v1
+    reranker_revision: 5dca36282a5d85f368d2544002513a29159b4c9e
+  query_tokens: 128              # longer searches are cut
+  from_links: 1000               # documents the links may propose
+  from_keywords: 1000            # and keyword search
+  steps: [100, 300]              # documents the reranker has read when the list is shown again
+  # and after "Search deeper" (PLAN-8.md). Only the last list was tested; the others show progress
+  # and let a search stop soon after the page asks for something else.
+  deep: [400, 500, 600, 700, 800, 900, 1000]
+  weight: 0.75                   # of the reranker, against 0.25 for the search
+  max_doc_tokens: 512
+  token_budget: 4096
+  compare_all: 20000             # a collection up to this size needs no links
+  links: {sample: 8000, size: 65536, rounds: 10}   # as in test N of PLAN-5.md
+  indexes:                       # stored word vectors that become a collection as they are
+    quest: indexes/full/trained-final
+    prosearch: indexes/prosearch/trained
+  check:                         # rules of PLAN-7.md, section 5; all fixed before any result was seen
+    loss: 0.02                   # rule 1, on AND queries and over all queries
+    loss_per_type: 0.03          # rule 1, on each other query type
+    page_seconds: [4, 6]         # rule 2: half of the searches, and 9 in 10
+    speed_queries: 60
+    shown: 20

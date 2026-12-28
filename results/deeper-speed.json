@@ -1,0 +1,21 @@
+{
+ "queries": 20,
+ "seconds": {
+  "page, normal": {
+   "half": 7.1,
+   "9 in 10": 8.6,
+   "slowest": 8.7
+  },
+  "page, deeper": {
+   "half": 15.3,
+   "9 in 10": 17.7,
+   "slowest": 19.2
+  },
+  "terminal, --deep": {
+   "half": 21.3,
+   "9 in 10": 23.5,
+   "slowest": 24.8
+  }
+ },
+ "same list both ways": "10 of 10"
+}

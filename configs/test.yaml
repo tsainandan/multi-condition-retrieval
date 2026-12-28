@@ -1,0 +1,5 @@
+base: common.yaml
+name: test
+pilot: null
+queries: test          # needs --final; run once, for finished methods (PLAN-2.md, section 14)
+vectors_of: full       # the documents are the same, so nothing is embedded again

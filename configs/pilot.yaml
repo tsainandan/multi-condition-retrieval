@@ -1,0 +1,12 @@
+base: common.yaml
+name: pilot
+pilot: {queries: 20, documents: 500}
+# Test J: as in common.yaml, but only a few steps.
+train: {parts: 3, inner_parts: 6, per_step: 4, correct: 2, wrong: 6, rates: [0.000005, 0.00002], final_rate: 0.00002, steps: 10, checks: 2,
+        temperature: 0.001, token_budget: 8192}
+# Test M, the same.
+train_reranker: {steps: 10, per_step: 2, correct: 2, wrong: 10, rate: 0.00001, checks: 2, save_every: 4,
+                 weights: [0, 0.25, 0.5, 0.75, 1], final_weight: 0.75, token_budget: 4096, margin: 0.03}
+# Test N: 500 documents have fewer vectors than 65,536 points would need.
+shared: {sizes: [256, 1024, 4096], decide: 4096, sample: 200, rounds: 10, strength: [0.5, 1], first: [3, 10], added: [8, 16, 32],
+         weight: [0.1, 0.3, 0.7], docs_per_block: 100, assign_block: 5000, link_block: 50000, margin: 0.03}

@@ -1,0 +1,116 @@
+{
+ "validation": {
+  "AND": {
+   "queries": 20,
+   "gain at 20": [
+    0.06333333333333332,
+    0.008333333333333331,
+    0.13333333333333333
+   ],
+   "reranked at 20": 1.0,
+   "trained LateOn at 20": 0.9366666666666668,
+   "gain at 50": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 50": 1.0,
+   "trained LateOn at 50": 1.0,
+   "gain at 100": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 100": 1.0,
+   "trained LateOn at 100": 1.0,
+   "reranked at 100, 95% interval": [
+    1.0,
+    1.0
+   ]
+  },
+  "AND-2": {
+   "queries": 8,
+   "gain at 20": [
+    0.13333333333333333,
+    0.02083333333333333,
+    0.275
+   ],
+   "reranked at 20": 1.0,
+   "trained LateOn at 20": 0.8666666666666667,
+   "gain at 50": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 50": 1.0,
+   "trained LateOn at 50": 1.0,
+   "gain at 100": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 100": 1.0,
+   "trained LateOn at 100": 1.0,
+   "reranked at 100, 95% interval": [
+    1.0,
+    1.0
+   ]
+  },
+  "AND-3": {
+   "queries": 12,
+   "gain at 20": [
+    0.016666666666666663,
+    0.0,
+    0.04999999999999999
+   ],
+   "reranked at 20": 1.0,
+   "trained LateOn at 20": 0.9833333333333334,
+   "gain at 50": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 50": 1.0,
+   "trained LateOn at 50": 1.0,
+   "gain at 100": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 100": 1.0,
+   "trained LateOn at 100": 1.0,
+   "reranked at 100, 95% interval": [
+    1.0,
+    1.0
+   ]
+  },
+  "ALL": {
+   "queries": 20,
+   "gain at 20": [
+    0.06333333333333332,
+    0.008333333333333331,
+    0.13333333333333333
+   ],
+   "reranked at 20": 1.0,
+   "trained LateOn at 20": 0.9366666666666668,
+   "gain at 50": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 50": 1.0,
+   "trained LateOn at 50": 1.0,
+   "gain at 100": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reranked at 100": 1.0,
+   "trained LateOn at 100": 1.0,
+   "reranked at 100, 95% interval": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

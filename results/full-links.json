@@ -1,0 +1,25 @@
+{
+  "queries": 484,
+  "share of links from a correct document that are correct": 0.013721706774247801,
+  "share of correct documents linked from another correct one": 0.1508019582731574,
+  "correct documents outside the first search's list": 989,
+  "share of correct documents among those scored": {
+    "B10": 0.42404189804777975,
+    "C-links": 0.39267649200836263,
+    "C-random": 0.3369284186205866
+  },
+  "C-links": {
+    "documents swapped per query": 131.39256198347107,
+    "correct documents brought in": 99,
+    "correct documents pushed out": 155,
+    "unseen correct documents scored": 43,
+    "unseen correct documents in the top 100": 19
+  },
+  "C-random": {
+    "documents swapped per query": 143.87809917355372,
+    "correct documents brought in": 1,
+    "correct documents pushed out": 194,
+    "unseen correct documents scored": 0,
+    "unseen correct documents in the top 100": 0
+  }
+}

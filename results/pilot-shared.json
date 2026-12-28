@@ -1,0 +1,734 @@
+{
+ "settings": {
+  "sizes": [
+   256,
+   1024,
+   4096
+  ],
+  "decide": 4096,
+  "sample": 200,
+  "rounds": 10,
+  "strength": [
+   0.5,
+   1
+  ],
+  "first": [
+   3,
+   10
+  ],
+  "added": [
+   8,
+   16,
+   32
+  ],
+  "weight": [
+   0.1,
+   0.3,
+   0.7
+  ],
+  "docs_per_block": 100,
+  "assign_block": 5000,
+  "link_block": 50000,
+  "margin": 0.03
+ },
+ "verdict": {
+  "passes": false,
+  "points can replace vectors": true
+ },
+ "groups": {
+  "AND": {
+   "queries": 20,
+   "N-chosen": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-256": {
+    "recall@20": 0.71,
+    "recall@50": 0.9233333333333332,
+    "recall@100": 0.9833333333333334,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     0.95,
+     1.0
+    ],
+    "minus J-trained": [
+     -0.01666666666666667,
+     -0.05,
+     0.0
+    ]
+   },
+   "N-only-1024": {
+    "recall@20": 0.8283333333333331,
+    "recall@50": 0.9483333333333333,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-4096": {
+    "recall@20": 0.8399999999999999,
+    "recall@50": 0.9716666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-plain": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-rarity": {
+    "recall@20": 0.8716666666666667,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-walk": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9650000000000001,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-random": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9650000000000001,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "J-trained": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walk minus random": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "AND-2": {
+   "queries": 8,
+   "N-chosen": {
+    "recall@20": 0.8,
+    "recall@50": 0.9166666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-256": {
+    "recall@20": 0.575,
+    "recall@50": 0.875,
+    "recall@100": 0.9583333333333333,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     0.875,
+     1.0
+    ],
+    "minus J-trained": [
+     -0.04166666666666667,
+     -0.125,
+     0.0
+    ]
+   },
+   "N-only-1024": {
+    "recall@20": 0.725,
+    "recall@50": 0.9375,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-4096": {
+    "recall@20": 0.7833333333333333,
+    "recall@50": 0.9791666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-plain": {
+    "recall@20": 0.8,
+    "recall@50": 0.9166666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-rarity": {
+    "recall@20": 0.775,
+    "recall@50": 0.9166666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-walk": {
+    "recall@20": 0.8,
+    "recall@50": 0.9375,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-random": {
+    "recall@20": 0.8,
+    "recall@50": 0.9375,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "J-trained": {
+    "recall@20": 0.8,
+    "recall@50": 0.9166666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walk minus random": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "AND-3": {
+   "queries": 12,
+   "N-chosen": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-256": {
+    "recall@20": 0.7999999999999999,
+    "recall@50": 0.9555555555555556,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-1024": {
+    "recall@20": 0.8972222222222221,
+    "recall@50": 0.9555555555555556,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-4096": {
+    "recall@20": 0.8777777777777778,
+    "recall@50": 0.9666666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-plain": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-rarity": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-walk": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-random": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "J-trained": {
+    "recall@20": 0.9361111111111112,
+    "recall@50": 0.9833333333333334,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walk minus random": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ALL": {
+   "queries": 20,
+   "N-chosen": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-256": {
+    "recall@20": 0.71,
+    "recall@50": 0.9233333333333332,
+    "recall@100": 0.9833333333333334,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     0.95,
+     1.0
+    ],
+    "minus J-trained": [
+     -0.01666666666666667,
+     -0.05,
+     0.0
+    ]
+   },
+   "N-only-1024": {
+    "recall@20": 0.8283333333333331,
+    "recall@50": 0.9483333333333333,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-only-4096": {
+    "recall@20": 0.8399999999999999,
+    "recall@50": 0.9716666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-plain": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-rarity": {
+    "recall@20": 0.8716666666666667,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-walk": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9650000000000001,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "N-random": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9650000000000001,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "J-trained": {
+    "recall@20": 0.8816666666666666,
+    "recall@50": 0.9566666666666667,
+    "recall@100": 1.0,
+    "recall@1000": 1.0,
+    "recall@100 95% interval": [
+     1.0,
+     1.0
+    ],
+    "minus J-trained": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "walk minus random": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "parts": {
+  "0": {
+   "recall@100 on the queries kept aside": {
+    "plain": 1.0,
+    "rarity 0.5": 1.0,
+    "rarity 1": 1.0,
+    "walk 3 8 0.1": 1.0,
+    "walk 3 8 0.3": 1.0,
+    "walk 3 8 0.7": 1.0,
+    "walk 3 16 0.1": 1.0,
+    "walk 3 16 0.3": 1.0,
+    "walk 3 16 0.7": 1.0,
+    "walk 3 32 0.1": 1.0,
+    "walk 3 32 0.3": 1.0,
+    "walk 3 32 0.7": 1.0,
+    "walk 10 8 0.1": 1.0,
+    "walk 10 8 0.3": 1.0,
+    "walk 10 8 0.7": 1.0,
+    "walk 10 16 0.1": 1.0,
+    "walk 10 16 0.3": 1.0,
+    "walk 10 16 0.7": 1.0,
+    "walk 10 32 0.1": 1.0,
+    "walk 10 32 0.3": 1.0,
+    "walk 10 32 0.7": 1.0
+   },
+   "best": {
+    "rarity": [
+     "rarity",
+     0.5
+    ],
+    "walk": [
+     "walk",
+     3,
+     8,
+     0.1
+    ]
+   },
+   "chosen": [
+    "plain"
+   ]
+  },
+  "1": {
+   "recall@100 on the queries kept aside": {
+    "plain": 1.0,
+    "rarity 0.5": 1.0,
+    "rarity 1": 1.0,
+    "walk 3 8 0.1": 1.0,
+    "walk 3 8 0.3": 1.0,
+    "walk 3 8 0.7": 1.0,
+    "walk 3 16 0.1": 1.0,
+    "walk 3 16 0.3": 1.0,
+    "walk 3 16 0.7": 1.0,
+    "walk 3 32 0.1": 1.0,
+    "walk 3 32 0.3": 1.0,
+    "walk 3 32 0.7": 1.0,
+    "walk 10 8 0.1": 1.0,
+    "walk 10 8 0.3": 1.0,
+    "walk 10 8 0.7": 1.0,
+    "walk 10 16 0.1": 1.0,
+    "walk 10 16 0.3": 1.0,
+    "walk 10 16 0.7": 1.0,
+    "walk 10 32 0.1": 1.0,
+    "walk 10 32 0.3": 1.0,
+    "walk 10 32 0.7": 1.0
+   },
+   "best": {
+    "rarity": [
+     "rarity",
+     0.5
+    ],
+    "walk": [
+     "walk",
+     3,
+     8,
+     0.1
+    ]
+   },
+   "chosen": [
+    "plain"
+   ]
+  },
+  "2": {
+   "recall@100 on the queries kept aside": {
+    "plain": 1.0,
+    "rarity 0.5": 1.0,
+    "rarity 1": 1.0,
+    "walk 3 8 0.1": 1.0,
+    "walk 3 8 0.3": 1.0,
+    "walk 3 8 0.7": 1.0,
+    "walk 3 16 0.1": 1.0,
+    "walk 3 16 0.3": 1.0,
+    "walk 3 16 0.7": 1.0,
+    "walk 3 32 0.1": 1.0,
+    "walk 3 32 0.3": 1.0,
+    "walk 3 32 0.7": 1.0,
+    "walk 10 8 0.1": 1.0,
+    "walk 10 8 0.3": 1.0,
+    "walk 10 8 0.7": 1.0,
+    "walk 10 16 0.1": 1.0,
+    "walk 10 16 0.3": 1.0,
+    "walk 10 16 0.7": 1.0,
+    "walk 10 32 0.1": 1.0,
+    "walk 10 32 0.3": 1.0,
+    "walk 10 32 0.7": 1.0
+   },
+   "best": {
+    "rarity": [
+     "rarity",
+     0.5
+    ],
+    "walk": [
+     "walk",
+     3,
+     8,
+     0.1
+    ]
+   },
+   "chosen": [
+    "plain"
+   ]
+  }
+ }
+}

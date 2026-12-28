@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+indexes/
+runs/
+collections/
+# notes for working on one laptop, not part of the public repository
+CLAUDE.md

@@ -1,0 +1,12 @@
+# PLAN-8.md: the tool's reranker reads 1,000 documents instead of 300. All fixed before any result was seen.
+base: tool.yaml
+name: full                       # the models, vectors and links of the development queries
+rerank: {candidates: 1000, max_doc_tokens: 512, token_budget: 4096}
+deeper:
+  now: 300                       # what the tool reads today
+  depths: [500, 1000]            # the cheaper depth, and the one that decides
+  gain: 0.02                     # rule 1: recall@100 on AND queries
+  first_page_loss: 0.01          # rule 3: recall@20
+  keeps: 0.8                     # build the cheaper depth if it keeps this share of the gain
+  small: 20                      # queries of the small run
+  speed_queries: 20              # searches timed with the finished step in the tool

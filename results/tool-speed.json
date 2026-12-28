@@ -1,0 +1,21 @@
+{
+ "passes": true,
+ "queries": 60,
+ "seconds": {
+  "first": {
+   "half": 1.4,
+   "9 in 10": 1.63,
+   "slowest": 2.12
+  },
+  "read 100": {
+   "half": 3.48,
+   "9 in 10": 3.92,
+   "slowest": 4.21
+  },
+  "read 300": {
+   "half": 7.36,
+   "9 in 10": 8.05,
+   "slowest": 8.86
+  }
+ }
+}

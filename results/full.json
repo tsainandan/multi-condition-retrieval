@@ -1,0 +1,4494 @@
+{
+  "config": {
+    "seed": 0,
+    "depth": 1000,
+    "quest_dir": "data/quest",
+    "docs_per_block": 5000,
+    "search_block": 100000,
+    "models": {
+      "main": {
+        "name": "google/embeddinggemma-2",
+        "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+        "query_prompt": "task: search result | query: {query}",
+        "document_prompt": "title: {title} | text: {text}",
+        "config": {
+          "vision_config": null,
+          "audio_config": null
+        }
+      },
+      "check": {
+        "name": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:{query}",
+        "document_prompt": "{title}\n{text}"
+      },
+      "dense": {
+        "name": "lightonai/DenseOn",
+        "revision": "cb9947ebccb33862d24e3c7ca2edb25e51acd887",
+        "query_prompt": "query: {query}",
+        "document_prompt": "document: {title}\n{text}"
+      },
+      "words": {
+        "name": "lightonai/LateOn",
+        "revision": "62911e105059585d244384c7d17826e35f669c17"
+      },
+      "reranker": {
+        "name": "Qwen/Qwen3-Reranker-0.6B",
+        "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+        "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+      }
+    },
+    "indexes": {
+      "whole": {
+        "model": "main",
+        "split": "whole",
+        "max_tokens": 2048,
+        "token_budget": 4096
+      },
+      "chunks": {
+        "model": "main",
+        "split": "chunks",
+        "max_tokens": 512,
+        "token_budget": 4096
+      },
+      "sentences": {
+        "model": "main",
+        "split": "sentences",
+        "max_tokens": 512,
+        "token_budget": 4096
+      },
+      "check": {
+        "model": "check",
+        "split": "whole",
+        "max_tokens": 2048,
+        "token_budget": 4096
+      },
+      "dense": {
+        "model": "dense",
+        "split": "whole",
+        "max_tokens": 512,
+        "token_budget": 4096
+      },
+      "words": {
+        "model": "words",
+        "max_tokens": 512,
+        "texts_per_batch": 32
+      },
+      "dense-300": {
+        "model": "dense",
+        "split": "whole",
+        "max_tokens": 300,
+        "token_budget": 4096
+      },
+      "words-300": {
+        "model": "words",
+        "max_tokens": 300,
+        "texts_per_batch": 32
+      }
+    },
+    "word_search_block": 10000,
+    "rerank": {
+      "candidates": 300,
+      "max_doc_tokens": 512,
+      "token_budget": 4096
+    },
+    "attention": {
+      "temperatures": [
+        0,
+        0.005,
+        0.02,
+        0.08
+      ],
+      "whole_query": [
+        1,
+        0.75,
+        0.5,
+        0.25,
+        0
+      ],
+      "neighbours": [
+        0,
+        0.5,
+        1
+      ],
+      "document": [
+        0,
+        0.5,
+        1,
+        2
+      ],
+      "folds": 5,
+      "block": 50000
+    },
+    "links": {
+      "per_document": 16,
+      "batch": 16
+    },
+    "learn": {
+      "first_look": 150,
+      "strength": [
+        0.03,
+        0.3,
+        3
+      ],
+      "start": [
+        0,
+        1,
+        4
+      ],
+      "merge": [
+        false,
+        true
+      ],
+      "folds": 5
+    },
+    "train": {
+      "parts": 3,
+      "inner_parts": 6,
+      "per_step": 16,
+      "correct": 2,
+      "wrong": 6,
+      "rates": [
+        5e-06,
+        2e-05
+      ],
+      "steps": 400,
+      "checks": 2,
+      "temperature": 0.001,
+      "token_budget": 8192
+    },
+    "name": "full",
+    "pilot": null
+  },
+  "runs": {
+    "A-attention": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.12918032494446793,
+        "recall@50": 0.2081090971352562,
+        "recall@100": 0.2853918725302223,
+        "recall@300": 0.41736728194747025,
+        "recall@1000": 0.5832106244952783,
+        "recall@100 95% interval": [
+          0.2558146972798124,
+          0.31590380991188244
+        ],
+        "mrecall@100": 0.1115702479338843,
+        "complete-evidence recall@100": 0.46732323232323236,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.14615949172946077,
+        "recall@50": 0.22856182623705842,
+        "recall@100": 0.318049115487196,
+        "recall@300": 0.4474240323831655,
+        "recall@1000": 0.6060107974756581,
+        "recall@100 95% interval": [
+          0.27672837397638483,
+          0.3617878129223718
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.506456844871479,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11104018949041573,
+        "recall@50": 0.18625789082991195,
+        "recall@100": 0.25050165569584876,
+        "recall@300": 0.3852553690888215,
+        "recall@1000": 0.5588514653282058,
+        "recall@100 95% interval": [
+          0.2082898438061994,
+          0.29329089732016767
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4119964007895042,
+        "complete-evidence queries": 87
+      }
+    },
+    "A-mix-only": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.12879572332019687,
+        "recall@50": 0.2086518624507488,
+        "recall@100": 0.2823541905152676,
+        "recall@300": 0.41994777483544976,
+        "recall@1000": 0.5840333067487458,
+        "recall@100 95% interval": [
+          0.2526104073933093,
+          0.3127353074403922
+        ],
+        "mrecall@100": 0.10743801652892562,
+        "complete-evidence recall@100": 0.4615295815295815,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.14474823631820535,
+        "recall@50": 0.23182849290372512,
+        "recall@100": 0.3163824488205293,
+        "recall@300": 0.45292378818292134,
+        "recall@1000": 0.6034624846773454,
+        "recall@100 95% interval": [
+          0.2749981944199591,
+          0.3601769216894217
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.4969717500205305,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11175244020266645,
+        "recall@50": 0.18389050512919292,
+        "recall@100": 0.24599921369340674,
+        "recall@300": 0.3847169913445614,
+        "recall@1000": 0.5632756380216093,
+        "recall@100 95% interval": [
+          0.2050959468370856,
+          0.2877146640612892
+        ],
+        "mrecall@100": 0.09829059829059829,
+        "complete-evidence recall@100": 0.4114216881458261,
+        "complete-evidence queries": 87
+      }
+    },
+    "A-soft-only": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.1191192871704539,
+        "recall@50": 0.19140647966967914,
+        "recall@100": 0.26265714631860076,
+        "recall@300": 0.392482011054984,
+        "recall@1000": 0.5602879059308326,
+        "recall@100 95% interval": [
+          0.23392496618729094,
+          0.2921391709847788
+        ],
+        "mrecall@100": 0.10537190082644628,
+        "complete-evidence recall@100": 0.4246550539407682,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.13384970584970585,
+        "recall@50": 0.21592665772480016,
+        "recall@100": 0.28868197176060956,
+        "recall@300": 0.41698054604494234,
+        "recall@1000": 0.5871356409328545,
+        "recall@100 95% interval": [
+          0.24843907447815344,
+          0.3304805560289384
+        ],
+        "mrecall@100": 0.108,
+        "complete-evidence recall@100": 0.4441133166742923,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.10338166037638133,
+        "recall@50": 0.16520970824326783,
+        "recall@100": 0.234852845632694,
+        "recall@300": 0.36630836256143867,
+        "recall@1000": 0.5316044283645697,
+        "recall@100 95% interval": [
+          0.1941975153988679,
+          0.278139505820154
+        ],
+        "mrecall@100": 0.10256410256410256,
+        "complete-evidence recall@100": 0.3971450962830273,
+        "complete-evidence queries": 87
+      }
+    },
+    "B-document-only": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.14521920659163834,
+        "recall@50": 0.22833059003508752,
+        "recall@100": 0.3093940901080514,
+        "recall@300": 0.4416204882060401,
+        "recall@1000": 0.6116128509504466,
+        "recall@100 95% interval": [
+          0.2785883120413199,
+          0.34057983695586685
+        ],
+        "mrecall@100": 0.128099173553719,
+        "complete-evidence recall@100": 0.48709853638425066,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.16505587312584216,
+        "recall@50": 0.2536342018146972,
+        "recall@100": 0.34300468255514693,
+        "recall@300": 0.47742819218964727,
+        "recall@1000": 0.6494783326236886,
+        "recall@100 95% interval": [
+          0.3002119381186409,
+          0.3889591258732667
+        ],
+        "mrecall@100": 0.14,
+        "complete-evidence recall@100": 0.5061796830089513,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.12402618679013853,
+        "recall@50": 0.20129681676627378,
+        "recall@100": 0.27348533749363313,
+        "recall@300": 0.40336439420645975,
+        "recall@1000": 0.571158276513222,
+        "recall@100 95% interval": [
+          0.23182554148758902,
+          0.31664811148644106
+        ],
+        "mrecall@100": 0.11538461538461539,
+        "complete-evidence recall@100": 0.46012174288036356,
+        "complete-evidence queries": 87
+      }
+    },
+    "B-links": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.14521920659163834,
+        "recall@50": 0.22833059003508752,
+        "recall@100": 0.3093940901080514,
+        "recall@300": 0.4416204882060401,
+        "recall@1000": 0.6116128509504466,
+        "recall@100 95% interval": [
+          0.2785883120413199,
+          0.34057983695586685
+        ],
+        "mrecall@100": 0.128099173553719,
+        "complete-evidence recall@100": 0.48709853638425066,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.16505587312584216,
+        "recall@50": 0.2536342018146972,
+        "recall@100": 0.34300468255514693,
+        "recall@300": 0.47742819218964727,
+        "recall@1000": 0.6494783326236886,
+        "recall@100 95% interval": [
+          0.3002119381186409,
+          0.3889591258732667
+        ],
+        "mrecall@100": 0.14,
+        "complete-evidence recall@100": 0.5061796830089513,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.12402618679013853,
+        "recall@50": 0.20129681676627378,
+        "recall@100": 0.27348533749363313,
+        "recall@300": 0.40336439420645975,
+        "recall@1000": 0.571158276513222,
+        "recall@100 95% interval": [
+          0.23182554148758902,
+          0.31664811148644106
+        ],
+        "mrecall@100": 0.11538461538461539,
+        "complete-evidence recall@100": 0.46012174288036356,
+        "complete-evidence queries": 87
+      }
+    },
+    "B-neighbours-only": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.12918032494446793,
+        "recall@50": 0.2081090971352562,
+        "recall@100": 0.2853918725302223,
+        "recall@300": 0.41736728194747025,
+        "recall@1000": 0.5832106244952783,
+        "recall@100 95% interval": [
+          0.2558146972798124,
+          0.31590380991188244
+        ],
+        "mrecall@100": 0.1115702479338843,
+        "complete-evidence recall@100": 0.46732323232323236,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.14615949172946077,
+        "recall@50": 0.22856182623705842,
+        "recall@100": 0.318049115487196,
+        "recall@300": 0.4474240323831655,
+        "recall@1000": 0.6060107974756581,
+        "recall@100 95% interval": [
+          0.27672837397638483,
+          0.3617878129223718
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.506456844871479,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11104018949041573,
+        "recall@50": 0.18625789082991195,
+        "recall@100": 0.25050165569584876,
+        "recall@300": 0.3852553690888215,
+        "recall@1000": 0.5588514653282058,
+        "recall@100 95% interval": [
+          0.2082898438061994,
+          0.29329089732016767
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4119964007895042,
+        "complete-evidence queries": 87
+      }
+    },
+    "B-random-neighbours-only": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.12918032494446793,
+        "recall@50": 0.2081090971352562,
+        "recall@100": 0.2853918725302223,
+        "recall@300": 0.41736728194747025,
+        "recall@1000": 0.5832106244952783,
+        "recall@100 95% interval": [
+          0.2558146972798124,
+          0.31590380991188244
+        ],
+        "mrecall@100": 0.1115702479338843,
+        "complete-evidence recall@100": 0.46732323232323236,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.14615949172946077,
+        "recall@50": 0.22856182623705842,
+        "recall@100": 0.318049115487196,
+        "recall@300": 0.4474240323831655,
+        "recall@1000": 0.6060107974756581,
+        "recall@100 95% interval": [
+          0.27672837397638483,
+          0.3617878129223718
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.506456844871479,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11104018949041573,
+        "recall@50": 0.18625789082991195,
+        "recall@100": 0.25050165569584876,
+        "recall@300": 0.3852553690888215,
+        "recall@1000": 0.5588514653282058,
+        "recall@100 95% interval": [
+          0.2082898438061994,
+          0.29329089732016767
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4119964007895042,
+        "complete-evidence queries": 87
+      }
+    },
+    "B-random": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.12918032494446793,
+        "recall@50": 0.2081090971352562,
+        "recall@100": 0.2853918725302223,
+        "recall@300": 0.41736728194747025,
+        "recall@1000": 0.5832106244952783,
+        "recall@100 95% interval": [
+          0.2558146972798124,
+          0.31590380991188244
+        ],
+        "mrecall@100": 0.1115702479338843,
+        "complete-evidence recall@100": 0.46732323232323236,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.14615949172946077,
+        "recall@50": 0.22856182623705842,
+        "recall@100": 0.318049115487196,
+        "recall@300": 0.4474240323831655,
+        "recall@1000": 0.6060107974756581,
+        "recall@100 95% interval": [
+          0.27672837397638483,
+          0.3617878129223718
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.506456844871479,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11104018949041573,
+        "recall@50": 0.18625789082991195,
+        "recall@100": 0.25050165569584876,
+        "recall@300": 0.3852553690888215,
+        "recall@1000": 0.5588514653282058,
+        "recall@100 95% interval": [
+          0.2082898438061994,
+          0.29329089732016767
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4119964007895042,
+        "complete-evidence queries": 87
+      }
+    },
+    "B1": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.0636347766348342,
+        "recall@50": 0.11298035876353175,
+        "recall@100": 0.159220035304826,
+        "recall@300": 0.24959706317841568,
+        "recall@1000": 0.39492611264177546,
+        "recall@100 95% interval": [
+          0.13678891350808328,
+          0.18299697965815787
+        ],
+        "mrecall@100": 0.03925619834710744,
+        "complete-evidence recall@100": 0.20753074967360682,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.08492902243954877,
+        "recall@50": 0.1367201342517132,
+        "recall@100": 0.18221428892744684,
+        "recall@300": 0.26904836683784056,
+        "recall@1000": 0.40320749618458596,
+        "recall@100 95% interval": [
+          0.1500345716418085,
+          0.2162429206904207
+        ],
+        "mrecall@100": 0.044,
+        "complete-evidence recall@100": 0.2311371555273994,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.040884514022959687,
+        "recall@50": 0.0876173507633379,
+        "recall@100": 0.1346535250242482,
+        "recall@300": 0.22881575584997035,
+        "recall@1000": 0.38607848065159334,
+        "recall@100 95% interval": [
+          0.10439132106012115,
+          0.1673386686066044
+        ],
+        "mrecall@100": 0.03418803418803419,
+        "complete-evidence recall@100": 0.17415617588031382,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.2973098907960938,
+        "recall@50": 0.37471585376938005,
+        "recall@100": 0.4250232222931189,
+        "recall@300": 0.5307406819636277,
+        "recall@1000": 0.6652458910395898,
+        "recall@100 95% interval": [
+          0.3766348157736767,
+          0.4743524789395283
+        ],
+        "mrecall@100": 0.1834862385321101,
+        "complete-evidence recall@100": 0.505626674210745,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.17719347188157197,
+        "recall@50": 0.2560301418491547,
+        "recall@100": 0.3227678235070366,
+        "recall@300": 0.4392665672251341,
+        "recall@1000": 0.5665660863646521,
+        "recall@100 95% interval": [
+          0.30056049967317455,
+          0.3455300241423156
+        ],
+        "mrecall@100": 0.014767932489451477,
+        "complete-evidence recall@100": 0.3832106979565593,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.030896781235403525,
+        "recall@50": 0.06189170707359562,
+        "recall@100": 0.09741342385498733,
+        "recall@300": 0.16898099517101065,
+        "recall@1000": 0.29115996738868255,
+        "recall@100 95% interval": [
+          0.08167812334704748,
+          0.11437092503801095
+        ],
+        "mrecall@100": 0.01126126126126126,
+        "complete-evidence recall@100": 0.13028098314115263,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.11933374359579782,
+        "recall@50": 0.17605478700027777,
+        "recall@100": 0.2259018938773984,
+        "recall@300": 0.32083108763399154,
+        "recall@1000": 0.4530834526065864,
+        "recall@100 95% interval": [
+          0.21229292009635073,
+          0.2398481490001492
+        ],
+        "mrecall@100": 0.043827160493827164,
+        "complete-evidence recall@100": 0.27990083963055057,
+        "complete-evidence queries": 801
+      }
+    },
+    "B10": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.22548687461141406,
+        "recall@50": 0.3049585612679701,
+        "recall@100": 0.36855528182623726,
+        "recall@300": 0.42404189804777975,
+        "recall@1000": 0.42404189804777975,
+        "recall@100 95% interval": [
+          0.3354909800213305,
+          0.40174304198816135
+        ],
+        "mrecall@100": 0.16735537190082644,
+        "complete-evidence recall@100": 0.5430596784168212,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.26392417212989966,
+        "recall@50": 0.3574711611573841,
+        "recall@100": 0.4133987457331111,
+        "recall@300": 0.45553293873309353,
+        "recall@1000": 0.45553293873309353,
+        "recall@100 95% interval": [
+          0.3687054493365252,
+          0.4595553750515051
+        ],
+        "mrecall@100": 0.184,
+        "complete-evidence recall@100": 0.5665252994521287,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.18442138580961315,
+        "recall@50": 0.2488553562579124,
+        "recall@100": 0.32064559816504723,
+        "recall@300": 0.3903976238113334,
+        "recall@1000": 0.3903976238113334,
+        "recall@100 95% interval": [
+          0.2748991616468495,
+          0.3679958637844196
+        ],
+        "mrecall@100": 0.14957264957264957,
+        "complete-evidence recall@100": 0.5098841452289729,
+        "complete-evidence queries": 87
+      }
+    },
+    "B2": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.11982425296198228,
+        "recall@50": 0.17890268769367418,
+        "recall@100": 0.2311870851211805,
+        "recall@300": 0.3552329188102734,
+        "recall@1000": 0.5246547567325623,
+        "recall@100 95% interval": [
+          0.20444821536057256,
+          0.258613816308806
+        ],
+        "mrecall@100": 0.08057851239669421,
+        "complete-evidence recall@100": 0.35013691335119906,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.1424131043706895,
+        "recall@50": 0.2090885361284742,
+        "recall@100": 0.26134069834534235,
+        "recall@300": 0.38227423228646135,
+        "recall@1000": 0.5553208782617451,
+        "recall@100 95% interval": [
+          0.22264465116153195,
+          0.3019475235626087
+        ],
+        "mrecall@100": 0.088,
+        "complete-evidence recall@100": 0.3573604805312123,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.09569086470481643,
+        "recall@50": 0.14665284962230662,
+        "recall@100": 0.19897168637741788,
+        "recall@300": 0.3263426266348589,
+        "recall@1000": 0.4918918063808712,
+        "recall@100 95% interval": [
+          0.16212359453922426,
+          0.23798367536254036
+        ],
+        "mrecall@100": 0.07264957264957266,
+        "complete-evidence recall@100": 0.33992428388980117,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.2756351071339923,
+        "recall@50": 0.3639012164369338,
+        "recall@100": 0.4473272529875265,
+        "recall@300": 0.5630966865833157,
+        "recall@1000": 0.6822132228764788,
+        "recall@100 95% interval": [
+          0.401934931735109,
+          0.49326685368244033
+        ],
+        "mrecall@100": 0.13761467889908258,
+        "complete-evidence recall@100": 0.5438044502203794,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.2022322321826084,
+        "recall@50": 0.2801357745789399,
+        "recall@100": 0.34958998454927637,
+        "recall@300": 0.4728642082989185,
+        "recall@1000": 0.6149660894958148,
+        "recall@100 95% interval": [
+          0.3290431961843974,
+          0.370650055636076
+        ],
+        "mrecall@100": 0.006329113924050633,
+        "complete-evidence recall@100": 0.46507575479954777,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.07378607574041011,
+        "recall@50": 0.12775915237215546,
+        "recall@100": 0.18095381976960923,
+        "recall@300": 0.31529381822531977,
+        "recall@1000": 0.491478954549775,
+        "recall@100 95% interval": [
+          0.16449259524457863,
+          0.19834306066020463
+        ],
+        "mrecall@100": 0.0022522522522522522,
+        "complete-evidence recall@100": 0.20972898819359437,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.15228548609389395,
+        "recall@50": 0.21940048569792864,
+        "recall@100": 0.2811487895086393,
+        "recall@300": 0.40667648173152127,
+        "recall@1000": 0.5631888685720672,
+        "recall@100 95% interval": [
+          0.26762821149242577,
+          0.2949123149819959
+        ],
+        "mrecall@100": 0.04506172839506173,
+        "complete-evidence recall@100": 0.3708152666090306,
+        "complete-evidence queries": 801
+      }
+    },
+    "B2c": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.10848716748628476,
+        "recall@50": 0.17020539898605488,
+        "recall@100": 0.22290417603005558,
+        "recall@300": 0.34628721587725503,
+        "recall@1000": 0.521166618289968,
+        "recall@100 95% interval": [
+          0.19633638879036897,
+          0.2505483554638119
+        ],
+        "mrecall@100": 0.07851239669421488,
+        "complete-evidence recall@100": 0.3309779770494056,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.12358457734216248,
+        "recall@50": 0.19592821866815674,
+        "recall@100": 0.2569630671530052,
+        "recall@300": 0.37715705297454527,
+        "recall@1000": 0.5505669171901371,
+        "recall@100 95% interval": [
+          0.21936153558816485,
+          0.29612162333538483
+        ],
+        "mrecall@100": 0.08,
+        "complete-evidence recall@100": 0.3462657938267694,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.09235745610179999,
+        "recall@50": 0.14272375402654439,
+        "recall@100": 0.18651647183887002,
+        "recall@300": 0.3133066206878424,
+        "recall@1000": 0.48975604254192406,
+        "recall@100 95% interval": [
+          0.14917717947483217,
+          0.22623512107062255
+        ],
+        "mrecall@100": 0.07692307692307693,
+        "complete-evidence recall@100": 0.30936416712278786,
+        "complete-evidence queries": 87
+      }
+    },
+    "B3": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.13511337198290285,
+        "recall@50": 0.2133071545604648,
+        "recall@100": 0.27892933971623873,
+        "recall@300": 0.40059642861708333,
+        "recall@1000": 0.5821193899512798,
+        "recall@100 95% interval": [
+          0.2482469626411366,
+          0.30922798284713154
+        ],
+        "mrecall@100": 0.11983471074380166,
+        "complete-evidence recall@100": 0.45996564282278574,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.15716334384569677,
+        "recall@50": 0.2414221286797138,
+        "recall@100": 0.3121411125510197,
+        "recall@300": 0.43157224667317545,
+        "recall@1000": 0.6158339345552968,
+        "recall@100 95% interval": [
+          0.26899061275841457,
+          0.3574462621236692
+        ],
+        "mrecall@100": 0.136,
+        "complete-evidence recall@100": 0.4892173770222551,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11155570973632814,
+        "recall@50": 0.18326978904844665,
+        "recall@100": 0.2434466764312164,
+        "recall@300": 0.36750260590758327,
+        "recall@1000": 0.5460995773401505,
+        "recall@100 95% interval": [
+          0.2021345949261202,
+          0.2863786591704201
+        ],
+        "mrecall@100": 0.10256410256410256,
+        "complete-evidence recall@100": 0.41860974274767376,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.3507901206396889,
+        "recall@50": 0.4528669222098441,
+        "recall@100": 0.5210067838149611,
+        "recall@300": 0.6493029005950797,
+        "recall@1000": 0.7756691778853564,
+        "recall@100 95% interval": [
+          0.4737769556554217,
+          0.5688348876532201
+        ],
+        "mrecall@100": 0.23853211009174313,
+        "complete-evidence recall@100": 0.6682289932289932,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.24309030928343545,
+        "recall@50": 0.33200010165440075,
+        "recall@100": 0.4064321596234145,
+        "recall@300": 0.5290856614787719,
+        "recall@1000": 0.6810601437504581,
+        "recall@100 95% interval": [
+          0.38331724962191904,
+          0.4295071120440849
+        ],
+        "mrecall@100": 0.016877637130801686,
+        "complete-evidence recall@100": 0.5598574463969904,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.07367094066010475,
+        "recall@50": 0.13369724528780258,
+        "recall@100": 0.2057509122718101,
+        "recall@300": 0.3530457485662594,
+        "recall@1000": 0.5522089535731176,
+        "recall@100 95% interval": [
+          0.18759355133556954,
+          0.22471313541456733
+        ],
+        "mrecall@100": 0.0022522522522522522,
+        "complete-evidence recall@100": 0.23587758065574616,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.1788900139460568,
+        "recall@50": 0.2584538746549267,
+        "recall@100": 0.32875526420031065,
+        "recall@300": 0.4586269257313289,
+        "recall@1000": 0.6289166352096348,
+        "recall@100 95% interval": [
+          0.31409733401656814,
+          0.3436758442141964
+        ],
+        "mrecall@100": 0.0734567901234568,
+        "complete-evidence recall@100": 0.45350221259736456,
+        "complete-evidence queries": 801
+      }
+    },
+    "B3c": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.13278570366866427,
+        "recall@50": 0.19303426892236283,
+        "recall@100": 0.26209600652349097,
+        "recall@300": 0.39694575727217796,
+        "recall@1000": 0.5777151088171864,
+        "recall@100 95% interval": [
+          0.23182542294710826,
+          0.29232952567582554
+        ],
+        "mrecall@100": 0.10950413223140495,
+        "complete-evidence recall@100": 0.43225365903937335,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.15533381781617076,
+        "recall@50": 0.22220718088241306,
+        "recall@100": 0.2937336924341568,
+        "recall@300": 0.43517056051963177,
+        "recall@1000": 0.6135466570409295,
+        "recall@100 95% interval": [
+          0.2512983939259055,
+          0.3378328948008476
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.447156524595549,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.10869583812645653,
+        "recall@50": 0.1618666279394032,
+        "recall@100": 0.22829506003773686,
+        "recall@300": 0.35610729226421456,
+        "recall@1000": 0.5394335402020763,
+        "recall@100 95% interval": [
+          0.18632055006360396,
+          0.2712161305563753
+        ],
+        "mrecall@100": 0.10256410256410256,
+        "complete-evidence recall@100": 0.41118409049443533,
+        "complete-evidence queries": 87
+      }
+    },
+    "B4": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.13150340011363346,
+        "recall@50": 0.19511224677121614,
+        "recall@100": 0.2725187533736807,
+        "recall@300": 0.4009354665496722,
+        "recall@1000": 0.5798073754576581,
+        "recall@100 95% interval": [
+          0.24278173414947035,
+          0.30315249110935133
+        ],
+        "mrecall@100": 0.1115702479338843,
+        "complete-evidence recall@100": 0.4467546210403353,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.15086055774291068,
+        "recall@50": 0.21720071758307052,
+        "recall@100": 0.29089379694952455,
+        "recall@300": 0.42295041669716593,
+        "recall@1000": 0.605231208523159,
+        "recall@100 95% interval": [
+          0.2497540449205078,
+          0.33339177988162505
+        ],
+        "mrecall@100": 0.116,
+        "complete-evidence recall@100": 0.46836190006921713,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11082267615073044,
+        "recall@50": 0.17151345316880762,
+        "recall@100": 0.25288729656188175,
+        "recall@300": 0.37741522066559774,
+        "recall@1000": 0.552645160644089,
+        "recall@100 95% interval": [
+          0.2106061502722042,
+          0.2955694080983956
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4162063989650196,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.33993237771765483,
+        "recall@50": 0.44128123638164257,
+        "recall@100": 0.5184722794610388,
+        "recall@300": 0.6443311611454665,
+        "recall@1000": 0.7706431125562975,
+        "recall@100 95% interval": [
+          0.47189179707290013,
+          0.5641629185384911
+        ],
+        "mrecall@100": 0.19724770642201836,
+        "complete-evidence recall@100": 0.6668099599515529,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.2403632120641859,
+        "recall@50": 0.3352462243348711,
+        "recall@100": 0.4159302711084366,
+        "recall@300": 0.544407915381433,
+        "recall@1000": 0.6923991089941731,
+        "recall@100 95% interval": [
+          0.39239628500535445,
+          0.4390688936157643
+        ],
+        "mrecall@100": 0.014767932489451477,
+        "complete-evidence recall@100": 0.57223655030502,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.0696128557293418,
+        "recall@50": 0.13214971230644604,
+        "recall@100": 0.2041313019350945,
+        "recall@300": 0.3433394239218543,
+        "recall@1000": 0.5276616662646074,
+        "recall@100 95% interval": [
+          0.18544703369877516,
+          0.22361662389429418
+        ],
+        "mrecall@100": 0.01126126126126126,
+        "complete-evidence recall@100": 0.2597718630931492,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.1744402311479625,
+        "recall@50": 0.25198445652299856,
+        "recall@100": 0.3288341235308326,
+        "recall@300": 0.459882108056701,
+        "recall@1000": 0.6241394603354957,
+        "recall@100 95% interval": [
+          0.3140324768570544,
+          0.3441266539211567
+        ],
+        "mrecall@100": 0.06728395061728396,
+        "complete-evidence recall@100": 0.4606184778486816,
+        "complete-evidence queries": 801
+      }
+    },
+    "B4c": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.1191192871704539,
+        "recall@50": 0.19140647966967914,
+        "recall@100": 0.26265714631860076,
+        "recall@300": 0.392482011054984,
+        "recall@1000": 0.5602879059308326,
+        "recall@100 95% interval": [
+          0.23392496618729094,
+          0.2921391709847788
+        ],
+        "mrecall@100": 0.10537190082644628,
+        "complete-evidence recall@100": 0.4246550539407682,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.13384970584970585,
+        "recall@50": 0.21592665772480016,
+        "recall@100": 0.28868197176060956,
+        "recall@300": 0.41698054604494234,
+        "recall@1000": 0.5871356409328545,
+        "recall@100 95% interval": [
+          0.24843907447815344,
+          0.3304805560289384
+        ],
+        "mrecall@100": 0.108,
+        "complete-evidence recall@100": 0.4441133166742923,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.10338166037638133,
+        "recall@50": 0.16520970824326783,
+        "recall@100": 0.234852845632694,
+        "recall@300": 0.36630836256143867,
+        "recall@1000": 0.5316044283645697,
+        "recall@100 95% interval": [
+          0.1941975153988679,
+          0.278139505820154
+        ],
+        "mrecall@100": 0.10256410256410256,
+        "complete-evidence recall@100": 0.3971450962830273,
+        "complete-evidence queries": 87
+      }
+    },
+    "B5-average": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.060349742951513546,
+        "recall@50": 0.11093278572857289,
+        "recall@100": 0.15660185174735938,
+        "recall@300": 0.2617816078258438,
+        "recall@1000": 0.4065183631567993,
+        "recall@100 95% interval": [
+          0.1337100726173381,
+          0.18038648063838644
+        ],
+        "mrecall@100": 0.049586776859504134,
+        "complete-evidence recall@100": 0.24005102040816326,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.07945882181114379,
+        "recall@50": 0.14228707484465997,
+        "recall@100": 0.1952487941710852,
+        "recall@300": 0.30181909918426947,
+        "recall@1000": 0.44892026817351893,
+        "recall@100 95% interval": [
+          0.16050354315962675,
+          0.23206244106770416
+        ],
+        "mrecall@100": 0.064,
+        "complete-evidence recall@100": 0.27520325203252033,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.03993406040917353,
+        "recall@50": 0.07743461359600123,
+        "recall@100": 0.11531238334594292,
+        "recall@300": 0.2190065102206882,
+        "recall@1000": 0.3612171825833809,
+        "recall@100 95% interval": [
+          0.08760834389864366,
+          0.14491927530530468
+        ],
+        "mrecall@100": 0.03418803418803419,
+        "complete-evidence recall@100": 0.19035303776683088,
+        "complete-evidence queries": 87
+      }
+    },
+    "B5-minimum": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.0494151886494785,
+        "recall@50": 0.08491904598427895,
+        "recall@100": 0.12864769717037647,
+        "recall@300": 0.20578474474981587,
+        "recall@1000": 0.3290941275878781,
+        "recall@100 95% interval": [
+          0.10810804803569601,
+          0.1504689976163047
+        ],
+        "mrecall@100": 0.0371900826446281,
+        "complete-evidence recall@100": 0.18461571497285784,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.07032881872169798,
+        "recall@50": 0.11776891914415134,
+        "recall@100": 0.17375794637079467,
+        "recall@300": 0.25793335527561534,
+        "recall@1000": 0.36979196951998805,
+        "recall@100 95% interval": [
+          0.14216941732974628,
+          0.20635438891517838
+        ],
+        "mrecall@100": 0.048,
+        "complete-evidence recall@100": 0.21821730663194078,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.02707156677744913,
+        "recall@50": 0.04982302765108195,
+        "recall@100": 0.08045298648616898,
+        "recall@300": 0.15007041726498738,
+        "recall@1000": 0.28561352723305966,
+        "recall@100 95% interval": [
+          0.05672820308566916,
+          0.10716616528268111
+        ],
+        "mrecall@100": 0.02564102564102564,
+        "complete-evidence recall@100": 0.13711001642036125,
+        "complete-evidence queries": 87
+      }
+    },
+    "B6-average": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.08516030335731356,
+        "recall@50": 0.13976999172976323,
+        "recall@100": 0.19691013203889646,
+        "recall@300": 0.3207107919287768,
+        "recall@1000": 0.48698443945506287,
+        "recall@100 95% interval": [
+          0.17128841582050738,
+          0.2235220321013117
+        ],
+        "mrecall@100": 0.05991735537190083,
+        "complete-evidence recall@100": 0.32673675530818386,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.11340593458828752,
+        "recall@50": 0.1806522399169458,
+        "recall@100": 0.2518299889481004,
+        "recall@300": 0.3690476011432668,
+        "recall@1000": 0.5415295305485709,
+        "recall@100 95% interval": [
+          0.21272828858147355,
+          0.2918388562740149
+        ],
+        "mrecall@100": 0.084,
+        "complete-evidence recall@100": 0.3801396661152759,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.05498334691396531,
+        "recall@50": 0.09609237614516648,
+        "recall@100": 0.1382350712384649,
+        "recall@300": 0.26906890174235576,
+        "recall@1000": 0.42870976948336637,
+        "recall@100 95% interval": [
+          0.10772018393106252,
+          0.17036560807182033
+        ],
+        "mrecall@100": 0.03418803418803419,
+        "complete-evidence recall@100": 0.2512360883050538,
+        "complete-evidence queries": 87
+      }
+    },
+    "B6-minimum": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.07671488223870333,
+        "recall@50": 0.12421290847244906,
+        "recall@100": 0.16092993732664435,
+        "recall@300": 0.2461019303911354,
+        "recall@1000": 0.37519355759735207,
+        "recall@100 95% interval": [
+          0.137313193976749,
+          0.1861540201573232
+        ],
+        "mrecall@100": 0.05371900826446281,
+        "complete-evidence recall@100": 0.26280595066309353,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.11586769505004799,
+        "recall@50": 0.17093456706692,
+        "recall@100": 0.208542722705571,
+        "recall@300": 0.3098068647554716,
+        "recall@1000": 0.4491056622599966,
+        "recall@100 95% interval": [
+          0.17118027933023286,
+          0.24678658382982682
+        ],
+        "mrecall@100": 0.072,
+        "complete-evidence recall@100": 0.33644634498293036,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.03488495402145478,
+        "recall@50": 0.07429660655527925,
+        "recall@100": 0.11006157687907311,
+        "recall@300": 0.1780411030788105,
+        "recall@1000": 0.29622763381247547,
+        "recall@100 95% interval": [
+          0.08292441801397306,
+          0.1398006327055158
+        ],
+        "mrecall@100": 0.03418803418803419,
+        "complete-evidence recall@100": 0.15869366903849663,
+        "complete-evidence queries": 87
+      }
+    },
+    "B7-average": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.11276943272535986,
+        "recall@50": 0.1825553610249002,
+        "recall@100": 0.24747114394019698,
+        "recall@300": 0.3775966345422695,
+        "recall@1000": 0.5379008298132342,
+        "recall@100 95% interval": [
+          0.2194509690682739,
+          0.27670305418654684
+        ],
+        "mrecall@100": 0.09090909090909091,
+        "complete-evidence recall@100": 0.4280181062323919,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.1438889400589091,
+        "recall@50": 0.22247011052243248,
+        "recall@100": 0.2861801116324336,
+        "recall@300": 0.4164179571718271,
+        "recall@1000": 0.5735351104176182,
+        "recall@100 95% interval": [
+          0.24494742017700216,
+          0.32846937052713365
+        ],
+        "mrecall@100": 0.108,
+        "complete-evidence recall@100": 0.480210643015521,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.07952209583054229,
+        "recall@50": 0.139911397886511,
+        "recall@100": 0.20611540922626895,
+        "recall@300": 0.3361208625021438,
+        "recall@1000": 0.49983001720171283,
+        "recall@100 95% interval": [
+          0.16844804827176618,
+          0.24450845965316176
+        ],
+        "mrecall@100": 0.07264957264957266,
+        "complete-evidence recall@100": 0.3542286576769335,
+        "complete-evidence queries": 87
+      }
+    },
+    "B7-minimum": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.09778718498606302,
+        "recall@50": 0.15155853416030476,
+        "recall@100": 0.20343061989262062,
+        "recall@300": 0.28737903222181876,
+        "recall@1000": 0.4007254604593921,
+        "recall@100 95% interval": [
+          0.17703471669061527,
+          0.23068286976891741
+        ],
+        "mrecall@100": 0.0743801652892562,
+        "complete-evidence recall@100": 0.32757094757094757,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.12970136488898099,
+        "recall@50": 0.19869154137915748,
+        "recall@100": 0.26716509297376173,
+        "recall@300": 0.348482318953836,
+        "recall@1000": 0.4554480649553405,
+        "recall@100 95% interval": [
+          0.22695862450758736,
+          0.3085835782140116
+        ],
+        "mrecall@100": 0.1,
+        "complete-evidence recall@100": 0.403489306538087,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.06369083893593698,
+        "recall@50": 0.10120275721708602,
+        "recall@100": 0.13533823412217078,
+        "recall@300": 0.22209774297821055,
+        "recall@1000": 0.34226113941671216,
+        "recall@100 95% interval": [
+          0.10403835356064807,
+          0.16796091175074016
+        ],
+        "mrecall@100": 0.04700854700854701,
+        "complete-evidence recall@100": 0.22023809523809523,
+        "complete-evidence queries": 87
+      }
+    },
+    "B8": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.1393600807637921,
+        "recall@50": 0.22354504731985028,
+        "recall@100": 0.29608111706266593,
+        "recall@300": 0.42404189804777975,
+        "recall@1000": 0.5860611215835994,
+        "recall@100 95% interval": [
+          0.26561428892564515,
+          0.32714957823323354
+        ],
+        "mrecall@100": 0.11363636363636363,
+        "complete-evidence recall@100": 0.47034443070157356,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.1596729784835048,
+        "recall@50": 0.25972626513493385,
+        "recall@100": 0.3334833440725081,
+        "recall@300": 0.45553293873309353,
+        "recall@1000": 0.6218126397166646,
+        "recall@100 95% interval": [
+          0.29147586132907344,
+          0.3775586094727426
+        ],
+        "mrecall@100": 0.132,
+        "complete-evidence recall@100": 0.4879444855054611,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11765826696068024,
+        "recall@50": 0.18488990008151318,
+        "recall@100": 0.25612147282138154,
+        "recall@300": 0.3903976238113334,
+        "recall@1000": 0.5478650552021196,
+        "recall@100 95% interval": [
+          0.2148585613501367,
+          0.29897047144126054
+        ],
+        "mrecall@100": 0.09401709401709402,
+        "complete-evidence recall@100": 0.44546159459952567,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.40418241242509145,
+        "recall@50": 0.5231300879431933,
+        "recall@100": 0.5959809453406252,
+        "recall@300": 0.7163816362768276,
+        "recall@1000": 0.8232531112599352,
+        "recall@100 95% interval": [
+          0.5500553279602235,
+          0.6433452423998738
+        ],
+        "mrecall@100": 0.29357798165137616,
+        "complete-evidence recall@100": 0.7241032811829272,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.27647865527685844,
+        "recall@50": 0.38036856649350276,
+        "recall@100": 0.46183907775836686,
+        "recall@300": 0.5912086031327615,
+        "recall@1000": 0.7233075828076221,
+        "recall@100 95% interval": [
+          0.4389265794181267,
+          0.4847824558329749
+        ],
+        "mrecall@100": 0.027426160337552744,
+        "complete-evidence recall@100": 0.5936868057428787,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.06457846538148396,
+        "recall@50": 0.12374728592801347,
+        "recall@100": 0.18681182507614397,
+        "recall@300": 0.3244744935050663,
+        "recall@1000": 0.5168519880884431,
+        "recall@100 95% interval": [
+          0.167821766813398,
+          0.2067441984348911
+        ],
+        "mrecall@100": 0.009009009009009009,
+        "complete-evidence recall@100": 0.23789647264223535,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.19462084335120683,
+        "recall@50": 0.2823929984841864,
+        "recall@100": 0.3549896789715188,
+        "recall@300": 0.4850043384966989,
+        "recall@1000": 0.6391684185575368,
+        "recall@100 95% interval": [
+          0.33943019042526884,
+          0.3705710429094967
+        ],
+        "mrecall@100": 0.08395061728395062,
+        "complete-evidence recall@100": 0.4749210683574849,
+        "complete-evidence queries": 801
+      }
+    },
+    "B9": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.14267340528550645,
+        "recall@50": 0.23708231810499739,
+        "recall@100": 0.32142617065497536,
+        "recall@300": 0.4431439026819371,
+        "recall@1000": 0.6080625383214584,
+        "recall@100 95% interval": [
+          0.2897185601376462,
+          0.35389436272195995
+        ],
+        "mrecall@100": 0.1384297520661157,
+        "complete-evidence recall@100": 0.5073309626881055,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.17298776345773248,
+        "recall@50": 0.25974445822495357,
+        "recall@100": 0.3545669279121291,
+        "recall@300": 0.47714269060832526,
+        "recall@1000": 0.6453535022425115,
+        "recall@100 95% interval": [
+          0.3094137381899147,
+          0.4018353770936666
+        ],
+        "mrecall@100": 0.156,
+        "complete-evidence recall@100": 0.5307473691620033,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11028627048611965,
+        "recall@50": 0.21287062994265105,
+        "recall@100": 0.28601937871357175,
+        "recall@300": 0.4068204113075908,
+        "recall@1000": 0.5682217649015299,
+        "recall@100 95% interval": [
+          0.24332414632494764,
+          0.32975980308795166
+        ],
+        "mrecall@100": 0.11965811965811966,
+        "complete-evidence recall@100": 0.47422500870776735,
+        "complete-evidence queries": 87
+      }
+    },
+    "B9c": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.13983157491540293,
+        "recall@50": 0.23575133733186787,
+        "recall@100": 0.3073555342611742,
+        "recall@300": 0.43271707346312993,
+        "recall@1000": 0.6027393983011675,
+        "recall@100 95% interval": [
+          0.2765317468960278,
+          0.33833242116180234
+        ],
+        "mrecall@100": 0.12396694214876033,
+        "complete-evidence recall@100": 0.47711004603861745,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.1620205119957442,
+        "recall@50": 0.2650675351480305,
+        "recall@100": 0.3455116015391557,
+        "recall@300": 0.47133754599373795,
+        "recall@1000": 0.6406333440381428,
+        "recall@100 95% interval": [
+          0.3020853473083504,
+          0.39114016586698475
+        ],
+        "mrecall@100": 0.14,
+        "complete-evidence recall@100": 0.5075640258567088,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.11612544555606395,
+        "recall@50": 0.20443061316930095,
+        "recall@100": 0.2665905051180315,
+        "recall@300": 0.391455884862053,
+        "recall@1000": 0.5622544135394417,
+        "recall@100 95% interval": [
+          0.22605051717631844,
+          0.30917621268842044
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.43405441939924705,
+        "complete-evidence queries": 87
+      }
+    },
+    "C-links": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.2228928411860409,
+        "recall@50": 0.30516663853144865,
+        "recall@100": 0.3497443138799355,
+        "recall@300": 0.39267649200836263,
+        "recall@1000": 0.39267649200836263,
+        "recall@100 95% interval": [
+          0.31749698246316815,
+          0.38319546147092653
+        ],
+        "mrecall@100": 0.15495867768595042,
+        "complete-evidence recall@100": 0.5258781694495981,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.26454839936465324,
+        "recall@50": 0.35593560356052617,
+        "recall@100": 0.4030760828438847,
+        "recall@300": 0.4378355158085808,
+        "recall@1000": 0.4378355158085808,
+        "recall@100 95% interval": [
+          0.3581710122634504,
+          0.44949662733637186
+        ],
+        "mrecall@100": 0.184,
+        "complete-evidence recall@100": 0.5460082825936485,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.1783890397131645,
+        "recall@50": 0.2509262912781608,
+        "recall@100": 0.2927659282346906,
+        "recall@300": 0.34442967170898425,
+        "recall@1000": 0.34442967170898425,
+        "recall@100 95% interval": [
+          0.2488702311238431,
+          0.33837124312438377
+        ],
+        "mrecall@100": 0.12393162393162394,
+        "complete-evidence recall@100": 0.49741835431490605,
+        "complete-evidence queries": 87
+      }
+    },
+    "C-random": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.21853088496825865,
+        "recall@50": 0.2857968338460177,
+        "recall@100": 0.32716618267673075,
+        "recall@300": 0.33692841862058653,
+        "recall@1000": 0.33692841862058653,
+        "recall@100 95% interval": [
+          0.29529375714006023,
+          0.3593375917734734
+        ],
+        "mrecall@100": 0.1322314049586777,
+        "complete-evidence recall@100": 0.49088693052978766,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.2568748364982111,
+        "recall@50": 0.3346991650935923,
+        "recall@100": 0.3706475161577329,
+        "recall@300": 0.37972702553724225,
+        "recall@1000": 0.37972702553724225,
+        "recall@100 95% interval": [
+          0.32681604300670086,
+          0.4168981182955331
+        ],
+        "mrecall@100": 0.156,
+        "complete-evidence recall@100": 0.5124189044920752,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.17756512478668546,
+        "recall@50": 0.2335507534533096,
+        "recall@100": 0.28071176656454894,
+        "recall@300": 0.2912034112309972,
+        "recall@1000": 0.2912034112309972,
+        "recall@100 95% interval": [
+          0.23856157040729756,
+          0.32379807628423374
+        ],
+        "mrecall@100": 0.10683760683760683,
+        "complete-evidence recall@100": 0.4604451742382777,
+        "complete-evidence queries": 87
+      }
+    },
+    "D-one-vector-300": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.16799670065284272,
+        "recall@50": 0.24739776925597806,
+        "recall@100": 0.3156262110061556,
+        "recall@300": 0.44174170654425815,
+        "recall@1000": 0.6125188064340797,
+        "recall@100 95% interval": [
+          0.2847168291104693,
+          0.34742164284677574
+        ],
+        "mrecall@100": 0.13429752066115702,
+        "complete-evidence recall@100": 0.47007352435923866,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.20682508846502654,
+        "recall@50": 0.29201473875281925,
+        "recall@100": 0.3642324402291895,
+        "recall@300": 0.4873767716116013,
+        "recall@1000": 0.6335804483957734,
+        "recall@100 95% interval": [
+          0.32121284611630196,
+          0.40929174154062314
+        ],
+        "mrecall@100": 0.156,
+        "complete-evidence recall@100": 0.494882917443893,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.1265133803406805,
+        "recall@50": 0.1997300668020879,
+        "recall@100": 0.26369647893026477,
+        "recall@300": 0.39298629514752403,
+        "recall@1000": 0.5900170522015008,
+        "recall@100 95% interval": [
+          0.22045358320245195,
+          0.30824625762832775
+        ],
+        "mrecall@100": 0.1111111111111111,
+        "complete-evidence recall@100": 0.43499817551541686,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.39407780223740113,
+        "recall@50": 0.5226411633633564,
+        "recall@100": 0.5786269938107641,
+        "recall@300": 0.7136368880627835,
+        "recall@1000": 0.8242653662726376,
+        "recall@100 95% interval": [
+          0.5355641585922496,
+          0.6207930408454674
+        ],
+        "mrecall@100": 0.2018348623853211,
+        "complete-evidence recall@100": 0.6368050828227819,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.2712422019308115,
+        "recall@50": 0.3749127639791217,
+        "recall@100": 0.4625253542583166,
+        "recall@300": 0.5974315685606197,
+        "recall@1000": 0.7358830385337224,
+        "recall@100 95% interval": [
+          0.44136389196234105,
+          0.4837519351963583
+        ],
+        "mrecall@100": 0.006329113924050633,
+        "complete-evidence recall@100": 0.5515901156416213,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.0884167483045192,
+        "recall@50": 0.16380249043755238,
+        "recall@100": 0.2429002110697157,
+        "recall@300": 0.398927915346259,
+        "recall@1000": 0.5962451569456213,
+        "recall@100 95% interval": [
+          0.2218580133699619,
+          0.26485979483851
+        ],
+        "mrecall@100": 0.013513513513513514,
+        "complete-evidence recall@100": 0.2801011018172035,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.2068180271395929,
+        "recall@50": 0.2988353393910383,
+        "recall@100": 0.3740669644513097,
+        "recall@300": 0.5121496206645558,
+        "recall@1000": 0.6726483716730678,
+        "recall@100 95% interval": [
+          0.35919154306166795,
+          0.3891924693354504
+        ],
+        "mrecall@100": 0.0728395061728395,
+        "complete-evidence recall@100": 0.4622510393115442,
+        "complete-evidence queries": 801
+      }
+    },
+    "D-one-vector": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.15992439531814068,
+        "recall@50": 0.25380747259873093,
+        "recall@100": 0.32896165045852893,
+        "recall@300": 0.45618779309018676,
+        "recall@1000": 0.6215600484389824,
+        "recall@100 95% interval": [
+          0.2979039099290571,
+          0.36071228317591825
+        ],
+        "mrecall@100": 0.14256198347107438,
+        "complete-evidence recall@100": 0.47865027829313544,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.19699406001635103,
+        "recall@50": 0.296670834703652,
+        "recall@100": 0.37991739620888226,
+        "recall@300": 0.4991813855391255,
+        "recall@1000": 0.6391368736698458,
+        "recall@100 95% interval": [
+          0.33643885013378433,
+          0.4249114783144272
+        ],
+        "mrecall@100": 0.168,
+        "complete-evidence recall@100": 0.5005056370910029,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.12032005269184756,
+        "recall@50": 0.2080132823156956,
+        "recall@100": 0.2745217511525958,
+        "recall@300": 0.4102544678242265,
+        "recall@1000": 0.6027813890042991,
+        "recall@100 95% interval": [
+          0.23109703929038394,
+          0.3186430332784499
+        ],
+        "mrecall@100": 0.11538461538461539,
+        "complete-evidence recall@100": 0.4477513227513228,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.3916830623520699,
+        "recall@50": 0.5133602196476766,
+        "recall@100": 0.5825588101529321,
+        "recall@300": 0.7082693648768933,
+        "recall@1000": 0.8163531233341569,
+        "recall@100 95% interval": [
+          0.5386505833851399,
+          0.6257258589589474
+        ],
+        "mrecall@100": 0.22018348623853212,
+        "complete-evidence recall@100": 0.6300795811857759,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.26934342010247286,
+        "recall@50": 0.3742298709717489,
+        "recall@100": 0.4615139582487331,
+        "recall@300": 0.5993812022758411,
+        "recall@1000": 0.7390488842782902,
+        "recall@100 95% interval": [
+          0.44024944106256325,
+          0.4825929575009171
+        ],
+        "mrecall@100": 0.006329113924050633,
+        "complete-evidence recall@100": 0.5518159416014621,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.08815507681606753,
+        "recall@50": 0.16479021448061695,
+        "recall@100": 0.2407219064533306,
+        "recall@300": 0.40216797660683107,
+        "recall@1000": 0.6010330563639388,
+        "recall@100 95% interval": [
+          0.2198162817718255,
+          0.26250966288335675
+        ],
+        "mrecall@100": 0.015765765765765764,
+        "complete-evidence recall@100": 0.2806001554942233,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.20345675935903548,
+        "recall@50": 0.29957232017961866,
+        "recall@100": 0.3776872852533614,
+        "recall@300": 0.5172017807969104,
+        "recall@1000": 0.6765233904350691,
+        "recall@100 95% interval": [
+          0.3628009788392986,
+          0.39293243016218077
+        ],
+        "mrecall@100": 0.07839506172839507,
+        "complete-evidence recall@100": 0.46376609947533287,
+        "complete-evidence queries": 801
+      }
+    },
+    "D-words-300": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.2153976660292546,
+        "recall@50": 0.2955614317781852,
+        "recall@100": 0.3787418004589633,
+        "recall@300": 0.5197255486736367,
+        "recall@1000": 0.6904972657073953,
+        "recall@100 95% interval": [
+          0.345837157919597,
+          0.4128039030835343
+        ],
+        "mrecall@100": 0.16942148760330578,
+        "complete-evidence recall@100": 0.5656751185322614,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.25281084101656853,
+        "recall@50": 0.34853869403730087,
+        "recall@100": 0.43309057050620514,
+        "recall@300": 0.5687411107812037,
+        "recall@1000": 0.70970385464209,
+        "recall@100 95% interval": [
+          0.3866780891532787,
+          0.48042980742211
+        ],
+        "mrecall@100": 0.212,
+        "complete-evidence recall@100": 0.6031429275331713,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.17542632523084217,
+        "recall@50": 0.2389617926124634,
+        "recall@100": 0.32067687519481597,
+        "recall@300": 0.46735849513991135,
+        "recall@1000": 0.6699774057344312,
+        "recall@100 95% interval": [
+          0.2769213750318874,
+          0.366750144548926
+        ],
+        "mrecall@100": 0.12393162393162394,
+        "complete-evidence recall@100": 0.5127033885654575,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.5284522969937092,
+        "recall@50": 0.6341545916685448,
+        "recall@100": 0.6989377632912654,
+        "recall@300": 0.7800649034070299,
+        "recall@1000": 0.8611352536628405,
+        "recall@100 95% interval": [
+          0.658128910675439,
+          0.7398689955886322
+        ],
+        "mrecall@100": 0.3532110091743119,
+        "complete-evidence recall@100": 0.8070184731689156,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.35223025936447383,
+        "recall@50": 0.4771280565770514,
+        "recall@100": 0.5643941026293967,
+        "recall@300": 0.6840138268827965,
+        "recall@1000": 0.7943928352508907,
+        "recall@100 95% interval": [
+          0.5410105033834189,
+          0.5875997790850328
+        ],
+        "mrecall@100": 0.04852320675105485,
+        "complete-evidence recall@100": 0.680247011643015,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.09220448433877226,
+        "recall@50": 0.18667512310120668,
+        "recall@100": 0.2846927524075357,
+        "recall@300": 0.4493534653364375,
+        "recall@1000": 0.6451276694987995,
+        "recall@100 95% interval": [
+          0.2603847004555692,
+          0.31012494417196423
+        ],
+        "mrecall@100": 0.02027027027027027,
+        "complete-evidence recall@100": 0.34534817818716124,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.263796916720965,
+        "recall@50": 0.36440733792521146,
+        "recall@100": 0.4503739818116753,
+        "recall@300": 0.5835412389213559,
+        "recall@1000": 0.7314241055970788,
+        "recall@100 95% interval": [
+          0.4337060107104755,
+          0.46694921251072163
+        ],
+        "mrecall@100": 0.11790123456790123,
+        "complete-evidence recall@100": 0.5694217343690913,
+        "complete-evidence queries": 801
+      }
+    },
+    "D-words": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.21669983174137794,
+        "recall@50": 0.31071943604502517,
+        "recall@100": 0.3868072124682255,
+        "recall@300": 0.5317664167056806,
+        "recall@1000": 0.6988938400088229,
+        "recall@100 95% interval": [
+          0.3548079461445088,
+          0.42005180032678796
+        ],
+        "mrecall@100": 0.17148760330578514,
+        "complete-evidence recall@100": 0.5660241874527588,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.25607520876096723,
+        "recall@50": 0.3518849105658703,
+        "recall@100": 0.4381610229295988,
+        "recall@300": 0.5752776540624838,
+        "recall@1000": 0.7170027993162668,
+        "recall@100 95% interval": [
+          0.3927526135538868,
+          0.484446293499672
+        ],
+        "mrecall@100": 0.208,
+        "complete-evidence recall@100": 0.6038840788840789,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.17463212125036368,
+        "recall@50": 0.26673922822360946,
+        "recall@100": 0.3319420303513739,
+        "recall@300": 0.48528005200824126,
+        "recall@1000": 0.6795466612615537,
+        "recall@100 95% interval": [
+          0.2891953328791217,
+          0.37743180563405615
+        ],
+        "mrecall@100": 0.13247863247863248,
+        "complete-evidence recall@100": 0.5124981340498581,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.5252372634663444,
+        "recall@50": 0.6354507385806204,
+        "recall@100": 0.7122189480113685,
+        "recall@300": 0.7893594862491318,
+        "recall@1000": 0.8709264881673778,
+        "recall@100 95% interval": [
+          0.6699181719972952,
+          0.7542399274665452
+        ],
+        "mrecall@100": 0.38073394495412843,
+        "complete-evidence recall@100": 0.8180877627780282,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.3478863742276369,
+        "recall@50": 0.4741611577889843,
+        "recall@100": 0.5668198934577722,
+        "recall@300": 0.6879676151372471,
+        "recall@1000": 0.8004525705592641,
+        "recall@100 95% interval": [
+          0.5432839334091685,
+          0.5902881629572293
+        ],
+        "mrecall@100": 0.05907172995780591,
+        "complete-evidence recall@100": 0.6853600767713041,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.09300003039360624,
+        "recall@50": 0.18285554232729156,
+        "recall@100": 0.2862608293045599,
+        "recall@300": 0.4600221513630956,
+        "recall@1000": 0.65977236043993,
+        "recall@100 95% interval": [
+          0.2617522691127084,
+          0.3119241793961221
+        ],
+        "mrecall@100": 0.02252252252252252,
+        "complete-evidence recall@100": 0.3484924679839934,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.26270036844268585,
+        "recall@50": 0.3671955047170762,
+        "recall@100": 0.4557104069205606,
+        "recall@300": 0.5924702459679814,
+        "recall@1000": 0.7410370613982585,
+        "recall@100 95% interval": [
+          0.43924182732673733,
+          0.4722572826190047
+        ],
+        "mrecall@100": 0.1259259259259259,
+        "complete-evidence recall@100": 0.5735460144592692,
+        "complete-evidence queries": 801
+      }
+    },
+    "E-reranked": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.24243201105455792,
+        "recall@50": 0.34476271852864615,
+        "recall@100": 0.43237493198001925,
+        "recall@300": 0.5317664167056806,
+        "recall@1000": 0.5317664167056806,
+        "recall@100 95% interval": [
+          0.39988772100504666,
+          0.46653145052786327
+        ],
+        "mrecall@100": 0.2066115702479339,
+        "complete-evidence recall@100": 0.6322223940081083,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.27483361928748923,
+        "recall@50": 0.39383104881015096,
+        "recall@100": 0.48162458386127116,
+        "recall@300": 0.5752776540624838,
+        "recall@1000": 0.5752776540624838,
+        "recall@100 95% interval": [
+          0.43506547866005685,
+          0.5283603327889861
+        ],
+        "mrecall@100": 0.244,
+        "complete-evidence recall@100": 0.645944931310785,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.20781490824159712,
+        "recall@50": 0.2923392887407137,
+        "recall@100": 0.3797577825342372,
+        "recall@300": 0.48528005200824126,
+        "recall@1000": 0.48528005200824126,
+        "recall@100 95% interval": [
+          0.3330686480718483,
+          0.4275647039276028
+        ],
+        "mrecall@100": 0.16666666666666666,
+        "complete-evidence recall@100": 0.6128215654077723,
+        "complete-evidence queries": 87
+      }
+    },
+    "F-learned": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.24036507546489508,
+        "recall@50": 0.3463991786443364,
+        "recall@100": 0.43025345086999134,
+        "recall@300": 0.542925463641312,
+        "recall@1000": 0.542925463641312,
+        "recall@100 95% interval": [
+          0.3968977252579338,
+          0.46425688005394977
+        ],
+        "mrecall@100": 0.2066115702479339,
+        "complete-evidence recall@100": 0.6200001717858861,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.2734669526208226,
+        "recall@50": 0.39270414179903346,
+        "recall@100": 0.48105099575347254,
+        "recall@300": 0.585947792816059,
+        "recall@1000": 0.585947792816059,
+        "recall@100 95% interval": [
+          0.43466226920740075,
+          0.5276727725044134
+        ],
+        "mrecall@100": 0.236,
+        "complete-evidence recall@100": 0.6522554229871304,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.20499982209317766,
+        "recall@50": 0.2969280641628224,
+        "recall@100": 0.37598256958422077,
+        "recall@300": 0.49696143674521465,
+        "recall@1000": 0.49696143674521465,
+        "recall@100 95% interval": [
+          0.3299254644597285,
+          0.42304526465866965
+        ],
+        "mrecall@100": 0.1752136752136752,
+        "complete-evidence recall@100": 0.5743979200875753,
+        "complete-evidence queries": 87
+      }
+    },
+    "F-shuffled": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.24158080867687665,
+        "recall@50": 0.34990713400635876,
+        "recall@100": 0.4402241219314819,
+        "recall@300": 0.5350497562353581,
+        "recall@1000": 0.5350497562353581,
+        "recall@100 95% interval": [
+          0.4068812395382332,
+          0.47484143165533965
+        ],
+        "mrecall@100": 0.21487603305785125,
+        "complete-evidence recall@100": 0.636201985844843,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.2736474519460588,
+        "recall@50": 0.3962463370307024,
+        "recall@100": 0.48787072456267505,
+        "recall@300": 0.573822447985451,
+        "recall@1000": 0.573822447985451,
+        "recall@100 95% interval": [
+          0.44147117885038933,
+          0.5345988978659799
+        ],
+        "mrecall@100": 0.244,
+        "complete-evidence recall@100": 0.6529910017714895,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.20732157441492996,
+        "recall@50": 0.3003994384675301,
+        "recall@100": 0.389319631940891,
+        "recall@300": 0.4936259402630364,
+        "recall@1000": 0.4936259402630364,
+        "recall@100 95% interval": [
+          0.3424535813376906,
+          0.43804083479311207
+        ],
+        "mrecall@100": 0.18376068376068377,
+        "complete-evidence recall@100": 0.6124657909140668,
+        "complete-evidence queries": 87
+      }
+    },
+    "G-conditions": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.2458339907660904,
+        "recall@50": 0.3433224959225714,
+        "recall@100": 0.41930272644154,
+        "recall@300": 0.5317664167056806,
+        "recall@1000": 0.5317664167056806,
+        "recall@100 95% interval": [
+          0.38665461646358473,
+          0.4534131350861851
+        ],
+        "mrecall@100": 0.19834710743801653,
+        "complete-evidence recall@100": 0.6170732838589981,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.2888400984292625,
+        "recall@50": 0.39081103940778866,
+        "recall@100": 0.4706200978244322,
+        "recall@300": 0.5752776540624838,
+        "recall@1000": 0.5752776540624838,
+        "recall@100 95% interval": [
+          0.42376085392162016,
+          0.5172264503771083
+        ],
+        "mrecall@100": 0.24,
+        "complete-evidence recall@100": 0.6366856720515257,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.19988729454475265,
+        "recall@50": 0.292586872540929,
+        "recall@100": 0.364476474964091,
+        "recall@300": 0.48528005200824126,
+        "recall@1000": 0.48528005200824126,
+        "recall@100 95% interval": [
+          0.3190703827727772,
+          0.41031569896520376
+        ],
+        "mrecall@100": 0.15384615384615385,
+        "complete-evidence recall@100": 0.5893454246902523,
+        "complete-evidence queries": 87
+      }
+    },
+    "H-all-types": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.24243201105455792,
+        "recall@50": 0.34476271852864615,
+        "recall@100": 0.43237493198001925,
+        "recall@300": 0.5317664167056806,
+        "recall@1000": 0.5317664167056806,
+        "recall@100 95% interval": [
+          0.39988772100504666,
+          0.46653145052786327
+        ],
+        "mrecall@100": 0.2066115702479339,
+        "complete-evidence recall@100": 0.6322223940081083,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.27483361928748923,
+        "recall@50": 0.39383104881015096,
+        "recall@100": 0.48162458386127116,
+        "recall@300": 0.5752776540624838,
+        "recall@1000": 0.5752776540624838,
+        "recall@100 95% interval": [
+          0.43506547866005685,
+          0.5283603327889861
+        ],
+        "mrecall@100": 0.244,
+        "complete-evidence recall@100": 0.645944931310785,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.20781490824159712,
+        "recall@50": 0.2923392887407137,
+        "recall@100": 0.3797577825342372,
+        "recall@300": 0.48528005200824126,
+        "recall@1000": 0.48528005200824126,
+        "recall@100 95% interval": [
+          0.3330686480718483,
+          0.4275647039276028
+        ],
+        "mrecall@100": 0.16666666666666666,
+        "complete-evidence recall@100": 0.6128215654077723,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.5425962390383527,
+        "recall@50": 0.6671663477813533,
+        "recall@100": 0.7328946656088631,
+        "recall@300": 0.7893594862491318,
+        "recall@1000": 0.7893594862491318,
+        "recall@100 95% interval": [
+          0.6915675432874383,
+          0.7742683781003266
+        ],
+        "mrecall@100": 0.41743119266055045,
+        "complete-evidence recall@100": 0.8252048590544167,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.38223442757625853,
+        "recall@50": 0.5234320324074213,
+        "recall@100": 0.602752816500759,
+        "recall@300": 0.6879676151372471,
+        "recall@1000": 0.6879676151372471,
+        "recall@100 95% interval": [
+          0.5797417539455446,
+          0.6251020362987202
+        ],
+        "mrecall@100": 0.06329113924050633,
+        "complete-evidence recall@100": 0.7213241350657236,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.10017213512763048,
+        "recall@50": 0.20598980307765136,
+        "recall@100": 0.32003185448425386,
+        "recall@300": 0.4600221513630956,
+        "recall@1000": 0.4600221513630956,
+        "recall@100 95% interval": [
+          0.2953930125031131,
+          0.3454654454395649
+        ],
+        "mrecall@100": 0.02702702702702703,
+        "complete-evidence recall@100": 0.3772245292372411,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.28473988896826014,
+        "recall@50": 0.40239115772333006,
+        "recall@100": 0.49187622382310486,
+        "recall@300": 0.5924702459679814,
+        "recall@1000": 0.5924702459679814,
+        "recall@100 95% interval": [
+          0.4755691177779044,
+          0.5084306300937153
+        ],
+        "mrecall@100": 0.14382716049382716,
+        "complete-evidence recall@100": 0.6112363063679723,
+        "complete-evidence queries": 801
+      }
+    },
+    "J-part-0": {
+      "AND": {
+        "queries": 162,
+        "recall@20": 0.2614546290472216,
+        "recall@50": 0.34371762748669066,
+        "recall@100": 0.4472014807390624,
+        "recall@300": 0.5787493490416034,
+        "recall@1000": 0.7846518946808477,
+        "recall@100 95% interval": [
+          0.3901987356552308,
+          0.5042318486126356
+        ],
+        "mrecall@100": 0.20987654320987653,
+        "complete-evidence recall@100": 0.7906053894425987,
+        "complete-evidence queries": 43
+      },
+      "AND-2": {
+        "queries": 89,
+        "recall@20": 0.28635727568311836,
+        "recall@50": 0.38023667967488195,
+        "recall@100": 0.4873139189150425,
+        "recall@300": 0.6234158106496959,
+        "recall@1000": 0.791524693520554,
+        "recall@100 95% interval": [
+          0.41260348188016727,
+          0.5643269573747102
+        ],
+        "mrecall@100": 0.21348314606741572,
+        "complete-evidence recall@100": 0.7811259920634921,
+        "complete-evidence queries": 32
+      },
+      "AND-3": {
+        "queries": 73,
+        "recall@20": 0.23109386808016946,
+        "recall@50": 0.29919439947643006,
+        "recall@100": 0.39829727529163467,
+        "recall@300": 0.5242929780399563,
+        "recall@1000": 0.7762727289721649,
+        "recall@100 95% interval": [
+          0.31662918568136134,
+          0.4852264879672213
+        ],
+        "mrecall@100": 0.2054794520547945,
+        "complete-evidence recall@100": 0.8181818181818182,
+        "complete-evidence queries": 11
+      },
+      "ONE": {
+        "queries": 77,
+        "recall@20": 0.550575413969025,
+        "recall@50": 0.6518238360690414,
+        "recall@100": 0.7384897060618785,
+        "recall@300": 0.8224299720892138,
+        "recall@1000": 0.9061294096385166,
+        "recall@100 95% interval": [
+          0.6736393910934289,
+          0.8010593939285487
+        ],
+        "mrecall@100": 0.4025974025974026,
+        "complete-evidence recall@100": 0.8276270026270026,
+        "complete-evidence queries": 39
+      },
+      "OR": {
+        "queries": 158,
+        "recall@20": 0.393253623947867,
+        "recall@50": 0.5281190151122451,
+        "recall@100": 0.6303722277274223,
+        "recall@300": 0.7541519171033318,
+        "recall@1000": 0.8549595356755779,
+        "recall@100 95% interval": [
+          0.5924347281769724,
+          0.667217711982899
+        ],
+        "mrecall@100": 0.0949367088607595,
+        "complete-evidence recall@100": 0.7382734845063612,
+        "complete-evidence queries": 73
+      },
+      "NOT": {
+        "queries": 144,
+        "recall@20": 0.151284398716513,
+        "recall@50": 0.24694156206185358,
+        "recall@100": 0.3585660625577744,
+        "recall@300": 0.5453071462230389,
+        "recall@1000": 0.752614864913304,
+        "recall@100 95% interval": [
+          0.316063085947128,
+          0.401173100295101
+        ],
+        "mrecall@100": 0.020833333333333332,
+        "complete-evidence recall@100": 0.42163247380638685,
+        "complete-evidence queries": 46
+      }
+    },
+    "J-part-1": {
+      "AND": {
+        "queries": 161,
+        "recall@20": 0.3557860396723058,
+        "recall@50": 0.4617211277783745,
+        "recall@100": 0.5557677968159095,
+        "recall@300": 0.7124979152126624,
+        "recall@1000": 0.8467922245415851,
+        "recall@100 95% interval": [
+          0.4967653745487356,
+          0.6136025911340677
+        ],
+        "mrecall@100": 0.30434782608695654,
+        "complete-evidence recall@100": 0.6829240204240203,
+        "complete-evidence queries": 104
+      },
+      "AND-2": {
+        "queries": 77,
+        "recall@20": 0.3948704427957373,
+        "recall@50": 0.5059426285543047,
+        "recall@100": 0.6006658198015602,
+        "recall@300": 0.7199120785486433,
+        "recall@1000": 0.8578855996732239,
+        "recall@100 95% interval": [
+          0.5143903543087079,
+          0.6822625825098333
+        ],
+        "mrecall@100": 0.3246753246753247,
+        "complete-evidence recall@100": 0.7433919022154316,
+        "complete-evidence queries": 51
+      },
+      "AND-3": {
+        "queries": 84,
+        "recall@20": 0.3199586701424937,
+        "recall@50": 0.42118475206710504,
+        "recall@100": 0.5146112757457295,
+        "recall@300": 0.7057015988213466,
+        "recall@1000": 0.8366232973375831,
+        "recall@100 95% interval": [
+          0.4327381736494131,
+          0.5962675058368335
+        ],
+        "mrecall@100": 0.2857142857142857,
+        "complete-evidence recall@100": 0.6247379454926625,
+        "complete-evidence queries": 53
+      },
+      "ONE": {
+        "queries": 76,
+        "recall@20": 0.599713702925268,
+        "recall@50": 0.7134280549013928,
+        "recall@100": 0.769535122080136,
+        "recall@300": 0.836451854163073,
+        "recall@1000": 0.8961570593149542,
+        "recall@100 95% interval": [
+          0.7015992605713002,
+          0.8339387154185456
+        ],
+        "mrecall@100": 0.4473684210526316,
+        "complete-evidence recall@100": 0.8515974765974766,
+        "complete-evidence queries": 39
+      },
+      "OR": {
+        "queries": 153,
+        "recall@20": 0.3939308378633335,
+        "recall@50": 0.5301169416851138,
+        "recall@100": 0.6246047568696752,
+        "recall@300": 0.7494398854920619,
+        "recall@1000": 0.8613046026563601,
+        "recall@100 95% interval": [
+          0.585127206357572,
+          0.6632978629099933
+        ],
+        "mrecall@100": 0.09803921568627451,
+        "complete-evidence recall@100": 0.732121592514851,
+        "complete-evidence queries": 89
+      },
+      "NOT": {
+        "queries": 150,
+        "recall@20": 0.17506416654094673,
+        "recall@50": 0.3170095976721364,
+        "recall@100": 0.42175486060780176,
+        "recall@300": 0.5868544727832653,
+        "recall@1000": 0.7564241449125351,
+        "recall@100 95% interval": [
+          0.3719616669650726,
+          0.47131453233370807
+        ],
+        "mrecall@100": 0.06,
+        "complete-evidence recall@100": 0.4603347607253857,
+        "complete-evidence queries": 128
+      }
+    },
+    "J-part-2": {
+      "AND": {
+        "queries": 161,
+        "recall@20": 0.25980565872687483,
+        "recall@50": 0.37239829383503786,
+        "recall@100": 0.4493369058749902,
+        "recall@300": 0.600577228699164,
+        "recall@1000": 0.7495441629308905,
+        "recall@100 95% interval": [
+          0.3909558004243767,
+          0.5102001078631513
+        ],
+        "mrecall@100": 0.2360248447204969,
+        "complete-evidence recall@100": 0.5945246111912779,
+        "complete-evidence queries": 63
+      },
+      "AND-2": {
+        "queries": 84,
+        "recall@20": 0.33225048760763043,
+        "recall@50": 0.4336439354296497,
+        "recall@100": 0.514406030477459,
+        "recall@300": 0.6510332921047206,
+        "recall@1000": 0.7684316675388103,
+        "recall@100 95% interval": [
+          0.4336848221223221,
+          0.5971748415275202
+        ],
+        "mrecall@100": 0.2857142857142857,
+        "complete-evidence recall@100": 0.6655808080808081,
+        "complete-evidence queries": 40
+      },
+      "AND-3": {
+        "queries": 77,
+        "recall@20": 0.180774936311505,
+        "recall@50": 0.3055848666409159,
+        "recall@100": 0.37835240630866057,
+        "recall@300": 0.5455342504385567,
+        "recall@1000": 0.7289396124495235,
+        "recall@100 95% interval": [
+          0.29452709628034307,
+          0.4636653876426603
+        ],
+        "mrecall@100": 0.18181818181818182,
+        "complete-evidence recall@100": 0.4709486166007905,
+        "complete-evidence queries": 23
+      },
+      "ONE": {
+        "queries": 65,
+        "recall@20": 0.5905548147177107,
+        "recall@50": 0.7155641229057519,
+        "recall@100": 0.7686189263225462,
+        "recall@300": 0.8607158866774252,
+        "recall@1000": 0.9094105253720638,
+        "recall@100 95% interval": [
+          0.6938813449936189,
+          0.8404471249903942
+        ],
+        "mrecall@100": 0.4461538461538462,
+        "complete-evidence recall@100": 0.8905232862375719,
+        "complete-evidence queries": 35
+      },
+      "OR": {
+        "queries": 163,
+        "recall@20": 0.3477073332289006,
+        "recall@50": 0.47933496553294647,
+        "recall@100": 0.5744624247378336,
+        "recall@300": 0.7170269705149285,
+        "recall@1000": 0.8432965848837944,
+        "recall@100 95% interval": [
+          0.5332967592662519,
+          0.6158357871563784
+        ],
+        "mrecall@100": 0.06134969325153374,
+        "complete-evidence recall@100": 0.7015180104982737,
+        "complete-evidence queries": 80
+      },
+      "NOT": {
+        "queries": 150,
+        "recall@20": 0.14744879048826418,
+        "recall@50": 0.2561048219353173,
+        "recall@100": 0.36557644508341103,
+        "recall@300": 0.5337707404681089,
+        "recall@1000": 0.7214630507091807,
+        "recall@100 95% interval": [
+          0.3206759141278685,
+          0.4114858679983874
+        ],
+        "mrecall@100": 0.04666666666666667,
+        "complete-evidence recall@100": 0.4466857515244612,
+        "complete-evidence queries": 62
+      }
+    },
+    "J-reranked": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.26985773572988603,
+        "recall@50": 0.3913527421257764,
+        "recall@100": 0.4922555954523178,
+        "recall@300": 0.6305010180052558,
+        "recall@1000": 0.6305010180052558,
+        "recall@100 95% interval": [
+          0.4588503550810172,
+          0.525694252541603
+        ],
+        "mrecall@100": 0.256198347107438,
+        "complete-evidence recall@100": 0.7046170892599464,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.3053961824553156,
+        "recall@50": 0.4350618396567313,
+        "recall@100": 0.5359824677902076,
+        "recall@300": 0.66241613493146,
+        "recall@1000": 0.66241613493146,
+        "recall@100 95% interval": [
+          0.48883315753561885,
+          0.5822282701320006
+        ],
+        "mrecall@100": 0.276,
+        "complete-evidence recall@100": 0.7376315418998346,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.23188930974117924,
+        "recall@50": 0.34465498835338876,
+        "recall@100": 0.44553885150158073,
+        "recall@300": 0.5964036708618752,
+        "recall@1000": 0.5964036708618752,
+        "recall@100 95% interval": [
+          0.3975530900515768,
+          0.4947417404127087
+        ],
+        "mrecall@100": 0.23504273504273504,
+        "complete-evidence recall@100": 0.6579414838035528,
+        "complete-evidence queries": 87
+      }
+    },
+    "J-trained": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.2922849449337149,
+        "recall@50": 0.392511327546701,
+        "recall@100": 0.48402582027471686,
+        "recall@300": 0.6305010180052558,
+        "recall@1000": 0.7936441432259628,
+        "recall@100 95% interval": [
+          0.449664872397998,
+          0.5175173265298587
+        ],
+        "mrecall@100": 0.25,
+        "complete-evidence recall@100": 0.6784532398818113,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.3351994503604411,
+        "recall@50": 0.43689894986334615,
+        "recall@100": 0.531329253873062,
+        "recall@300": 0.66241613493146,
+        "recall@1000": 0.8042045958857105,
+        "recall@100 95% interval": [
+          0.4838547349176451,
+          0.5784700471441183
+        ],
+        "mrecall@100": 0.272,
+        "complete-evidence recall@100": 0.7279044803435047,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.24643611434960566,
+        "recall@50": 0.3450886541314818,
+        "recall@100": 0.4334879638662285,
+        "recall@300": 0.5964036708618752,
+        "recall@1000": 0.7823616083330698,
+        "recall@100 95% interval": [
+          0.3859546729841741,
+          0.48348293184137037
+        ],
+        "mrecall@100": 0.2264957264957265,
+        "complete-evidence recall@100": 0.6085394171601068,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.5796266571311307,
+        "recall@50": 0.6923056676086968,
+        "recall@100": 0.7582963617239471,
+        "recall@300": 0.8387338596389708,
+        "recall@1000": 0.9036311247673691,
+        "recall@100 95% interval": [
+          0.718696701996534,
+          0.7970729882266163
+        ],
+        "mrecall@100": 0.43119266055045874,
+        "complete-evidence recall@100": 0.855381147859024,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.37780967530203335,
+        "recall@50": 0.5119879659228427,
+        "recall@100": 0.6092842088908437,
+        "recall@300": 0.7398643493176059,
+        "recall@1000": 0.8529969497451959,
+        "recall@100 95% interval": [
+          0.586281865765525,
+          0.6322344318755534
+        ],
+        "mrecall@100": 0.08438818565400844,
+        "complete-evidence recall@100": 0.7238604419117686,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.15802229047198088,
+        "recall@50": 0.2737088916171733,
+        "recall@100": 0.3822820019414446,
+        "recall@300": 0.5554459708194228,
+        "recall@1000": 0.7433775222765161,
+        "recall@100 95% interval": [
+          0.35608569046383476,
+          0.40933328474712954
+        ],
+        "mrecall@100": 0.04279279279279279,
+        "complete-evidence recall@100": 0.4492053379765244,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.31917790596619,
+        "recall@50": 0.43525133444243924,
+        "recall@100": 0.529698165274719,
+        "recall@300": 0.669950732553215,
+        "recall@1000": 0.8120342744386719,
+        "recall@100 95% interval": [
+          0.5135004508646328,
+          0.5462973381718598
+        ],
+        "mrecall@100": 0.16913580246913582,
+        "complete-evidence recall@100": 0.6495879360653656,
+        "complete-evidence queries": 801
+      }
+    },
+    "X2": {
+      "AND": {
+        "queries": 484,
+        "recall@20": 0.06415468945669096,
+        "recall@50": 0.11567719815863191,
+        "recall@100": 0.1645013352071088,
+        "recall@300": 0.2759240264617443,
+        "recall@1000": 0.440483323871002,
+        "recall@100 95% interval": [
+          0.14040342668527198,
+          0.189792792352519
+        ],
+        "mrecall@100": 0.05165289256198347,
+        "complete-evidence recall@100": 0.2425683707826565,
+        "complete-evidence queries": 210
+      },
+      "AND-2": {
+        "queries": 250,
+        "recall@20": 0.08422952724949628,
+        "recall@50": 0.14159620068613876,
+        "recall@100": 0.1915806900529811,
+        "recall@300": 0.3154346058997762,
+        "recall@1000": 0.47852943001271175,
+        "recall@100 95% interval": [
+          0.15603089678639212,
+          0.22879881742784214
+        ],
+        "mrecall@100": 0.064,
+        "complete-evidence recall@100": 0.26726733068196484,
+        "complete-evidence queries": 123
+      },
+      "AND-3": {
+        "queries": 234,
+        "recall@20": 0.04270721318232631,
+        "recall@50": 0.08798595614206474,
+        "recall@100": 0.13557040054271538,
+        "recall@300": 0.2337118689424794,
+        "recall@1000": 0.3998357745743036,
+        "recall@100 95% interval": [
+          0.10484513485239105,
+          0.16864343189275466
+        ],
+        "mrecall@100": 0.038461538461538464,
+        "complete-evidence recall@100": 0.20764915161466885,
+        "complete-evidence queries": 87
+      },
+      "ONE": {
+        "queries": 218,
+        "recall@20": 0.251882695418782,
+        "recall@50": 0.34662709699669675,
+        "recall@100": 0.4221711243613848,
+        "recall@300": 0.5396671450655743,
+        "recall@1000": 0.6649375653696528,
+        "recall@100 95% interval": [
+          0.37705012845404856,
+          0.46715399248387185
+        ],
+        "mrecall@100": 0.13302752293577982,
+        "complete-evidence recall@100": 0.4817122896768914,
+        "complete-evidence queries": 113
+      },
+      "OR": {
+        "queries": 474,
+        "recall@20": 0.19784392226048766,
+        "recall@50": 0.2696658505227303,
+        "recall@100": 0.33649320583104925,
+        "recall@300": 0.44971636608584525,
+        "recall@1000": 0.5893236001822925,
+        "recall@100 95% interval": [
+          0.31508314229206796,
+          0.358018334093763
+        ],
+        "mrecall@100": 0.006329113924050633,
+        "complete-evidence recall@100": 0.4400701969481874,
+        "complete-evidence queries": 242
+      },
+      "NOT": {
+        "queries": 444,
+        "recall@20": 0.06098868153821714,
+        "recall@50": 0.11164032034775069,
+        "recall@100": 0.168282632320945,
+        "recall@300": 0.27865699917751,
+        "recall@1000": 0.44032921372317657,
+        "recall@100 95% interval": [
+          0.15075197803743665,
+          0.18648677079090198
+        ],
+        "mrecall@100": 0.0045045045045045045,
+        "complete-evidence recall@100": 0.17939587553246575,
+        "complete-evidence queries": 236
+      },
+      "ALL": {
+        "queries": 1620,
+        "recall@20": 0.12766561176097066,
+        "recall@50": 0.1907051768124896,
+        "recall@100": 0.25053532078113544,
+        "recall@300": 0.3630147725872127,
+        "recall@1000": 0.5141949848047199,
+        "recall@100 95% interval": [
+          0.2370814605387117,
+          0.26370859749210857
+        ],
+        "mrecall@100": 0.03641975308641975,
+        "complete-evidence recall@100": 0.3173623731397876,
+        "complete-evidence queries": 801
+      }
+    }
+  },
+  "comparisons": {
+    "B5-average minus B2c": {
+      "AND": [
+        -0.06630232428269618,
+        -0.08298006838489792,
+        -0.05049235220297446
+      ],
+      "AND-2": [
+        -0.06171427298192003,
+        -0.08235558377896614,
+        -0.04243746132135838
+      ],
+      "AND-3": [
+        -0.0712040884929271,
+        -0.09925721161345218,
+        -0.04534208421180518
+      ]
+    },
+    "B5-minimum minus B2c": {
+      "AND": [
+        -0.0942564788596791,
+        -0.11532225143944314,
+        -0.07386198122803352
+      ],
+      "AND-2": [
+        -0.08320512078221055,
+        -0.11302158338393634,
+        -0.05481446608946609
+      ],
+      "AND-3": [
+        -0.10606348535270105,
+        -0.13818816089955796,
+        -0.07676389140543552
+      ]
+    },
+    "B6-average minus B3c": {
+      "AND": [
+        -0.06518587448459451,
+        -0.08619999370051543,
+        -0.04462475718250888
+      ],
+      "AND-2": [
+        -0.041903703486056425,
+        -0.07114481993496699,
+        -0.013353867096955359
+      ],
+      "AND-3": [
+        -0.09005998879927195,
+        -0.12219043858702607,
+        -0.05972134938523265
+      ]
+    },
+    "B6-minimum minus B3c": {
+      "AND": [
+        -0.10116606919684663,
+        -0.12666695981995713,
+        -0.07539908525403138
+      ],
+      "AND-2": [
+        -0.08519096972858582,
+        -0.11736097494997264,
+        -0.053418030311192084
+      ],
+      "AND-3": [
+        -0.11823348315866375,
+        -0.15875255579235198,
+        -0.07943789262900462
+      ]
+    },
+    "B7-average minus B4c": {
+      "AND": [
+        -0.015186002378403805,
+        -0.040204838366071353,
+        0.009343121558089133
+      ],
+      "AND-2": [
+        -0.0025018601281759168,
+        -0.03529619234566603,
+        0.028916884256094774
+      ],
+      "AND-3": [
+        -0.028737436406425062,
+        -0.06604359045995696,
+        0.008740454074164471
+      ]
+    },
+    "B7-minimum minus B4c": {
+      "AND": [
+        -0.059226526425980155,
+        -0.08713802411790107,
+        -0.03090043598621499
+      ],
+      "AND-2": [
+        -0.021516878786847826,
+        -0.059175903073534646,
+        0.017176567205584213
+      ],
+      "AND-3": [
+        -0.09951461151052322,
+        -0.14235222279635135,
+        -0.05720280929217086
+      ]
+    },
+    "B3 minus B2": {
+      "AND": [
+        0.04774225459505824,
+        0.025332888932699752,
+        0.06947950140674598
+      ],
+      "AND-2": [
+        0.05080041420567736,
+        0.01856179059244849,
+        0.0840761396936397
+      ],
+      "AND-3": [
+        0.0444749900537985,
+        0.014967846024359981,
+        0.07420315007913987
+      ]
+    },
+    "B4 minus B2": {
+      "AND": [
+        0.0413316682525002,
+        0.016797792922980424,
+        0.06637766258531481
+      ],
+      "AND-2": [
+        0.029553098604182194,
+        -0.0051559748567565926,
+        0.06322607051445286
+      ],
+      "AND-3": [
+        0.053915610184463884,
+        0.01713968309391575,
+        0.09018335972097281
+      ]
+    },
+    "B4 minus B3": {
+      "AND": [
+        -0.006410586342558045,
+        -0.02960508622466427,
+        0.01724926072106271
+      ],
+      "AND-2": [
+        -0.021247315601495165,
+        -0.05262829425132832,
+        0.008936680460062808
+      ],
+      "AND-3": [
+        0.009440620130665378,
+        -0.025545551681015483,
+        0.044067203832003965
+      ]
+    },
+    "B9 minus B8": {
+      "AND": [
+        0.025345053592309433,
+        0.0004859796538483584,
+        0.05071516153792575
+      ],
+      "AND-2": [
+        0.021083583839620994,
+        -0.014274164886541046,
+        0.0561712297351771
+      ],
+      "AND-3": [
+        0.02989790589219024,
+        -0.005384544312389232,
+        0.06559610873758089
+      ]
+    },
+    "B10 minus B8": {
+      "AND": [
+        0.07247416476357128,
+        0.051310502765187345,
+        0.09284531701494879
+      ],
+      "AND-2": [
+        0.0799154016606029,
+        0.055112119255014004,
+        0.10540687250314183
+      ],
+      "AND-3": [
+        0.06452412534366571,
+        0.0326108219779208,
+        0.09680625446426576
+      ]
+    },
+    "B10 minus B9": {
+      "AND": [
+        0.04712911117126185,
+        0.0200437458460428,
+        0.0729718279855168
+      ],
+      "AND-2": [
+        0.0588318178209819,
+        0.024072179756088424,
+        0.09397056911354897
+      ],
+      "AND-3": [
+        0.03462621945147546,
+        -0.0043532732408432025,
+        0.07374471539342142
+      ]
+    },
+    "A-attention minus B4c": {
+      "AND": [
+        0.022734726211621543,
+        0.007962236844455456,
+        0.03791737264448785
+      ],
+      "AND-2": [
+        0.029367143726586453,
+        0.011798075023531682,
+        0.04727898353280706
+      ],
+      "AND-3": [
+        0.015648810063154748,
+        -0.007890033763679274,
+        0.040044425388852625
+      ]
+    },
+    "A-soft-only minus B4c": {
+      "AND": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "AND-2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "AND-3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "A-mix-only minus B4c": {
+      "AND": [
+        0.019697044196666794,
+        0.004796706183322487,
+        0.034910794628498776
+      ],
+      "AND-2": [
+        0.027700477059919786,
+        0.009551753196064341,
+        0.04613269159976588
+      ],
+      "AND-3": [
+        0.011146368060712742,
+        -0.012392614241814447,
+        0.035401982861670685
+      ]
+    },
+    "B-links minus B4c": {
+      "AND": [
+        0.04673694378945063,
+        0.028545085937834225,
+        0.06573844012296712
+      ],
+      "AND-2": [
+        0.05432271079453741,
+        0.02925215960939645,
+        0.08068372450305111
+      ],
+      "AND-3": [
+        0.03863249186093912,
+        0.013719082210774182,
+        0.06534624776739714
+      ]
+    },
+    "B-neighbours-only minus B4c": {
+      "AND": [
+        0.022734726211621543,
+        0.007962236844455456,
+        0.03791737264448785
+      ],
+      "AND-2": [
+        0.029367143726586453,
+        0.011798075023531682,
+        0.04727898353280706
+      ],
+      "AND-3": [
+        0.015648810063154748,
+        -0.007890033763679274,
+        0.040044425388852625
+      ]
+    },
+    "B-document-only minus B4c": {
+      "AND": [
+        0.04673694378945063,
+        0.028545085937834225,
+        0.06573844012296712
+      ],
+      "AND-2": [
+        0.05432271079453741,
+        0.02925215960939645,
+        0.08068372450305111
+      ],
+      "AND-3": [
+        0.03863249186093912,
+        0.013719082210774182,
+        0.06534624776739714
+      ]
+    },
+    "B-links minus A-attention": {
+      "AND": [
+        0.024002217577829096,
+        0.00884746359258735,
+        0.04000706490505844
+      ],
+      "AND-2": [
+        0.024955567067950966,
+        0.004320463903141921,
+        0.046927953560027866
+      ],
+      "AND-3": [
+        0.02298368179778436,
+        0.0006212209858043189,
+        0.0470830963018463
+      ]
+    },
+    "B-links minus B-random": {
+      "AND": [
+        0.024002217577829096,
+        0.00884746359258735,
+        0.04000706490505844
+      ],
+      "AND-2": [
+        0.024955567067950966,
+        0.004320463903141921,
+        0.046927953560027866
+      ],
+      "AND-3": [
+        0.02298368179778436,
+        0.0006212209858043189,
+        0.0470830963018463
+      ]
+    },
+    "B-neighbours-only minus B-random-neighbours-only": {
+      "AND": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "AND-2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "AND-3": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "B-links minus B9": {
+      "AND": [
+        -0.012032080546923956,
+        -0.026219952933979412,
+        0.0020222846528441312
+      ],
+      "AND-2": [
+        -0.0115622453569822,
+        -0.03005080808080808,
+        0.006149703994835573
+      ],
+      "AND-3": [
+        -0.012534041219938657,
+        -0.034950430771744874,
+        0.008921838933858164
+      ]
+    },
+    "B-links minus B9c": {
+      "AND": [
+        0.0020385558468772394,
+        -0.007516584805895376,
+        0.011907892478952785
+      ],
+      "AND-2": [
+        -0.0025069189840087685,
+        -0.015752268107709286,
+        0.010529716135257926
+      ],
+      "AND-3": [
+        0.006894832375601606,
+        -0.00722248549171626,
+        0.021843841699610924
+      ]
+    },
+    "C-links minus B10": {
+      "AND": [
+        -0.018810967946301722,
+        -0.034520941849056054,
+        -0.0031180482232730008
+      ],
+      "AND-2": [
+        -0.010322662889226357,
+        -0.03147809341501292,
+        0.012077308422571575
+      ],
+      "AND-3": [
+        -0.027879669930356597,
+        -0.05068043783529117,
+        -0.005840531845359389
+      ]
+    },
+    "C-random minus B10": {
+      "AND": [
+        -0.04138909914950649,
+        -0.05876393700287721,
+        -0.02405988513207845
+      ],
+      "AND-2": [
+        -0.04275122957537818,
+        -0.06349456245766617,
+        -0.02228507336231023
+      ],
+      "AND-3": [
+        -0.039933831600498265,
+        -0.06707015077961534,
+        -0.013346012246370479
+      ]
+    },
+    "C-links minus C-random": {
+      "AND": [
+        0.022578131203204763,
+        0.008902062067956604,
+        0.03651397631171845
+      ],
+      "AND-2": [
+        0.03242856668615182,
+        0.015173158937725502,
+        0.05184716077610039
+      ],
+      "AND-3": [
+        0.012054161670141665,
+        -0.009223651181781091,
+        0.03225643340015808
+      ]
+    },
+    "D-words minus D-one-vector": {
+      "AND": [
+        0.05784556200969667,
+        0.034042733290430095,
+        0.08223565441043906
+      ],
+      "AND-2": [
+        0.05824362672071651,
+        0.028907562715062715,
+        0.08774289976793073
+      ],
+      "AND-3": [
+        0.05742027919877804,
+        0.018799801921390892,
+        0.09682409533194938
+      ],
+      "ONE": [
+        0.12966013785843647,
+        0.09654411268979662,
+        0.16321363172415518
+      ],
+      "OR": [
+        0.10530593520903903,
+        0.08951953379249397,
+        0.12090710588001609
+      ],
+      "NOT": [
+        0.04553892285122936,
+        0.03219109417953265,
+        0.058856522650543544
+      ],
+      "ALL": [
+        0.07802312166719919,
+        0.06741979183773775,
+        0.0884417191556299
+      ]
+    },
+    "D-words-300 minus D-one-vector-300": {
+      "AND": [
+        0.06311558945280768,
+        0.04010835009180678,
+        0.08636599714401284
+      ],
+      "AND-2": [
+        0.06885813027701573,
+        0.04229635686209217,
+        0.09637486797945774
+      ],
+      "AND-3": [
+        0.05698039626455122,
+        0.01872452379976493,
+        0.09571927214538052
+      ],
+      "ONE": [
+        0.12031076948050135,
+        0.08947500735666973,
+        0.15128860429648003
+      ],
+      "OR": [
+        0.10186874837108016,
+        0.08663893736371152,
+        0.11680950602490653
+      ],
+      "NOT": [
+        0.04179254133781997,
+        0.02898022338449003,
+        0.05472233179615146
+      ],
+      "ALL": [
+        0.07630701736036559,
+        0.06632551584733996,
+        0.08626074402237005
+      ]
+    },
+    "D-words minus D-words-300": {
+      "AND": [
+        0.008065412009262276,
+        -0.0068115561870879075,
+        0.02298386228130696
+      ],
+      "AND-2": [
+        0.0050704524233936,
+        -0.013607999957558781,
+        0.0234580929038282
+      ],
+      "AND-3": [
+        0.011265155156557873,
+        -0.011113269900034604,
+        0.0352504093129093
+      ]
+    },
+    "D-one-vector minus D-one-vector-300": {
+      "AND": [
+        0.013335439452373286,
+        0.0012297064032153462,
+        0.026182296966449442
+      ],
+      "AND-2": [
+        0.01568495597969282,
+        -0.002417733348522823,
+        0.03345496145667197
+      ],
+      "AND-3": [
+        0.010825272222331045,
+        -0.00524286239359769,
+        0.028889729211420374
+      ]
+    },
+    "D-words minus B2": {
+      "AND": [
+        0.15562012734704506,
+        0.1234652121319978,
+        0.1876269867763652
+      ],
+      "AND-2": [
+        0.17682032458425648,
+        0.1333423962578529,
+        0.2206802596199809
+      ],
+      "AND-3": [
+        0.13297034397395593,
+        0.08686138991881431,
+        0.17858436497040922
+      ]
+    },
+    "D-words minus B3": {
+      "AND": [
+        0.1078778727519868,
+        0.07910385409890071,
+        0.13711697672800685
+      ],
+      "AND-2": [
+        0.12601991037857913,
+        0.08598664926061211,
+        0.16632690377991455
+      ],
+      "AND-3": [
+        0.08849535392015744,
+        0.048443960393854214,
+        0.13010416397866037
+      ]
+    },
+    "D-words minus B10": {
+      "AND": [
+        0.01825193064198834,
+        -0.006558100465607806,
+        0.042951899144583215
+      ],
+      "AND-2": [
+        0.024762277196487725,
+        -0.0075800607433502126,
+        0.05605598321269373
+      ],
+      "AND-3": [
+        0.011296432186326602,
+        -0.025845755481879163,
+        0.049561507636545335
+      ]
+    },
+    "D-one-vector minus B2": {
+      "AND": [
+        0.09777456533734839,
+        0.06922679886109478,
+        0.1259973453830198
+      ],
+      "AND-2": [
+        0.11857669786353997,
+        0.08097840657149867,
+        0.15821790211250736
+      ],
+      "AND-3": [
+        0.07555006477517791,
+        0.03342549652598672,
+        0.11683949135259465
+      ]
+    },
+    "E-reranked minus B10": {
+      "AND": [
+        0.063819650153782,
+        0.040092788234249596,
+        0.08727680042096433
+      ],
+      "AND-2": [
+        0.06822583812816012,
+        0.038474663989691085,
+        0.09854407792156239
+      ],
+      "AND-3": [
+        0.05911218436919,
+        0.022729855248237597,
+        0.09698496200912449
+      ]
+    },
+    "E-reranked minus D-words": {
+      "AND": [
+        0.04556771951179366,
+        0.026339576690008786,
+        0.0648661002144414
+      ],
+      "AND-2": [
+        0.04346356093167239,
+        0.01766392629730091,
+        0.07097084070642119
+      ],
+      "AND-3": [
+        0.04781575218286341,
+        0.020905930715979737,
+        0.07651678794602208
+      ]
+    },
+    "F-learned minus E-reranked": {
+      "AND": [
+        -0.0021214811100279214,
+        -0.01373570130127089,
+        0.009371251423130595
+      ],
+      "AND-2": [
+        -0.0005735881077986349,
+        -0.012380866246326772,
+        0.011374785631035628
+      ],
+      "AND-3": [
+        -0.0037752129500164752,
+        -0.024254450686339232,
+        0.016739483608529792
+      ]
+    },
+    "F-learned minus F-shuffled": {
+      "AND": [
+        -0.009970671061490601,
+        -0.01923402676064479,
+        -0.0013597241931891924
+      ],
+      "AND-2": [
+        -0.006819728809202495,
+        -0.018430927960927962,
+        0.004626568022620651
+      ],
+      "AND-3": [
+        -0.0133370623566702,
+        -0.02893003782709665,
+        -0.0010838426279602793
+      ]
+    },
+    "F-shuffled minus E-reranked": {
+      "AND": [
+        0.007849189951462677,
+        -0.0004588456864062633,
+        0.01677815404620177
+      ],
+      "AND-2": [
+        0.006246140701403859,
+        -0.002421063483300325,
+        0.015620971652616382
+      ],
+      "AND-3": [
+        0.009561849406653727,
+        -0.004357586405990788,
+        0.025389078257072616
+      ]
+    },
+    "G-conditions minus E-reranked": {
+      "AND": [
+        -0.013072205538479239,
+        -0.02218559979088054,
+        -0.004994518652834769
+      ],
+      "AND-2": [
+        -0.011004486036838979,
+        -0.021192695809092867,
+        -0.0010514942492148415
+      ],
+      "AND-3": [
+        -0.015281307570146181,
+        -0.03111099236429176,
+        -0.0026661220043572987
+      ]
+    },
+    "H-all-types minus D-words": {
+      "AND": [
+        0.04556771951179366,
+        0.026339576690008786,
+        0.0648661002144414
+      ],
+      "AND-2": [
+        0.04346356093167239,
+        0.01766392629730091,
+        0.07097084070642119
+      ],
+      "AND-3": [
+        0.04781575218286341,
+        0.020905930715979737,
+        0.07651678794602208
+      ],
+      "ONE": [
+        0.020675717597494512,
+        0.002072410823551398,
+        0.039333637007048894
+      ],
+      "OR": [
+        0.03593292304298693,
+        0.026307268206939263,
+        0.04564739609393051
+      ],
+      "NOT": [
+        0.03377102517969391,
+        0.02183256051773854,
+        0.045794254035836854
+      ],
+      "ALL": [
+        0.03616581690254434,
+        0.028579911685465094,
+        0.04375195567201572
+      ]
+    },
+    "J-part-0 minus D-words": {
+      "AND": [
+        0.11741036237223602,
+        0.06762808454053006,
+        0.16622537646026206
+      ],
+      "AND-2": [
+        0.11174300106884376,
+        0.04969336219336219,
+        0.1737056740076403
+      ],
+      "AND-3": [
+        0.12431988505719367,
+        0.048109283444194816,
+        0.20519585437393653
+      ],
+      "ONE": [
+        0.05130451813787827,
+        0.015890378175896443,
+        0.08739666370027782
+      ],
+      "OR": [
+        0.03545664100196373,
+        0.008162332761331716,
+        0.06279203677832532
+      ],
+      "NOT": [
+        0.08233450899375822,
+        0.05053580556198832,
+        0.1134092024219975
+      ],
+      "ALL": [
+        0.07473058257732036,
+        0.054942057487518896,
+        0.09500902197719809
+      ]
+    },
+    "J-part-1 minus D-words": {
+      "AND": [
+        0.08717923851089246,
+        0.040719568483808054,
+        0.1352276205711464
+      ],
+      "AND-2": [
+        0.07406265904717917,
+        0.006773303911185379,
+        0.14156541069155157
+      ],
+      "AND-3": [
+        0.09920276968596295,
+        0.03284425046242274,
+        0.16883323186500704
+      ],
+      "ONE": [
+        0.06685014450769299,
+        0.03092695179455047,
+        0.10511752585960513
+      ],
+      "OR": [
+        0.0428478549168466,
+        0.016119931060629474,
+        0.06788803641964876
+      ],
+      "NOT": [
+        0.10395749400238566,
+        0.06982322222196448,
+        0.1387718266669118
+      ],
+      "ALL": [
+        0.07641817460272914,
+        0.056877344827228726,
+        0.09583977625194945
+      ]
+    },
+    "J-part-2 minus D-words": {
+      "AND": [
+        0.08694080791171344,
+        0.04550224849158324,
+        0.12923505238722624
+      ],
+      "AND-2": [
+        0.09100126064411779,
+        0.03260797734012019,
+        0.14722610474842615
+      ],
+      "AND-3": [
+        0.08251122311272688,
+        0.020383343208018535,
+        0.14700310089963195
+      ],
+      "ONE": [
+        0.015597189386782145,
+        -0.039435274661236204,
+        0.06787703981538823
+      ],
+      "OR": [
+        0.04889702107170626,
+        0.019508483132198683,
+        0.07995435999070923
+      ],
+      "NOT": [
+        0.10122404836878521,
+        0.06955660438274602,
+        0.13345981529077505
+      ],
+      "ALL": [
+        0.0708072524562757,
+        0.051653581934919354,
+        0.09008182809297274
+      ]
+    },
+    "J-trained minus D-words": {
+      "AND": [
+        0.0972186078064913,
+        0.07040780510919782,
+        0.12351666476357837
+      ],
+      "AND-2": [
+        0.09316823094346315,
+        0.05778616943857657,
+        0.12992988014823156
+      ],
+      "AND-3": [
+        0.10154593351485469,
+        0.060893392763332034,
+        0.14146133169442288
+      ],
+      "ONE": [
+        0.04607741371257859,
+        0.02171181595620006,
+        0.07027150955099407
+      ],
+      "OR": [
+        0.04246431543307155,
+        0.026378233763285883,
+        0.05876445408626773
+      ],
+      "NOT": [
+        0.09602117263688471,
+        0.07698591198542823,
+        0.11469498430919677
+      ],
+      "ALL": [
+        0.07398775835415843,
+        0.06258457814675207,
+        0.08524275209723409
+      ]
+    },
+    "J-trained minus H-all-types": {
+      "AND": [
+        0.05165088829469763,
+        0.025327134049432584,
+        0.07760729995183353
+      ],
+      "AND-2": [
+        0.049704670011790755,
+        0.01365488097300017,
+        0.08551899123837978
+      ],
+      "AND-3": [
+        0.05373018133199129,
+        0.01634073987015163,
+        0.09103442108768275
+      ],
+      "ONE": [
+        0.02540169611508408,
+        0.005615399742743913,
+        0.04489225408951954
+      ],
+      "OR": [
+        0.006531392390084634,
+        -0.008648184385205293,
+        0.021839041554886626
+      ],
+      "NOT": [
+        0.0622501474571908,
+        0.0430531477048505,
+        0.08115067866156295
+      ],
+      "ALL": [
+        0.037821941451614084,
+        0.027164688439997323,
+        0.048752757828779414
+      ]
+    },
+    "J-reranked minus E-reranked": {
+      "AND": [
+        0.059880663472298576,
+        0.04048523058331312,
+        0.07899715354501284
+      ],
+      "AND-2": [
+        0.05435788392893656,
+        0.03041491904294536,
+        0.07857318508976402
+      ],
+      "AND-3": [
+        0.06578106896734348,
+        0.033999072473808525,
+        0.0974427788393663
+      ]
+    },
+    "J-reranked minus J-trained": {
+      "AND": [
+        0.008229775177600956,
+        -0.012683712564890922,
+        0.029277578920122515
+      ],
+      "AND-2": [
+        0.004653213917145805,
+        -0.023788766351467587,
+        0.03419723074397223
+      ],
+      "AND-3": [
+        0.012050887635352189,
+        -0.017823943241552592,
+        0.04157822620162363
+      ]
+    },
+    "J-reranked minus B10": {
+      "AND": [
+        0.12370031362608058,
+        0.09993940077039666,
+        0.14805015175455166
+      ],
+      "AND-2": [
+        0.12258372205709667,
+        0.09131328567373459,
+        0.15451291459142852
+      ],
+      "AND-3": [
+        0.12489325333653348,
+        0.08761285013671494,
+        0.16308234916249223
+      ]
+    },
+    "J-trained minus B10": {
+      "AND": [
+        0.11547053844847963,
+        0.08676046302719624,
+        0.14454587020388487
+      ],
+      "AND-2": [
+        0.11793050813995087,
+        0.08047919226241594,
+        0.15639436136232188
+      ],
+      "AND-3": [
+        0.1128423657011813,
+        0.06847279462941923,
+        0.15716119975718
+      ]
+    }
+  },
+  "comparisons at other cutoffs": {
+    "D-words minus D-one-vector": {
+      "recall@20": [
+        0.056775436423237256,
+        0.0347729442404477,
+        0.07912574728290639
+      ],
+      "recall@50": [
+        0.05691196344629422,
+        0.033529392794530447,
+        0.0806737008555994
+      ],
+      "recall@100": [
+        0.05784556200969667,
+        0.034042733290430095,
+        0.08223565441043906
+      ],
+      "recall@300": [
+        0.07557862361549386,
+        0.05150690390321633,
+        0.10049524403510231
+      ],
+      "recall@1000": [
+        0.0773337915698405,
+        0.053068937183781716,
+        0.10188505210638396
+      ]
+    },
+    "D-words-300 minus D-one-vector-300": {
+      "recall@20": [
+        0.04740096537641186,
+        0.02576781724464821,
+        0.06925519831492578
+      ],
+      "recall@50": [
+        0.048163662522207155,
+        0.027062472100821973,
+        0.06896175385126582
+      ],
+      "recall@100": [
+        0.06311558945280768,
+        0.04010835009180678,
+        0.08636599714401284
+      ],
+      "recall@300": [
+        0.07798384212937855,
+        0.05337245501517292,
+        0.10358068794432189
+      ],
+      "recall@1000": [
+        0.07797845927331573,
+        0.05458285414269914,
+        0.10232352120370687
+      ]
+    },
+    "E-reranked minus B10": {
+      "recall@20": [
+        0.01694513644314389,
+        0.005792687705339946,
+        0.02884981581202204
+      ],
+      "recall@50": [
+        0.03980415726067607,
+        0.02153530110869899,
+        0.05850421599222028
+      ],
+      "recall@100": [
+        0.063819650153782,
+        0.040092788234249596,
+        0.08727680042096433
+      ],
+      "recall@300": [
+        0.10772451865790082,
+        0.08006436375947258,
+        0.135355395436305
+      ],
+      "recall@1000": [
+        0.10772451865790082,
+        0.08006436375947258,
+        0.135355395436305
+      ]
+    },
+    "E-reranked minus D-words": {
+      "recall@20": [
+        0.025732179313180007,
+        0.004637071613002645,
+        0.04741514313250666
+      ],
+      "recall@50": [
+        0.034043282483621,
+        0.013772237800575725,
+        0.05423519358264003
+      ],
+      "recall@100": [
+        0.04556771951179366,
+        0.026339576690008786,
+        0.0648661002144414
+      ],
+      "recall@300": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recall@1000": [
+        -0.16712742330314226,
+        -0.1884332948178242,
+        -0.1464806725021784
+      ]
+    },
+    "F-learned minus E-reranked": {
+      "recall@20": [
+        -0.0020669355896628626,
+        -0.007770931719795356,
+        0.004083878558310376
+      ],
+      "recall@50": [
+        0.0016364601156902152,
+        -0.005603378206480098,
+        0.009060741670911851
+      ],
+      "recall@100": [
+        -0.0021214811100279214,
+        -0.01373570130127089,
+        0.009371251423130595
+      ],
+      "recall@300": [
+        0.011159046935631384,
+        -0.0029538189274019916,
+        0.024979613129709952
+      ],
+      "recall@1000": [
+        0.011159046935631384,
+        -0.0029538189274019916,
+        0.024979613129709952
+      ]
+    },
+    "F-learned minus F-shuffled": {
+      "recall@20": [
+        -0.0012157332119815808,
+        -0.004060217672623882,
+        0.0017940181895638072
+      ],
+      "recall@50": [
+        -0.0035079553620223475,
+        -0.007833106221264116,
+        0.0006467363876155739
+      ],
+      "recall@100": [
+        -0.009970671061490601,
+        -0.01923402676064479,
+        -0.0013597241931891924
+      ],
+      "recall@300": [
+        0.007875707405953933,
+        -0.0034595701620566983,
+        0.019132415736903694
+      ],
+      "recall@1000": [
+        0.007875707405953933,
+        -0.0034595701620566983,
+        0.019132415736903694
+      ]
+    },
+    "F-shuffled minus E-reranked": {
+      "recall@20": [
+        -0.0008512023776812816,
+        -0.006655524586180577,
+        0.0053609804881757355
+      ],
+      "recall@50": [
+        0.0051444154777125625,
+        -0.001211588285451922,
+        0.01214405706148039
+      ],
+      "recall@100": [
+        0.007849189951462677,
+        -0.0004588456864062633,
+        0.01677815404620177
+      ],
+      "recall@300": [
+        0.0032833395296774513,
+        -0.00791221956394274,
+        0.014989509785206998
+      ],
+      "recall@1000": [
+        0.0032833395296774513,
+        -0.00791221956394274,
+        0.014989509785206998
+      ]
+    },
+    "G-conditions minus E-reranked": {
+      "recall@20": [
+        0.0034019797115324574,
+        -0.007829143069025178,
+        0.014699482283570143
+      ],
+      "recall@50": [
+        -0.0014402226060747673,
+        -0.012365049053802797,
+        0.00984854187217187
+      ],
+      "recall@100": [
+        -0.013072205538479239,
+        -0.02218559979088054,
+        -0.004994518652834769
+      ],
+      "recall@300": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recall@1000": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "H-all-types minus D-words": {
+      "recall@20": [
+        0.025732179313180007,
+        0.004637071613002645,
+        0.04741514313250666
+      ],
+      "recall@50": [
+        0.034043282483621,
+        0.013772237800575725,
+        0.05423519358264003
+      ],
+      "recall@100": [
+        0.04556771951179366,
+        0.026339576690008786,
+        0.0648661002144414
+      ],
+      "recall@300": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recall@1000": [
+        -0.16712742330314226,
+        -0.1884332948178242,
+        -0.1464806725021784
+      ]
+    },
+    "J-part-0 minus D-words": {
+      "recall@20": [
+        0.06703654712913971,
+        0.02647932314598981,
+        0.10980980268017303
+      ],
+      "recall@50": [
+        0.08352671848042219,
+        0.035611532671717856,
+        0.130856192632813
+      ],
+      "recall@100": [
+        0.11741036237223602,
+        0.06762808454053006,
+        0.16622537646026206
+      ],
+      "recall@300": [
+        0.09574413700875689,
+        0.04792365250850875,
+        0.14279544416849482
+      ],
+      "recall@1000": [
+        0.1324663926035615,
+        0.07584182051380482,
+        0.18887554845920423
+      ]
+    },
+    "J-part-1 minus D-words": {
+      "recall@20": [
+        0.08454342539371289,
+        0.039957634243468716,
+        0.1295799324908042
+      ],
+      "recall@50": [
+        0.0678273261318951,
+        0.027971473506430627,
+        0.10822917559152127
+      ],
+      "recall@100": [
+        0.08717923851089246,
+        0.040719568483808054,
+        0.1352276205711464
+      ],
+      "recall@300": [
+        0.11121898424121371,
+        0.06599348697835804,
+        0.15941664817554188
+      ],
+      "recall@1000": [
+        0.09160289304415604,
+        0.05296217282072666,
+        0.13367520678613307
+      ]
+    },
+    "J-part-2 minus D-words": {
+      "recall@20": [
+        0.07522846373778051,
+        0.03317696321966509,
+        0.11861781636238156
+      ],
+      "recall@50": [
+        0.09401085456986079,
+        0.04530974460322287,
+        0.1432722100191044
+      ],
+      "recall@100": [
+        0.08694080791171344,
+        0.04550224849158324,
+        0.12923505238722624
+      ],
+      "recall@300": [
+        0.08925925696112032,
+        0.042414891871413604,
+        0.13746947066046444
+      ],
+      "recall@1000": [
+        0.05994736257894154,
+        0.019022439231249303,
+        0.10189163250845991
+      ]
+    },
+    "J-trained minus D-words": {
+      "recall@20": [
+        0.07558511319233692,
+        0.05093147958153803,
+        0.0999660592968185
+      ],
+      "recall@50": [
+        0.08179189150167582,
+        0.05479107365764248,
+        0.10844397819487091
+      ],
+      "recall@100": [
+        0.0972186078064913,
+        0.07040780510919782,
+        0.12351666476357837
+      ],
+      "recall@300": [
+        0.0987346012995752,
+        0.07151786877888619,
+        0.12560034048221846
+      ],
+      "recall@1000": [
+        0.09475030321713981,
+        0.06789377154471953,
+        0.12238428434706626
+      ]
+    },
+    "J-trained minus H-all-types": {
+      "recall@20": [
+        0.049852933879156916,
+        0.0244522767851365,
+        0.07452886722739104
+      ],
+      "recall@50": [
+        0.047748609018054805,
+        0.021201202665562174,
+        0.07431915872985201
+      ],
+      "recall@100": [
+        0.05165088829469763,
+        0.025327134049432584,
+        0.07760729995183353
+      ],
+      "recall@300": [
+        0.0987346012995752,
+        0.07151786877888619,
+        0.12560034048221846
+      ],
+      "recall@1000": [
+        0.26187772652028213,
+        0.23311877934585137,
+        0.290983771879022
+      ]
+    },
+    "J-reranked minus E-reranked": {
+      "recall@20": [
+        0.02742572467532808,
+        0.014923253445644893,
+        0.040739147538595186
+      ],
+      "recall@50": [
+        0.04659002359713026,
+        0.030218462998747905,
+        0.06349028545082057
+      ],
+      "recall@100": [
+        0.059880663472298576,
+        0.04048523058331312,
+        0.07899715354501284
+      ],
+      "recall@300": [
+        0.0987346012995752,
+        0.07151786877888619,
+        0.12560034048221846
+      ],
+      "recall@1000": [
+        0.0987346012995752,
+        0.07151786877888619,
+        0.12560034048221846
+      ]
+    },
+    "J-reranked minus J-trained": {
+      "recall@20": [
+        -0.02242720920382884,
+        -0.048136101411408526,
+        0.0034924702385319027
+      ],
+      "recall@50": [
+        -0.0011585854209245476,
+        -0.027130559882173833,
+        0.025358603872841588
+      ],
+      "recall@100": [
+        0.008229775177600956,
+        -0.012683712564890922,
+        0.029277578920122515
+      ],
+      "recall@300": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recall@1000": [
+        -0.16314312522070692,
+        -0.18473877774478423,
+        -0.14250000167255988
+      ]
+    },
+    "J-reranked minus B10": {
+      "recall@20": [
+        0.044370861118471966,
+        0.029731959410514104,
+        0.060001714352389116
+      ],
+      "recall@50": [
+        0.08639418085780635,
+        0.06571020763357226,
+        0.10801530767464645
+      ],
+      "recall@100": [
+        0.12370031362608058,
+        0.09993940077039666,
+        0.14805015175455166
+      ],
+      "recall@300": [
+        0.206459119957476,
+        0.1753401142153525,
+        0.23680067558620496
+      ],
+      "recall@1000": [
+        0.206459119957476,
+        0.1753401142153525,
+        0.23680067558620496
+      ]
+    },
+    "J-trained minus B10": {
+      "recall@20": [
+        0.0667980703223008,
+        0.040850290275156104,
+        0.09292891884944175
+      ],
+      "recall@50": [
+        0.08755276627873089,
+        0.060343173732816835,
+        0.11534466553910551
+      ],
+      "recall@100": [
+        0.11547053844847963,
+        0.08676046302719624,
+        0.14454587020388487
+      ],
+      "recall@300": [
+        0.206459119957476,
+        0.1753401142153525,
+        0.23680067558620496
+      ],
+      "recall@1000": [
+        0.3696022451781829,
+        0.3372346034388454,
+        0.40202737200697675
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+base: common.yaml
+name: prosearch
+folder: data/prosearch
+pilot: null             # --pilot takes 20 queries and 500 documents
