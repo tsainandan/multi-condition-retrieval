@@ -1,6 +1,6 @@
 # Plan 10: publish the code and an honest write-up
 
-Status: **steps 1 to 6 are finished (2026-12-27); section 10 has the results. Nothing has been published.** Step 7 needs a separate yes from the owner.
+Status: **finished. The owner approved step 7, and the repository became public on 2026-12-29 (section 12).** Not approved: posting the article anywhere else, asking QUEST's authors, and publishing the models.
 
 ## 1. The goal
 
@@ -112,3 +112,26 @@ Training adds 9.9 points (8.9 to 11.0), and 2.9 of them come from the reranker. 
 - **The article gained a caveat:** the paper with the 49.5% doesn't say which of QUEST's queries it used.
 - **The release check was itself tested:** it found all 11 mistakes planted in a copy.
 - **Cost:** 3.7 GPU-hours, plus a few minutes of tests.
+
+## 11. Final edit of the article (2026-12-29)
+
+After PLAN-11 to PLAN-18 the article had grown to 2,764 words, with its main finding in the middle. The owner asked to finish it, read it, and then asked to put the goal and the advice first.
+
+- **The order now:** the goal and the result, what you can do (with the gain and price of each step), why it is still hard, what didn't work, other datasets, how we tested, earlier work, limits.
+- **New in it, asked for by the owner:** why embeddings don't solve the problem, dilution (one vector for a whole document blurs its facts), searches with "not", what the brackets mean, and the scores in the first 20 results. The published paper reports 26.6% there.
+- **Two facts were corrected:** the gain from training on development searches came from about 900 example searches, not 1,300. And the result for facts written in advance is estimated from a sample.
+- **Length:** about 2,800 words with the tables, or about 10 minutes. That is more than the 1,200 planned in section 5, because it covers eight more plans.
+- **Numbers:** `scripts/release_check.py` now compares 82 of them with the saved scores. To test it, one digit of every number in the article was changed, one number at a time. It noticed every changed score. It doesn't cover dates, names, settings, sizes, times and numbers from other papers. Those were compared with the report and the log.
+
+## 12. Ready to publish? (2026-12-29)
+
+| Check of section 6 | Result |
+|---|---|
+| Every number is right | 82 numbers agree with the saved scores |
+| It works for a stranger | A new copy with only the files that git would take: installing, all 442 fast tests, adding a small folder, searching it in the terminal and on the page all work with the published models. As before, the two models came from this computer's cache, so the download itself was not tried |
+| Nothing private is in it | No email address, folder path or key. No file repeats seven words in a row from the owner's messages |
+| No QUEST documents or trained models | No 12 words in a row from any QUEST document. Four files are over 100 KB: two with scores, the log and the list of libraries |
+| The best published score | Searched again: still 49.5%. Also read: LogiCoL (42.1% on the original test searches) and RVR (30.5%, over a different collection). Three papers were added to the article |
+
+- **Author:** the owner chose the GitHub username, tsainandan. It is in the article, the README and the licence.
+- **The owner approved committing, pushing and making the repository public** on 2026-12-29.

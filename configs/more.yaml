@@ -1,0 +1,16 @@
+# PLAN-13.md: LateOn first learns from QUEST's 5,000 extra searches. All fixed before any result was seen.
+# The second training uses the settings of test J (train in common.yaml), at the rate that all its parts chose.
+base: full.yaml
+name: full                       # the models, vectors and results of the development queries
+more:
+  least: 2                       # correct documents of an AND search made from extra ones, as in PLAN-9.md
+  most: 20
+  steps: 1000                    # of the first training
+  per_step: 16                   # searches in each step
+  together: 2                    # of them, AND searches that come with the searches they are made of
+  rate: 0.00002                  # of both trainings
+  save_every: 100
+  goes_on: 0.01                  # early stop: the least gain on the searches kept aside
+  gain: 0.03                     # rule 1: recall@100 on AND queries, LateOn alone
+  gain_reranked: 0.02            # rule 2: the same with the reranker
+  small: {steps: 6, aside: 5}    # the small run

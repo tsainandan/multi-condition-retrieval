@@ -34,23 +34,28 @@ ARTICLE = [
     ("full", "comparisons/C-links minus B10/AND", "| the same reranker without links | {} |"),
     ("full", "comparisons/F-learned minus E-reranked/AND", "| the same reading without learning | {} |"),
     ("full", "comparisons/G-conditions minus E-reranked/AND", "| judging the whole search only | {} |"),
-    ("full-components", "runs/meaning-32/AND/minus unmerged", "| all its vectors, about 306 | {} |"),
     ("full-shared", "groups/AND/N-chosen/minus J-trained", "| the same search without them | {} |"),
     ("extra", "groups/AND/reading 1000, recall@100/gain", "| the reranker without them | {} |"),
-    ("full", "comparisons/B3 minus B2/AND", "chunks found {0} points more"),
-    ("full", "comparisons/D-words minus D-one-vector/AND", "instead of one per document:** {0} points"),
-    ("test-final", "all/gain", "example searches:** {0} points"),
-    ("test-final", "shares no condition with training/gain", "gain less, {0} points"),
-    ("test-final-reranker", "all test queries/ALL/gain at 100", "A trained reranker:** {0} points more"),
+    ("full", "comparisons/B3 minus B2/AND", "chunks of 100 words found {0} points more"),
+    ("full", "comparisons/D-words minus D-one-vector/AND", "than searches with *and* ({0})"),
+    ("full", "comparisons/D-words minus D-one-vector/ONE", "one condition even more ({0} points)"),
+    ("full", "comparisons/D-words minus D-one-vector/ALL", "not one per document | {} |"),
+    ("full", "comparisons/B6-average minus B3c/AND", "each one separately lost {0} points"),
     (
         "full-untrained",
-        "groups/ALL/gain at 100 from/the published reranker on the trained LateOn",
-        "gives {0} of the",
+        "groups/ALL/gain at 100 from/the published reranker on the published LateOn",
+        "the first 300 results | {} |",
     ),
-    ("full-reranker", "groups/ALL/M-reranked/gain at 100", "of the {0} points"),
-    ("deeper", "groups/ALL/reading 1000/gain at 100", "instead of 300:** {0} points"),
+    ("full-untrained", "groups/ALL/gain at 100 from/all training", "your own example searches | {} |"),
+    ("test-final", "all/gain", "LateOn gained {0} points from training"),
+    ("test-final", "shares no condition with training/gain", "but only {0} on searches that share"),
+    ("deeper", "groups/ALL/reading 1000/gain at 100", "results** instead of 300 | {} |"),
+    ("more", "groups/alone, AND/recall@100/gain", "| LateOn trained without them | {} |"),
+    ("reader", "groups/alone, AND/recall@100/gain", "| adding up word matches | {} |"),
+    ("reader", "groups/alone, ALL/recall@100/gain", "the network gained {0}, and"),
+    ("reader", "groups/with the reranker, ALL/recall@100/gain", "and {0} with the reranker on top"),
     ("full-shared", "groups/AND/N-only-65536/minus J-trained", "({0} points, {1} to {2})"),
-    ("full-shared", "groups/ALL/N-only-65536/minus J-trained", "they lose {0} points"),
+    ("full-shared", "groups/ALL/N-only-65536/minus J-trained", "Over all searches they lose {0} points"),
     (
         "prosearch-elsewhere",
         "groups/ALL/recall@100/trained-pair minus plain-pair",
@@ -63,15 +68,40 @@ ARTICLE = [
     ("limit-elsewhere", "groups/ALL/recall@100/plain-pair", "| 71.6% | {} |"),
     ("limit-elsewhere", "groups/ALL/recall@100/trained-pair", "| **74.3%** | {} |"),
 ]
+# Results that are saved in percent: file, path, and the row of the article (and of the README, if it has one).
+PERCENT = [
+    ("plan16-unsaid", f"count/AND/{group}", f"| {row} | {{share}}% | {found} |")
+    for group, row, found in (
+        ("says all, in the part that is read", "Say every condition", "**{in the first 100}%**"),
+        (
+            "says all, some only after the cut",
+            "Say every condition, but partly beyond the point where the models stop reading (512 word pieces)",
+            "{in the first 100}%",
+        ),
+        ("one unsaid", "Leave one condition unsaid", "{in the first 100}%"),
+        ("two or more unsaid", "Leave two or three unsaid", "**{in the first 100}%**"),
+    )
+] + [
+    ("plan16-cause", f"found in the first 100, one document changed at a time/AND, {group}", row)
+    for group, row in (
+        ("says everything", "delete the key words of the search | {as it is}% | **{hide}%** |"),
+        ("says everything", "delete as many other words | {as it is}% | {hide others}% |"),
+        ("one unsaid", "write that condition into it | {as it is}% | **{write}%** |"),
+        ("one unsaid", "write in a condition from another search | {as it is}% | {write another}% |"),
+    )
+]
 PAIRS = [
     (
         "published LateOn + published reranker",
-        "| Both models as published | {} |",
+        "They reach {} on the development searches",
         "the published pair found {}",
     ),
-    ("trained LateOn + published reranker", "| LateOn trained, reranker as published | {} |", None),
-    ("trained LateOn + trained reranker", "| Both trained | **{}** |", "and the trained pair {}"),
+    ("trained LateOn + trained reranker", "training brings that to {}", "and the trained pair {}"),
 ]
+
+
+KINDS = ("ONE", "OR", "AND", "NOT")
+GROUPS = ("says all, in the part that is read", "two or more unsaid")
 
 
 def saved(file, path):
@@ -118,6 +148,103 @@ def numbers():
             how.format(*(f"{abs(100 * v):.1f}" for v in value)) if "{0}" in how else text
         )  # without a sign
         check("ARTICLE.md", [text, plain])
+    for file, path, how in PERCENT:
+        check("ARTICLE.md", [how.format(**saved(file, path))])
+    written_in = saved("plan16-cause", "recall@100, all changed at once/AND")
+    check("ARTICLE.md", [f"would find {written_in['write'][0]}% instead of {written_in['as it is'][0]}%"])
+    lost = saved("plan16-ladders", "recall@100, before, after and gain/AND")[2:]
+    check(
+        "ARTICLE.md",
+        [f"found {-lost[0]:.1f} points less ({-lost[2]:.1f} to {-lost[1]:.1f} less)"],
+    )
+    check(
+        "ARTICLE.md",
+        [f"won back {100 * saved('silent', 'exam A, gaps/won back'):.1f}% of what deleting had cost"],
+    )
+    exam = saved("silent", "exam B, gaps/groups/AND")
+    gained = "{:.1f} points, {:.1f} to {:.1f}".format(*(100 * v for v in exam["gain"]))
+    check(
+        "ARTICLE.md",
+        [
+            f"On {exam['searches']} real searches with *and*, kept aside for such checks, it gained nothing ({gained})"
+        ],
+    )
+    for which in ("count", "count, more endings"):
+        unsaid = sum(
+            saved("plan16-unsaid", f"{which}/AND/{g}")["documents"] for g in ("one unsaid", GROUPS[1])
+        )
+        every = sum(row["documents"] for row in saved("plan16-unsaid", f"{which}/AND").values())
+        check("ARTICLE.md", [f"{100 * unsaid / every:.0f}%"])
+        if which == "count":
+            check("ARTICLE.md", [f"about {100 * unsaid / every:.0f}% of the correct documents leave out"])
+    asked = saved("knows", "stage 1/a correct document stands above a wrong one")
+    better = saved("knows", "stage 1/against the reranker/large, full")
+    check(
+        "ARTICLE.md",
+        [
+            f"in {asked['large, full'][0]}% of the pairs, and our best search in {asked['reranker'][0]}% "
+            "({:+} points, {} to {})".format(*better)
+        ],
+    )
+    check("ARTICLE.md", [f"With only the title it managed {asked['large, title'][0]}%"])
+    facts = saved("knows", "stage 2/gain at 100/with facts")
+    check("ARTICLE.md", ["changed recall@100 by {} points ({} to {:+})".format(*facts)])
+    down = saved("knows", "stage 2/an unsaid condition is written down/correct documents")
+    check("ARTICLE.md", [f"Only {down[0]:.0f}% of the unsaid conditions had been written down"])
+    for run, row in (("B1", "Keyword search (BM25)"), ("D-words", "LateOn, as published")):
+        both = [100 * saved("test", f"runs/{run}/ALL/recall@{k}") for k in (100, 20)]
+        check("ARTICLE.md", ["| {} | {:.1f}% | {:.1f}% |".format(row, *both)])
+    ours = saved("test-final-reranker", "all test queries/ALL")
+    both = [100 * ours[f"trained LateOn at {k}"] for k in (100, 20)]
+    check("ARTICLE.md", ["| LateOn, trained on QUEST | {:.1f}% | {:.1f}% |".format(*both)])
+    check("ARTICLE.md", [f"(63.3 to 66.3) | **{100 * ours['reranked at 20']:.1f}%** |"])
+    rows = saved("plan16-unsaid", "count/AND")
+    missed = {group: row["documents"] * (100 - row["in the first 100"]) for group, row in rows.items()}
+    silent = [group for group in rows if "unsaid" in group]
+    shares = [
+        100 * sum(d[g] for g in silent) / sum(d.values())
+        for d in ({group: row["documents"] for group, row in rows.items()}, missed)
+    ]
+    check(
+        "ARTICLE.md", ["hold {:.0f}% of the correct documents, and {:.0f}% of those that our".format(*shares)]
+    )
+    lost = saved("full-components", "runs/meaning-32/AND/minus unmerged")
+    lost = [-100 * v for v in lost]
+    check("ARTICLE.md", [f"searches lost {lost[0]:.1f} points ({lost[2]:.1f} to {lost[1]:.1f})"])
+    kinds = [100 * saved("test-final-reranker", f"all test queries/{k}/reranked at 100") for k in KINDS]
+    sentence = "finds {:.1f}% of the correct documents for one condition, {:.1f}% with *or*, {:.1f}% with *and*, and {:.1f}%"
+    check("ARTICLE.md", [sentence.format(*kinds)])
+    checked = saved("judge-why", "NOT/5. what the model adds to today, in the same searches/searches")
+    check("ARTICLE.md", [f"In a small check on {checked} searches"])
+    for run, how in (("Wanted only, marks", "slightly more"), ("Subtract, marks", "hardly helps**")):
+        gain = [100 * v for v in saved("unwanted", f"runs/{run}/gain at 100")]
+        check("ARTICLE.md", ["{} ({:+.1f} points, {:.1f} to {:.1f})".format(how, *gain)])
+    page = saved("judge", "step 2/NOT/recall@20/mixed/gain")
+    searches = saved("judge", "step 2/NOT/searches")
+    check("ARTICLE.md", ["({:+} points, {} to {}, on {} searches)".format(*page, searches)])
+    asked = {kind: saved("full-untrained", f"groups/{kind}/queries") for kind in ("ALL", "AND")}
+    tested = saved("test-final-reranker", "all test queries/ALL/queries")
+    check("ARTICLE.md", [f"on {asked['ALL']:,} development searches.** The {tested:,} test searches"])
+    for how in ("of the {} development searches that join", "on the {} development searches with *and*"):
+        check("ARTICLE.md", [how.format(asked["AND"])])
+    for searches in (
+        f"On {saved('knows', 'stage 2/searches')} searches, that changed",
+        f"On {saved('judge', 'step 2/AND/searches')} searches, that brought the",
+    ):
+        check("ARTICLE.md", [searches])
+    first = saved("judge", "step 2/AND/recall@20/mixed/gain")
+    check(
+        "ARTICLE.md",
+        [
+            "held {} points more of the correct documents ({} to {}), for about {:.0f} seconds more".format(
+                *first, saved("judge", "step 2/seconds per search")
+            )
+        ],
+    )
+    stuck = saved("judge-why", "AND/2. searches where no order of the first 100 could be better")
+    check("ARTICLE.md", [f"In {stuck} of the {saved('judge-why', 'AND/searches')} searches no new order"])
+    both = [saved("plan16-unsaid", f"count/AND/{g}")["in the first 100"] for g in GROUPS]
+    check("README.md", ["finds {}% of the correct documents that say all of them, and {}% of".format(*both)])
     low, high = saved("test-final-reranker", "all test queries/ALL/reranked at 100, 95% interval")
     for name in ("README.md", "ARTICLE.md"):
         check(name, [f"({100 * low:.1f} to {100 * high:.1f})"])
@@ -174,11 +301,14 @@ def main():
     print(f"{count} numbers compared with results/")
     problems += missing
 
-    history = git("log", "--all", "--format=%an %ae %cn %ce%n%B", "-p")
+    # This file holds the patterns themselves, and the "+" or "-" before a changed line is not part of an address.
+    people = git("log", "--all", "--format=%an %ae %cn %ce%n%B")
+    changes = git("log", "--all", "--format=", "-p", "--", ".", ":!scripts/release_check.py")
+    history = people + re.sub(r"(?m)^[+-]", "", changes)
     for name, text in [*((str(path), text) for path, text in texts.items()), ("git history", history)]:
         for what, pattern in PRIVATE.items() if name != "scripts/release_check.py" else ():
             for found in sorted(set(re.findall(pattern, text))):
-                if not found.endswith("@users.noreply.github.com"):
+                if not found.endswith(("@users.noreply.github.com", "noreply@anthropic.com")):
                     problems.append(f"{name}: {what}: {found}")
         if "[[TODO" in text and name != "scripts/release_check.py":
             problems.append(f"{name}: something is still to do")

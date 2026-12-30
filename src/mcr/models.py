@@ -120,7 +120,27 @@ class WordEmbedder:
             self.model.half()
 
 
-class WordTrainer:
+class Resumable:
+    """Saves a training with its optimizer, so that it can continue after a stop."""
+
+    def _parts(self):
+        return {"model": self.model, "optimizer": self.optimizer, "schedule": self.schedule}
+
+    def save_state(self, path, **extra):
+        """Save everything needed to continue training."""
+        partial = path.with_name("partial_" + path.name)
+        torch.save({name: part.state_dict() for name, part in self._parts().items()} | extra, partial)
+        partial.rename(path)
+
+    def load_state(self, path):
+        """Continue from a saved state. Returns the extra values saved with it."""
+        state = torch.load(path, map_location="cpu", mmap=True)
+        for name, part in self._parts().items():
+            part.load_state_dict(state.pop(name))
+        return state
+
+
+class WordTrainer(Resumable):
     """Adjusts a ColBERT-style model so that correct documents score higher than wrong ones."""
 
     def __init__(self, name, device, max_tokens, rate, steps, temperature, token_budget, revision=None):
@@ -140,15 +160,23 @@ class WordTrainer:
         scores = []
         for batch in batches:
             docs, kept = self._vectors([documents[i] for i in batch], "document")
-            scores.append(maxsim(words, docs, a_mask=real, b_mask=kept, length_normalize=True))
+            scores.append(self._compare(words, real, docs, kept))
         columns = [i for batch in batches for i in batch]  # the documents were regrouped by length
         loss = contrastive_loss(torch.cat(scores, dim=1), correct[:, columns], self.temperature)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
+        for part in self._trained():
+            torch.nn.utils.clip_grad_norm_(part.parameters(), 1.0)
         self.optimizer.step()
         self.schedule.step()
         self.optimizer.zero_grad()
         return loss.item()
+
+    def _compare(self, words, real, docs, kept):
+        """The score of each search (rows) for each document (columns): the average best match of its words."""
+        return maxsim(words, docs, a_mask=real, b_mask=kept, length_normalize=True)
+
+    def _trained(self):
+        return [self.model]
 
     def _vectors(self, texts, task):
         inputs = self.model.preprocess(texts, prompt=self.model.prompts[task], task=task)
@@ -233,7 +261,7 @@ class PairReranker:
         return found["scores"].flatten()
 
 
-class PairTrainer(PairReranker):
+class PairTrainer(Resumable, PairReranker):
     """Adjusts a PairReranker so that correct documents score higher than wrong ones."""
 
     def __init__(self, name, device, max_doc_tokens, rate, steps, token_budget, revision=None):
@@ -257,26 +285,16 @@ class PairTrainer(PairReranker):
         self.optimizer.zero_grad()
         return total
 
-    def _parts(self):
-        return {"model": self.model, "optimizer": self.optimizer, "schedule": self.schedule}
 
-    def save_state(self, path, **extra):
-        """Save everything needed to continue training."""
-        partial = path.with_name("partial_" + path.name)
-        torch.save({name: part.state_dict() for name, part in self._parts().items()} | extra, partial)
-        partial.rename(path)
+def _optimizer(model, rate, steps, model_2=None, rate_2=None):
+    """AdamW, with a short warm-up and then a steady fall of the learning rate to zero.
 
-    def load_state(self, path):
-        """Continue from a saved state. Returns the extra values saved with it."""
-        state = torch.load(path, map_location="cpu", mmap=True)
-        for name, part in self._parts().items():
-            part.load_state_dict(state.pop(name))
-        return state
-
-
-def _optimizer(model, rate, steps):
-    """AdamW, with a short warm-up and then a steady fall of the learning rate to zero."""
-    optimizer = torch.optim.AdamW(model.parameters(), lr=rate, weight_decay=0.01)
+    A second model can be trained along with it, at its own rate.
+    """
+    groups = [{"params": model.parameters(), "lr": rate}]
+    if model_2 is not None:
+        groups.append({"params": model_2.parameters(), "lr": rate_2})
+    optimizer = torch.optim.AdamW(groups, weight_decay=0.01)
     warmup = max(1, steps // 20)
     schedule = torch.optim.lr_scheduler.LambdaLR(
         optimizer, lambda step: min((step + 1) / warmup, (steps - step) / max(1, steps - warmup))

@@ -1,0 +1,68 @@
+{
+ "correct documents by what people said about the evidence in the text": {
+  "says all": {
+   "complete": {
+    "documents": 160,
+    "share of the rated": 82.1,
+    "in the first 100 of today's best search": 89.4
+   },
+   "not rated": {
+    "documents": 177,
+    "share of the rated": null,
+    "in the first 100 of today's best search": 77.4
+   },
+   "partial or none": {
+    "documents": 35,
+    "share of the rated": 17.9,
+    "in the first 100 of today's best search": 85.7
+   }
+  },
+  "unsaid": {
+   "complete": {
+    "documents": 452,
+    "share of the rated": 53.9,
+    "in the first 100 of today's best search": 66.2
+   },
+   "not rated": {
+    "documents": 1068,
+    "share of the rated": null,
+    "in the first 100 of today's best search": 33.9
+   },
+   "partial or none": {
+    "documents": 386,
+    "share of the rated": 46.1,
+    "in the first 100 of today's best search": 53.1
+   }
+  }
+ },
+ "a correct document with something unsaid stands above a wrong one": {
+  "all 369 searches": {
+   "search": [
+    74.3,
+    72.0,
+    76.6
+   ],
+   "reranker": [
+    85.2,
+    83.3,
+    86.8
+   ],
+   "documents to read": 8421,
+   "questions": 21086
+  },
+  "the 120 drawn for PLAN-17.md": {
+   "search": [
+    72.1,
+    67.8,
+    76.4
+   ],
+   "reranker": [
+    86.5,
+    83.8,
+    89.0
+   ],
+   "documents to read": 2734,
+   "questions": 6990
+  }
+ }
+}

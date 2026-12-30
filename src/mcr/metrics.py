@@ -16,6 +16,23 @@ def recall_at_k(gold, ranked, k):
     return len(gold.intersection(ranked[:k])) / len(gold)
 
 
+def guessed_recall(gold, ranked, k, share):
+    """Recall in the first k of all documents, guessed from a search of a random sample and the correct documents.
+
+    One in `share` documents is in the sample. A correct document counts as found if fewer than k / share wrong ones
+    are above it.
+    """
+    gold, above, found = set(gold), 0, 0
+    if not gold:
+        raise ValueError("query has no correct documents")
+    for doc in ranked:
+        if doc not in gold:
+            above += 1
+        elif above < k / share:
+            found += 1
+    return found / len(gold)
+
+
 def mrecall_at_k(gold, ranked, k):
     """1 if every correct document is in the first k results, else 0."""
     return float(recall_at_k(gold, ranked, k) == 1.0)

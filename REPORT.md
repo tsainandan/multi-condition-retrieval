@@ -1,6 +1,6 @@
 # Does splitting help searches with several conditions? A negative result
 
-24 December 2026, updated on 27 December. Results on QUEST's development queries, with three runs on its test queries: one for three finished methods, one for a model trained on QUEST, and one that adds a reranker trained on QUEST. The trained models were also run once on two other datasets. The labels were not checked by hand (see Limits).
+24 December 2026, updated on 29 December. Results on QUEST's development queries, with three runs on its test queries: one for three finished methods, one for a model trained on QUEST, and one that adds a reranker trained on QUEST. The trained models were also run once on two other datasets. The labels were not checked by hand (see Limits).
 
 ## Summary
 
@@ -22,7 +22,13 @@ Searches with several conditions, such as "remote healthcare jobs that don't nee
 - **Training on QUEST also helps on other documents, but only a little.** On paragraphs from science papers, the trained models find 74% of the correct ones, 2.7 points more than the same models untrained. On a made-up dataset where a similar model broke down, ours didn't, but plain keyword search beat it by 9 points.
 - **It also works as a tool you can use.** A local search tool gives a good first page in about 3 seconds instead of almost 3 minutes, and finds as many correct documents as the full search.
 - **Reading deeper finds a little more.** If the reranker reads 1,000 documents instead of 300, the top 100 holds 2.5 points more of the correct documents, but the first 20 results don't get better.
-- **More training searches of the simple kind hardly helped.** With 5,000 more, each with one condition, the reranker gained 0.2 points on searches that join conditions with AND, which could be chance.
+- **More training searches of the simple kind hardly helped.** With 5,000 more, each with one condition, the reranker gained 0.2 points on searches that join conditions with AND, which could be chance. The word-level model gained nothing from them.
+- **Subtracting what a search doesn't want hardly helped.** On searches with "not", it gained 1.7 points for the word-level search alone, and 1.4 of them came from simply leaving the "not" part out.
+- **A small network that reads every document missed its goal but helps in general.** On searches that join conditions with AND it gained 2 points, and we had asked for 5. Over all search types it gained 4.7 alone and 2.4 with the reranker, most on "or" and "not". We haven't run it on the test set.
+- **Why correct documents are missed: they don't say the condition.** On AND searches, 86% of the correct documents leave at least one condition unsaid. Our best search finds 94% of those that say everything, and 32% of those that leave out two or more. Changing the texts showed that this is the cause.
+- **Extra vectors for what a document leaves out didn't help.** A model learned them by deleting words from documents. They captured the topic of a document but not the missing facts, and searches with AND gained nothing.
+- **Language models know much of what is missing, but only when asked.** Asked whether a document fits a condition, a free 12B model separated correct from wrong documents a little better than our trained reranker. When a smaller model wrote facts about each document before anyone searched, the search got no better.
+- **Letting a language model read the first 100 results helps, but less than we asked for.** On searches with AND, the first 20 results hold 4.2 points more of the correct documents, and we had asked for 5. It takes about 20 seconds more per search.
 
 ## The question
 
@@ -403,15 +409,151 @@ About half of the missing documents are read but ranked too low. So we gave the 
 - **It failed,** so we stopped there and scored no other query types.
 - **Part of the gain was lost through a flaw in our plan.** The balance between LateOn and the reranker was chosen with 300 documents read, but judged with 1,000. At the old balance the gain is 0.017 (0.003 to 0.030). We looked at that only after the result, and it is still below the 0.02 we asked for.
 
+## More training searches for the word-level model
+
+The same searches might help LateOn more than the reranker, since a reranker can't fix what LateOn never finds. LateOn first learned from all 5,796 of them, then from QUEST's own searches as before. The rules were set beforehand: at least 0.03 more on AND queries alone and 0.02 more with the reranker, with both intervals above zero, and no type of search that surely loses.
+
+| Development queries, recall@100 | Before | With the extra searches | Difference |
+|---|---|---|---|
+| **AND, LateOn alone** | 0.484 | 0.483 | **-0.001 (-0.021 to +0.018)** |
+| **AND, with the reranker** | 0.558 | 0.553 | **-0.004 (-0.023 to +0.014)** |
+| One condition, LateOn alone | 0.758 | 0.735 | -0.024 (-0.040 to -0.008) |
+
+**It failed.** A likely reason, which we looked up only afterwards, lies in the wrong examples. All of them came from the first 300 results of LateOn before any training. The trained model learns to push those down, but then other wrong documents move up. On AND queries, 53 of its first 100 results are wrong documents that the untrained model didn't have in its first 300, and 63 after the extra training. Taking new wrong examples from the trained model itself is a known remedy that we haven't tested.
+
+A check halfway through should have stopped this run. It showed a gain, because it only searched documents that the untrained model had found, where such mistakes can't appear.
+
+## Subtracting what a search doesn't want
+
+Searches with "not" score lowest. Word-level search rewards every match and has no direct way to punish one. So we searched for the wanted part and subtracted a share of the match with the unwanted part, without training anything. The rule was set beforehand: at least 0.03 more, with the interval above zero, and more than leaving the unwanted part out.
+
+| 444 development queries with NOT, trained LateOn alone | Recall@100 | Difference |
+|---|---|---|
+| Today | 0.382 | |
+| Wanted part only | 0.396 | +0.014 (+0.002 to +0.025) |
+| **Wanted minus unwanted** | 0.399 | **+0.017 (+0.003 to +0.031)** |
+
+**It failed.** The unwanted part is usually close to the wanted one, such as a neighbouring region, so correct documents match it slightly better than wrong ones do.
+
+Before this, we tried to test a tiny model that stores facts instead of words, in a made-up world of books. No version of that world was hard in the right way, so the test never ran ([PLAN-11.md](plans/PLAN-11.md), sections 11 and 13).
+
+## A small network that reads every document
+
+Adding up word matches is a simple way to score, and an earlier check suggested that the stored vectors hold more than it gets out of them. So we trained a small attention network, the reader, that looks at a document's stored vectors up to three times before it gives a score. It reads all 325,427 documents for each search. LateOn was then trained further together with it. The rules were set beforehand: at least 0.05 more on AND queries alone and 0.03 more with the reranker, with both intervals above zero, and no type of search that surely loses.
+
+| Development queries, recall@100 | Trained LateOn | With the reader | Difference | Difference with the reranker |
+|---|---|---|---|---|
+| **AND** | 0.484 | 0.504 | **+0.020 (+0.003 to +0.037)** | **+0.014 (-0.001 to +0.030)** |
+| One condition | 0.758 | 0.779 | +0.020 (+0.008 to +0.033) | +0.000 (-0.010 to +0.011) |
+| OR | 0.609 | 0.669 | +0.060 (+0.050 to +0.070) | +0.032 (+0.024 to +0.039) |
+| Contains NOT | 0.382 | 0.456 | +0.074 (+0.061 to +0.087) | +0.040 (+0.029 to +0.051) |
+| All 1,620 | 0.530 | 0.576 | +0.047 (+0.040 to +0.054) | +0.024 (+0.018 to +0.030) |
+
+- **It failed its goal,** which was AND queries.
+- **It is a clear gain elsewhere,** and our best search without a reranker. This is measured on development queries only.
+- **It didn't learn what "not" means.** Without the unwanted part of the search, the reader finds as much as with it. It learned to ignore that part, not to exclude documents that match it. We looked that up afterwards.
+- **About half of the gain comes from training LateOn further,** not from the reader. On AND queries, what the reader adds by itself could be chance.
+
+## What documents leave unsaid
+
+After so many attempts to combine conditions better, we looked at what the missed documents have in common. For each correct document, a program checked whether the text contains the key words of every condition. "Found" means in the first 100 results of the trained LateOn with the trained reranker.
+
+| Correct documents, 484 development AND searches | Share | Found |
+|---|---|---|
+| Say every condition | 9.8% | **0.942** |
+| Say every condition, but partly after the 512 word pieces that the models read | 4.6% | 0.635 |
+| Leave one condition unsaid | 39.8% | 0.628 |
+| Leave two or three unsaid | 45.8% | **0.315** |
+
+Documents that say everything could simply be easier. So we changed the texts of correct documents and searched again with the trained LateOn alone:
+
+| Change to a correct document | Found before | Found after |
+|---|---|---|
+| Says everything: delete the key words | 0.884 | **0.152** |
+| Says everything: delete as many other words | 0.884 | 0.884 |
+| Leaves one condition unsaid: write it in | 0.572 | **0.929** |
+| Leaves one condition unsaid: write in one from another search | 0.572 | 0.504 |
+
+- **So unsaid conditions are the cause.** With all of them written into the correct documents, recall@100 on AND would be 0.959 instead of 0.484. This needs the correct answers, so it is an upper limit and not a method.
+- **Often the search names a bigger group than the document:** a region instead of a country, or a century instead of a year.
+- **Four simple remedies failed** ([EXPERIMENTS.md](EXPERIMENTS.md), entry 31). Writing regions, continents, decades and centuries into the texts lost 3.5 points on AND in a small test.
+- **The word check is crude.** It accepts other endings but no other wording, so some documents counted as unsaid do say it. It also misses some endings, such as "Kenyan" for "Kenya". With a check that knows those, 84% leave a condition unsaid instead of 86%, and the shares found hardly change (0.934 for those that say everything, 0.305 for those that leave out two or more).
+- **This may be stronger on QUEST than elsewhere.** Its conditions come from Wikipedia's categories, which are often bigger groups that a text has no reason to mention.
+
+## Extra vectors for what documents leave unsaid
+
+Can a document be stored together with what it leaves out? We gave each document 16 extra vectors and trained them with a simple exercise: delete a word from a document, then let a search for that word find it anyway. This needs no example searches. The plan had two early stops, set beforehand.
+
+| Check, in a random eighth of all documents | Before | With the extra vectors |
+|---|---|---|
+| Found by a word that was deleted, 1,999 documents | 0.238 | 0.328 |
+| Found by a word that is still there, the same documents | 0.516 | 0.407 |
+| **Real searches that join conditions with AND (262), recall@100** | 0.316 | **0.313 (-0.004, -0.009 to 0.000)** |
+
+- **It failed the second check,** which asked for a gain of 0.03 on AND searches, so we stopped there. No other type of search changed clearly either.
+- **The extra vectors learned the topic, not the facts.** For a condition that a document doesn't say, a correct document beats 94% of all other documents that don't say it. Against the wrong documents at the top of the results it wins 49% of the time, which is a coin toss.
+- **The check itself works.** With extra vectors that really hold the missing conditions, taken from the correct answers, the same searches go from 0.316 to 0.829.
+- **Our reading:** the model didn't learn to work out what a text implies, and what a text doesn't even imply can't be learned from it. We tested one small model with one training.
+
+## Asking a language model
+
+Does a free language model know what a document leaves out? We tried Qwen3.5-4B ("small") and Gemma 4 12B in Google's compressed form ("large"), both without any training by us.
+
+**First, asked directly.** We took 120 development AND searches, their correct documents that leave a condition unsaid, and 20 random wrong ones for each search, all from the first 300 results. A model reads a document and answers yes or no for each condition. The score counts how often a correct document stands above a wrong one; 0.5 is a coin toss.
+
+| | Correct above wrong | Against the reranker |
+|---|---|---|
+| Trained LateOn | 0.721 (0.678 to 0.764) | |
+| Our trained reranker | 0.865 (0.838 to 0.890) | |
+| Small model | 0.888 (0.862 to 0.913) | +0.024 (-0.002 to +0.050) |
+| **Large model** | **0.900 (0.873 to 0.924)** | **+0.035 (+0.007 to +0.063)** |
+| Small model, title only | 0.621 | |
+| Large model, title only | 0.622 | |
+| Small model, document's name hidden | 0.889 | |
+
+- **They know it, and they get it from reading.** With only the title they do poorly, and hiding the name changes nothing. That is a good sign for other files, but the models have read Wikipedia, so memory isn't ruled out.
+- **The gain is largest at the very top.** Looked up afterwards, and only a rough guess from 20 wrong documents per search: with the large model, 69% of these correct documents have fewer than 20 wrong ones above them, against 54% with the reranker (+15 points, +7 to +23). For fewer than 100 wrong ones there is no clear difference (+4 points, -1 to +10).
+
+**Then, without being asked.** The small model wrote up to 15 facts about each document without seeing any search, for 4,258 documents of 100 other random AND searches (some are in both sets). The facts were stored as extra vectors next to the document's own, and the first 1,000 results were sorted again.
+
+| Recall@100, guessed from one in 25 of the wrong documents | | Change |
+|---|---|---|
+| Trained LateOn | 0.479 | |
+| **With the document's facts** | **0.439** | **-0.040 (-0.089 to +0.010)** |
+| With the facts of another document | 0.194 | -0.285 (-0.349 to -0.221) |
+
+- **It failed.** The rule asked for a gain of 0.05.
+- **The facts are rarely the ones that somebody searches for.** Only 7% of the unsaid conditions of correct documents are written down in one of their facts, and 21% if all facts of a document are read as one text. A document belongs to hundreds of groups, and nothing tells the model which one will matter.
+- **About half of the facts only repeat words of the text,** although the model was told not to. We tested one model and one wording.
+
+## A language model reads the first results
+
+So we asked at the only moment when the question is known: during the search. Our best search finds and sorts documents as before. Then the small model reads the first 100 results and says for each whether it fits the whole search. The new place of a document is the average of its place before and its place by the model's answers. We used development searches that the test above hadn't touched.
+
+| Recall@20 | Searches | Our best search | With the language model | Change |
+|---|---|---|---|---|
+| **AND** | 150 | 0.349 | **0.391** | **+0.042 (+0.015 to +0.073)** |
+| NOT | 60 | 0.228 | 0.242 | +0.015 (-0.030 to +0.047) |
+| OR | 40 | 0.476 | 0.488 | +0.012 (-0.018 to +0.043) |
+| One condition | 40 | 0.661 | 0.673 | +0.013 (-0.022 to +0.048) |
+
+- **It missed the rule.** We had asked for 0.05 on AND. The gain is surely above zero, and it is the first improvement of the first 20 results since the trained reranker.
+- **More than half of the AND searches can't get better this way.** In 38 of 150, none of the first 100 results is correct. In 47, all correct ones among them are in the first 20 already.
+- **The model isn't better than our reranker, but it makes other mistakes.** Its order alone changes recall@20 by +0.010 (-0.034 to +0.055). Mixing both orders is what helps.
+- **It seems to understand "not".** Looked up afterwards, on 45 searches and with a simple word check: it puts correct documents above wrong ones that say the unwanted part more often than the reranker does (+10.2 points, 4.3 to 16.2). For other wrong documents the gain is smaller (+3.5, -1.0 to 7.9). None of our own models did this.
+- **It costs about 20 seconds per search** and 8.5 GB on the graphics card, so it doesn't fit next to our search tool on a 12 GB card.
+
 ## What could come next
 
-Two gaps remain on the development AND queries. The 1,000 documents that the reranker reads in a deeper search hold 81% of the correct ones, but the top 100 hold only 60%. So about half of what is missing is found but ranked too low, and reading even further would bring little. Training the reranker on 5,000 more searches hardly changed that. The other 19% are hardly found at all.
+The biggest loss is what documents leave unsaid, and storing the text differently didn't win any of it back. Some gaps could be filled by careful reading: QUEST had people rate about half of these documents, and 54% of the rated AND documents that leave a condition unsaid count as complete evidence for the search. One person rated each, and the rated ones are easier to find. The rest probably needs knowledge from outside the document. A language model brings some of both, but only when it is asked. Letting the small one read the first 100 results brought 4.2 points in the first 20. The larger one judged a little better in our first check. We haven't tried it on finished searches, and it would take about 50 seconds per search.
+
+Two gaps remain on the development AND queries. The 1,000 documents that the reranker reads in a deeper search hold 81% of the correct ones, but the top 100 hold only 60%. So about half of what is missing is found but ranked too low, and reading even further would bring little. Training the reranker on 5,000 more searches hardly changed that. The other 19% are hardly found at all. Training LateOn on the same searches brought a few more of them into its first 1,000 documents (+2.0 points), but no more into the top 100. We haven't tested training LateOn on its own mistakes by itself. It was one of several changes when we trained it together with the reader.
 
 The local tool is built. LIMIT+ suggests one next step for it: let keyword search count in the final order too, for searches that repeat the words of the documents. Today it only helps to pick documents. We haven't tested that properly. A first look at saved QUEST results found almost nothing to gain there ([PLAN-9.md](plans/PLAN-9.md), section 2).
 
 ## Reproducing this
 
-Everything ran locally on one laptop GPU (RTX 5070, 12 GB) in about 76 GPU-hours, using openly licensed models and no paid services. Settings and the seed are in `configs/`. Scores are in `results/`, and the full log, including failures, is in [EXPERIMENTS.md](EXPERIMENTS.md).
+Everything ran locally on one laptop GPU (RTX 5070, 12 GB) in about 106 GPU-hours, using openly licensed models and no paid services. Settings and the seed are in `configs/`. Scores are in `results/`, and the full log, including failures, is in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ```bash
 uv sync
@@ -457,6 +599,25 @@ uv run python scripts/deeper.py --config configs/deeper.yaml
 uv run python scripts/deeper.py --config configs/deeper.yaml --speed
 uv run python scripts/extra.py --config configs/extra.yaml
 uv run python scripts/extra.py --config configs/extra.yaml --balance
+uv run python scripts/more.py
+uv run python scripts/planning/more_why.py
+uv run python scripts/reader.py
+uv run python scripts/planning/reader_why.py
+uv run python scripts/planning/unsaid.py --count --learn --lenient
+uv run python scripts/planning/cause.py
+uv run python scripts/planning/writer_needed.py
+uv run python scripts/planning/ladders.py
+uv run python scripts/planning/neighbours.py
+uv run python scripts/planning/ask_back.py
+uv run python scripts/planning/same_words.py
+uv run python scripts/silent.py
+uv run python scripts/planning/silent_why.py
+uv run python scripts/planning/evidence.py
+uv run python scripts/knows.py
+uv run python scripts/planning/knows_why.py
+uv run python scripts/planning/first_page.py
+uv run python scripts/judge.py
+uv run python scripts/planning/judge_why.py
 uv run mcr serve
 ```
 

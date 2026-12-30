@@ -1,0 +1,186 @@
+{
+ "depth of the lists": 1000,
+ "AND, documents in the extra lists": [
+  248,
+  0.014141705069124422,
+  -0.026427691372247823,
+  0.054935275857654876
+ ],
+ "AND, other documents": [
+  438,
+  -0.0069711096880400066,
+  -0.028777162641472512,
+  0.014032206394279106
+ ],
+ "ONE, documents in the extra lists": [
+  103,
+  -0.007766990291262133,
+  -0.04983818770226537,
+  0.03074433656957929
+ ],
+ "ONE, other documents": [
+  206,
+  -0.023608165741232555,
+  -0.04461349881993443,
+  -0.0027440892579563333
+ ],
+ "OR, documents in the extra lists": [
+  391,
+  -0.004215740213182668,
+  -0.026282619944704343,
+  0.01847756019910751
+ ],
+ "OR, other documents": [
+  471,
+  -0.018462303347979037,
+  -0.031043637858622526,
+  -0.005878989258106955
+ ],
+ "NOT, documents in the extra lists": [
+  329,
+  0.02646566537144045,
+  -0.00013662270691145866,
+  0.052245927831034204
+ ],
+ "NOT, other documents": [
+  442,
+  -0.006305014042237888,
+  -0.01999088465984033,
+  0.007011616689176911
+ ],
+ "ALL, documents in the extra lists": [
+  1071,
+  0.009118573614371931,
+  -0.006318493144473537,
+  0.024816125038463963
+ ],
+ "ALL, other documents": [
+  1557,
+  -0.012459338002326719,
+  -0.021267890200906553,
+  -0.00406747586753716
+ ],
+ "share of the wrong documents in the first 100 that are in the extra lists": [
+  0.1616195526006402,
+  0.1677918778092513
+ ],
+ "part 0, all documents": [
+  541,
+  -0.013815457404900188,
+  -0.02673713318100897,
+  -0.000726355101070754
+ ],
+ "part 0, pool only": [
+  541,
+  0.01992018520448844,
+  0.006249702593937415,
+  0.03367556050609521
+ ],
+ "part 1, all documents": [
+  540,
+  -0.005741506746193708,
+  -0.019268645894280137,
+  0.008115620398343132
+ ],
+ "part 1, pool only": [
+  540,
+  0.030956969213118163,
+  0.016641490182329105,
+  0.04501732734316799
+ ],
+ "part 2, all documents": [
+  539,
+  -0.0016688170487489254,
+  -0.014218308337289064,
+  0.01037161992828589
+ ],
+ "part 2, pool only": [
+  539,
+  0.021247191045493143,
+  0.0073693505855946225,
+  0.03478233771684405
+ ],
+ "AND, pool only": [
+  484,
+  0.027401951541523095,
+  0.006548727299619232,
+  0.048571486485091415
+ ],
+ "AND, untrained, all documents": 0.3868072124682256,
+ "AND, untrained, pool only": 0.3868072124682256,
+ "AND, today, all documents": 0.4840258202747168,
+ "AND, today, pool only": 0.5839627889867923,
+ "AND, new, all documents": 0.4827132926966934,
+ "AND, new, pool only": 0.6113647405283155,
+ "ALL, pool only": [
+  1620,
+  0.02404062934829189,
+  0.016069488402207198,
+  0.0320706448593965
+ ],
+ "ALL, untrained, all documents": 0.4557104069205606,
+ "ALL, untrained, pool only": 0.4557104069205606,
+ "ALL, today, all documents": 0.529698165274719,
+ "ALL, today, pool only": 0.6250317233712916,
+ "ALL, new, all documents": 0.5226154069486256,
+ "ALL, new, pool only": 0.6490723527195835,
+ "documents left in a list, pool only: fewest, median, lists under 100": [
+  57,
+  282.5,
+  25
+ ],
+ "AND, untrained, wrong documents of a new kind in the first 100": 0.0,
+ "AND, today, wrong documents of a new kind in the first 100": 53.27272727272727,
+ "AND, new, wrong documents of a new kind in the first 100": 62.72107438016529,
+ "ONE, untrained, wrong documents of a new kind in the first 100": 0.0,
+ "ONE, today, wrong documents of a new kind in the first 100": 44.56422018348624,
+ "ONE, new, wrong documents of a new kind in the first 100": 55.92201834862385,
+ "OR, untrained, wrong documents of a new kind in the first 100": 0.0,
+ "OR, today, wrong documents of a new kind in the first 100": 47.913502109704645,
+ "OR, new, wrong documents of a new kind in the first 100": 55.76160337552743,
+ "NOT, untrained, wrong documents of a new kind in the first 100": 0.0,
+ "NOT, today, wrong documents of a new kind in the first 100": 54.97747747747748,
+ "NOT, new, wrong documents of a new kind in the first 100": 61.950450450450454,
+ "ALL, untrained, wrong documents of a new kind in the first 100": 0.0,
+ "ALL, today, wrong documents of a new kind in the first 100": 51.0,
+ "ALL, new, wrong documents of a new kind in the first 100": 59.55864197530864,
+ "AND, first 1,000": [
+  0.7936441432259628,
+  0.8133271344579651,
+  0.01968299123200231,
+  0.003396141984850631,
+  0.03619302657586564
+ ],
+ "ONE, first 1,000": [
+  0.9036311247673688,
+  0.9167790033024574,
+  0.013147878535088467,
+  -0.0004842476061445301,
+  0.027204300663134298
+ ],
+ "OR, first 1,000": [
+  0.852996949745196,
+  0.8513120182561144,
+  -0.0016849314890816627,
+  -0.008443965167442407,
+  0.005077705826330518
+ ],
+ "NOT, first 1,000": [
+  0.7433775222765162,
+  0.7482042061569926,
+  0.00482668388047645,
+  -0.007423929155498428,
+  0.01707413158990171
+ ],
+ "ALL, first 1,000": [
+  0.8120342744386719,
+  0.8205140246819097,
+  0.008479750243237803,
+  0.0020219020836155493,
+  0.014931559382885562
+ ],
+ "loss at the end": [
+  0.9741666666666666,
+  0.7994166666666667
+ ]
+}

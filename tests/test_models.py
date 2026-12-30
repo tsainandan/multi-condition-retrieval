@@ -9,6 +9,7 @@ import torch
 
 from mcr.config import load_config
 from mcr.models import Embedder, PairReranker, PairTrainer, Reranker, WordEmbedder, WordTrainer
+from mcr.reader import JointTrainer, Reader
 
 pytestmark = pytest.mark.models
 CONFIG = load_config("configs/pilot.yaml")
@@ -182,3 +183,40 @@ def test_pair_training_lifts_the_documents_marked_correct_and_can_continue(disk_
     trainer.model.save_pretrained(str(disk_folder / "trained"))
     trained = PairReranker(str(disk_folder / "trained"), device="cuda")
     assert trained.score(batch[0][0], batch[0][1], 512, 2048).argmax() == 1
+
+
+def test_word_training_continues_where_it_stopped(tmp_path):
+    """Two steps, a stop and two more must give the same as four in a row."""
+    settings = {"max_tokens": 64, "rate": 1e-3, "steps": 4, "temperature": 0.01, "token_budget": 512}
+    make = lambda: WordTrainer(**CONFIG["models"]["words"], device="cuda", **settings)
+    queries, documents = ["novels set in Peru", "spy films"], ["A novel set in Lima.", "A film about a spy."]
+    correct = torch.eye(2, dtype=torch.bool, device="cuda")
+    whole = make()
+    losses = [whole.step(queries, documents, correct) for _ in range(4)]
+    first = make()
+    [first.step(queries, documents, correct) for _ in range(2)]
+    first.save_state(tmp_path / "state.pt", done=2)
+    second = make()
+    assert second.load_state(tmp_path / "state.pt")["done"] == 2
+    (tmp_path / "state.pt").unlink()  # 1.8 GB, and /tmp is kept in memory
+    assert [second.step(queries, documents, correct) for _ in range(2)] == pytest.approx(losses[2:], rel=1e-3)
+
+
+def test_joint_training_starts_as_todays_training_and_then_moves_both():
+    """With an untrained reader, the first loss is the one of WordTrainer. Then LateOn and the reader both change."""
+    settings = {"device": "cuda", "max_tokens": 512, "rate": 1e-5, "token_budget": 1024} | CONFIG["models"][
+        "words"
+    ]
+    queries = ["1990s films set in Spain", "how to cook pasta"]
+    documents = [PASTA, SPAIN * 9, "A blue car.", SPAIN]
+    correct = torch.tensor([[False, False, True, False], [False, True, False, False]], device="cuda")
+    today = WordTrainer(**settings, steps=8, temperature=0.01).step(queries, documents, correct)
+    torch.manual_seed(0)
+    reader = Reader(2, scale=100, dropout=0).cuda()
+    trainer = JointTrainer(reader, 1e-3, 8, **settings)
+    before = [next(m.parameters()).detach().clone() for m in (trainer.model, reader.looks[0])]
+    losses = [trainer.step(queries, documents, correct) for _ in range(8)]
+    assert losses[0] == pytest.approx(today, rel=0.01)
+    assert losses[-1] < losses[0]
+    after = [next(m.parameters()).detach() for m in (trainer.model, reader.looks[0])]
+    assert not any(torch.equal(old, new) for old, new in zip(before, after))

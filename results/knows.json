@@ -1,0 +1,311 @@
+{
+ "stage 1": {
+  "searches": 120,
+  "a correct document stands above a wrong one": {
+   "search": [
+    72.1,
+    67.8,
+    76.4
+   ],
+   "reranker": [
+    86.5,
+    83.8,
+    89.0
+   ],
+   "small, full": [
+    88.8,
+    86.2,
+    91.3
+   ],
+   "small, title": [
+    62.1,
+    58.1,
+    66.2
+   ],
+   "small, nameless": [
+    88.9,
+    86.2,
+    91.4
+   ],
+   "large, full": [
+    90.0,
+    87.3,
+    92.4
+   ],
+   "large, title": [
+    62.2,
+    58.1,
+    66.3
+   ],
+   "small, full and the reranker": [
+    90.1,
+    87.9,
+    92.2
+   ],
+   "large, full and the reranker": [
+    90.5,
+    88.3,
+    92.5
+   ]
+  },
+  "against the reranker": {
+   "small, full": [
+    2.4,
+    -0.2,
+    5.0
+   ],
+   "small, title": [
+    -24.4,
+    -29.0,
+    -19.7
+   ],
+   "small, nameless": [
+    2.4,
+    -0.1,
+    5.0
+   ],
+   "large, full": [
+    3.5,
+    0.7,
+    6.3
+   ],
+   "large, title": [
+    -24.2,
+    -29.1,
+    -19.3
+   ],
+   "small, full and the reranker": [
+    3.6,
+    2.2,
+    5.2
+   ],
+   "large, full and the reranker": [
+    4.0,
+    2.4,
+    5.6
+   ]
+  },
+  "by what people said about the text": {
+   "search": {
+    "complete": [
+     80.5,
+     45
+    ],
+    "partial or none": [
+     72.9,
+     46
+    ],
+    "not rated": [
+     67.3,
+     57
+    ]
+   },
+   "reranker": {
+    "complete": [
+     92.8,
+     45
+    ],
+    "partial or none": [
+     84.6,
+     46
+    ],
+    "not rated": [
+     83.6,
+     57
+    ]
+   },
+   "small, full": {
+    "complete": [
+     89.2,
+     45
+    ],
+    "partial or none": [
+     87.1,
+     46
+    ],
+    "not rated": [
+     89.4,
+     57
+    ]
+   },
+   "small, title": {
+    "complete": [
+     60.2,
+     45
+    ],
+    "partial or none": [
+     58.4,
+     46
+    ],
+    "not rated": [
+     64.2,
+     57
+    ]
+   },
+   "small, nameless": {
+    "complete": [
+     89.8,
+     45
+    ],
+    "partial or none": [
+     87.1,
+     46
+    ],
+    "not rated": [
+     89.7,
+     57
+    ]
+   },
+   "large, full": {
+    "complete": [
+     92.5,
+     45
+    ],
+    "partial or none": [
+     86.6,
+     46
+    ],
+    "not rated": [
+     90.3,
+     57
+    ]
+   },
+   "large, title": {
+    "complete": [
+     61.7,
+     45
+    ],
+    "partial or none": [
+     58.1,
+     46
+    ],
+    "not rated": [
+     65.2,
+     57
+    ]
+   },
+   "small, full and the reranker": {
+    "complete": [
+     93.1,
+     45
+    ],
+    "partial or none": [
+     87.7,
+     46
+    ],
+    "not rated": [
+     89.9,
+     57
+    ]
+   },
+   "large, full and the reranker": {
+    "complete": [
+     94.4,
+     45
+    ],
+    "partial or none": [
+     87.5,
+     46
+    ],
+    "not rated": [
+     89.9,
+     57
+    ]
+   }
+  },
+  "answers in the right form": {
+   "small, full": 0.997,
+   "small, title": 0.9864,
+   "small, nameless": 0.9965,
+   "large, full": 1.0,
+   "large, title": 0.9956
+  },
+  "rule 1. it knows": [
+   "small",
+   "large"
+  ],
+  "rule 3. it works without the name": true,
+  "small model, name hidden against shown": [
+   0.1,
+   -0.9,
+   1.1
+  ],
+  "goes on": true
+ },
+ "stage 2": {
+  "searches": 100,
+  "writer": "small",
+  "recall@100, guessed": {
+   "as it is": [
+    47.9,
+    40.4,
+    55.6
+   ],
+   "with facts": [
+    43.9,
+    36.1,
+    51.6
+   ],
+   "with the facts of another document": [
+    19.4,
+    14.2,
+    25.1
+   ]
+  },
+  "gain at 100": {
+   "with facts": [
+    -4.0,
+    -8.9,
+    1.0
+   ],
+   "with the facts of another document": [
+    -28.5,
+    -34.9,
+    -22.1
+   ]
+  },
+  "rule 2. it says so by itself": false,
+  "recall@300, guessed": {
+   "as it is": [
+    66.5,
+    59.4,
+    73.6
+   ],
+   "with facts": [
+    63.3,
+    55.9,
+    70.5
+   ],
+   "with the facts of another document": [
+    46.6,
+    39.6,
+    53.7
+   ]
+  },
+  "gain at 300": {
+   "with facts": [
+    -3.3,
+    -7.4,
+    0.6
+   ],
+   "with the facts of another document": [
+    -19.9,
+    -26.1,
+    -14.0
+   ]
+  },
+  "an unsaid condition is written down": {
+   "correct documents": [
+    7.2,
+    511
+   ],
+   "wrong documents": [
+    3.4,
+    7790
+   ]
+  },
+  "facts per document": 15.0,
+  "vectors added per document": 101.3,
+  "documents written about": 4258
+ }
+}

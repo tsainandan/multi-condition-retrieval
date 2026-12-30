@@ -1,0 +1,353 @@
+{
+ "1. stage 1 again": {
+  "reranker": [
+   86.5,
+   83.8,
+   88.9
+  ],
+  "small-full": [
+   88.8,
+   86.2,
+   91.3
+  ],
+  "small-title": [
+   62.1,
+   57.9,
+   66.1
+  ],
+  "small-nameless": [
+   88.9,
+   86.1,
+   91.4
+  ],
+  "large-full": [
+   90.0,
+   87.4,
+   92.4
+  ],
+  "large-title": [
+   62.2,
+   58.2,
+   66.3
+  ]
+ },
+ "1. against the reranker": {
+  "reranker": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "small-full": [
+   2.4,
+   -0.2,
+   5.0
+  ],
+  "small-title": [
+   -24.4,
+   -29.2,
+   -19.7
+  ],
+  "small-nameless": [
+   2.4,
+   -0.0,
+   4.9
+  ],
+  "large-full": [
+   3.5,
+   0.8,
+   6.3
+  ],
+  "large-title": [
+   -24.2,
+   -29.0,
+   -19.4
+  ]
+ },
+ "5. unsaid correct documents, guessed": {
+  "reranker, counted with all documents": {
+   "fewer than 20 wrong ones above": 52.0,
+   "fewer than 100 wrong ones above": 84.1
+  },
+  "reranker": {
+   "fewer than 20 wrong ones above": {
+    "share": 53.5,
+    "against the reranker": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 86.2,
+    "against the reranker": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "small-full": {
+   "fewer than 20 wrong ones above": {
+    "share": 64.5,
+    "against the reranker": [
+     11.0,
+     2.9,
+     19.2
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 88.2,
+    "against the reranker": [
+     2.1,
+     -3.7,
+     7.9
+    ]
+   }
+  },
+  "small-title": {
+   "fewer than 20 wrong ones above": {
+    "share": 22.0,
+    "against the reranker": [
+     -31.5,
+     -39.9,
+     -23.0
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 48.1,
+    "against the reranker": [
+     -38.1,
+     -46.8,
+     -29.1
+    ]
+   }
+  },
+  "small-nameless": {
+   "fewer than 20 wrong ones above": {
+    "share": 62.1,
+    "against the reranker": [
+     8.6,
+     1.5,
+     16.0
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 87.8,
+    "against the reranker": [
+     1.6,
+     -3.8,
+     7.1
+    ]
+   }
+  },
+  "large-full": {
+   "fewer than 20 wrong ones above": {
+    "share": 68.7,
+    "against the reranker": [
+     15.2,
+     7.2,
+     23.3
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 90.3,
+    "against the reranker": [
+     4.1,
+     -1.3,
+     9.8
+    ]
+   }
+  },
+  "large-title": {
+   "fewer than 20 wrong ones above": {
+    "share": 21.5,
+    "against the reranker": [
+     -32.0,
+     -41.0,
+     -22.7
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 49.9,
+    "against the reranker": [
+     -36.2,
+     -44.7,
+     -27.4
+    ]
+   }
+  },
+  "small-full and the reranker": {
+   "fewer than 20 wrong ones above": {
+    "share": 67.3,
+    "against the reranker": [
+     13.8,
+     7.8,
+     20.1
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 91.4,
+    "against the reranker": [
+     5.2,
+     1.6,
+     9.2
+    ]
+   }
+  },
+  "large-full and the reranker": {
+   "fewer than 20 wrong ones above": {
+    "share": 67.8,
+    "against the reranker": [
+     14.3,
+     8.1,
+     20.6
+    ]
+   },
+   "fewer than 100 wrong ones above": {
+    "share": 92.0,
+    "against the reranker": [
+     5.8,
+     1.5,
+     10.6
+    ]
+   }
+  }
+ },
+ "2. recall@100 of the search on the 100 searches": {
+  "real": [
+   51.8,
+   44.1,
+   59.2
+  ],
+  "what such a guess gives on average": 50.3,
+  "guessed": [
+   47.9,
+   40.0,
+   55.5
+  ],
+  "guessed against real": [
+   -3.9,
+   -6.7,
+   -1.3
+  ]
+ },
+ "4. an unsaid condition is written down": {
+  "correct, in one fact": [
+   7.2,
+   511
+  ],
+  "correct, in the text and all facts together": [
+   21.3,
+   511
+  ],
+  "wrong, in one fact": [
+   3.4,
+   7790
+  ],
+  "wrong, in the text and all facts together": [
+   7.1,
+   7790
+  ]
+ },
+ "3. the searches again": {
+  "searches": 95,
+  "recall@100, as it is": {
+   "again": 50.4,
+   "saved": 50.4,
+   "searches that differ": 0
+  },
+  "recall@100, with facts": {
+   "again": 46.2,
+   "saved": 46.2,
+   "searches that differ": 3
+  },
+  "recall@100, with the facts of another document": {
+   "again": 20.6,
+   "saved": 20.4,
+   "searches that differ": 6
+  },
+  "a correct document stands above a wrong one": {
+   "as it is": [
+    84.3,
+    80.7,
+    87.7
+   ],
+   "with facts": [
+    81.3,
+    77.4,
+    85.0
+   ],
+   "with the facts of another document": [
+    68.3,
+    64.4,
+    72.0
+   ]
+  },
+  "change with facts": [
+   -3.0,
+   -6.2,
+   0.2
+  ],
+  "change with the facts of another document": [
+   -16.0,
+   -19.8,
+   -12.2
+  ]
+ },
+ "3. what the facts add to a score": {
+  "correct, all": [
+   0.048,
+   360
+  ],
+  "correct, an unsaid condition is written down": [
+   0.078,
+   34
+  ],
+  "correct, facts of another document": [
+   0.043,
+   360
+  ],
+  "correct, none is written down": [
+   0.045,
+   280
+  ],
+  "correct, says every condition": [
+   0.042,
+   46
+  ],
+  "wrong, all": [
+   0.043,
+   3776
+  ],
+  "wrong, an unsaid condition is written down": [
+   0.058,
+   254
+  ],
+  "wrong, facts of another document": [
+   0.054,
+   3776
+  ],
+  "wrong, none is written down": [
+   0.042,
+   3478
+  ],
+  "wrong, says every condition": [
+   0.043,
+   44
+  ]
+ },
+ "4. facts whose words are all in the text already": {
+  "correct": 53.2,
+  "wrong": 51.2
+ },
+ "3. within one search, on average": {
+  "spread of the wrong documents' scores": 0.012,
+  "correct ones are ahead by": 0.027,
+  "own facts add to correct ones": 0.048,
+  "own facts add to wrong ones": 0.043,
+  "spread of what own facts add": 0.016,
+  "facts of another document add to correct ones": 0.042,
+  "facts of another document add to wrong ones": 0.054,
+  "spread of what facts of another document add": 0.022
+ }
+}

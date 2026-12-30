@@ -3,7 +3,15 @@
 import numpy as np
 import pytest
 
-from mcr.metrics import bootstrap_ci, group_mean_ci, mrecall_at_k, ndcg_at_k, paired_diff_ci, recall_at_k
+from mcr.metrics import (
+    bootstrap_ci,
+    group_mean_ci,
+    guessed_recall,
+    mrecall_at_k,
+    ndcg_at_k,
+    paired_diff_ci,
+    recall_at_k,
+)
 
 
 def test_recall_is_one_when_every_correct_document_is_in_the_top_k():
@@ -119,3 +127,13 @@ def test_the_interval_of_groups_resamples_inside_each_group():
     assert average == 0.75
     assert low == pytest.approx(0.75 - 1.96 * 0.025, abs=0.01)
     assert high == pytest.approx(0.75 + 1.96 * 0.025, abs=0.01)
+
+
+def test_recall_guessed_from_half_of_the_documents():
+    # The sample stands for twice as many documents, so the first 4 of all are guessed as the first 2 wrong ones.
+    # One wrong document is above 7: found. Three are above 9: not found.
+    assert guessed_recall({7, 9}, [1, 7, 2, 3, 9], k=4, share=2) == 0.5
+
+
+def test_a_correct_document_that_was_not_ranked_is_not_found_by_the_guess():
+    assert guessed_recall({7, 8}, [7, 1], k=4, share=2) == 0.5

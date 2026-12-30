@@ -1,0 +1,174 @@
+{
+ "AND": {
+  "searches": 484,
+  "correct documents per search, median": 3.0,
+  "correct ones in the first 20": 1.6,
+  "searches with none in the first 20": 34.3,
+  "recall@20": {
+   "the search alone": [
+    29.2,
+    26.2,
+    32.3
+   ],
+   "today": [
+    38.3,
+    35.0,
+    41.6
+   ],
+   "what the reranker brought": [
+    9.1,
+    6.9,
+    11.3
+   ],
+   "perfect order of the first 20": 38.3,
+   "perfect order of the first 50": 49.0,
+   "perfect order of the first 100": 55.8,
+   "perfect order of the first 300": 63.1
+  },
+  "half of the interval, points": {
+   "50": 6.8,
+   "100": 4.8,
+   "150": 3.9,
+   "200": 3.4,
+   "300": 2.8
+  },
+  "not asked about in PLAN-17": 364,
+  "in neither stage of PLAN-17": 294
+ },
+ "ONE": {
+  "searches": 218,
+  "correct documents per search, median": 7.0,
+  "correct ones in the first 20": 4.7,
+  "searches with none in the first 20": 7.3,
+  "recall@20": {
+   "the search alone": [
+    58.0,
+    53.3,
+    62.7
+   ],
+   "today": [
+    68.4,
+    64.0,
+    72.9
+   ],
+   "what the reranker brought": [
+    10.5,
+    8.0,
+    12.9
+   ],
+   "perfect order of the first 20": 68.4,
+   "perfect order of the first 50": 75.9,
+   "perfect order of the first 100": 81.0,
+   "perfect order of the first 300": 83.9
+  },
+  "half of the interval, points": {
+   "50": 5.1,
+   "100": 3.6,
+   "150": 2.9,
+   "200": 2.5,
+   "300": 2.1
+  }
+ },
+ "OR": {
+  "searches": 474,
+  "correct documents per search, median": 14.0,
+  "correct ones in the first 20": 6.6,
+  "searches with none in the first 20": 2.3,
+  "recall@20": {
+   "the search alone": [
+    37.8,
+    35.6,
+    40.0
+   ],
+   "today": [
+    48.9,
+    46.7,
+    51.2
+   ],
+   "what the reranker brought": [
+    11.2,
+    10.0,
+    12.3
+   ],
+   "perfect order of the first 20": 48.9,
+   "perfect order of the first 50": 62.3,
+   "perfect order of the first 100": 68.7,
+   "perfect order of the first 300": 74.0
+  },
+  "half of the interval, points": {
+   "50": 3.6,
+   "100": 2.6,
+   "150": 2.1,
+   "200": 1.8,
+   "300": 1.5
+  }
+ },
+ "NOT": {
+  "searches": 444,
+  "correct documents per search, median": 15.0,
+  "correct ones in the first 20": 3.6,
+  "searches with none in the first 20": 18.0,
+  "recall@20": {
+   "the search alone": [
+    15.8,
+    14.3,
+    17.4
+   ],
+   "today": [
+    24.6,
+    22.6,
+    26.7
+   ],
+   "what the reranker brought": [
+    8.8,
+    7.5,
+    10.2
+   ],
+   "perfect order of the first 20": 24.6,
+   "perfect order of the first 50": 37.3,
+   "perfect order of the first 100": 47.1,
+   "perfect order of the first 300": 55.6
+  },
+  "half of the interval, points": {
+   "50": 3.9,
+   "100": 2.8,
+   "150": 2.3,
+   "200": 2.0,
+   "300": 1.6
+  }
+ },
+ "ALL": {
+  "searches": 1620,
+  "correct documents per search, median": 11.0,
+  "correct ones in the first 20": 4.0,
+  "searches with none in the first 20": 16.9,
+  "recall@20": {
+   "the search alone": [
+    31.9,
+    30.5,
+    33.4
+   ],
+   "today": [
+    41.7,
+    40.2,
+    43.3
+   ],
+   "what the reranker brought": [
+    9.8,
+    8.9,
+    10.7
+   ],
+   "perfect order of the first 20": 41.7,
+   "perfect order of the first 50": 53.3,
+   "perfect order of the first 100": 60.6,
+   "perfect order of the first 300": 67.0
+  },
+  "half of the interval, points": {
+   "50": 5.0,
+   "100": 3.6,
+   "150": 2.9,
+   "200": 2.5,
+   "300": 2.1
+  }
+ }
+}

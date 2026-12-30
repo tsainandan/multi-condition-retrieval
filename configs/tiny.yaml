@@ -1,0 +1,45 @@
+# PLAN-11.md: ten tiny models in a made-up world of books. Fixed before any design with a new idea was scored.
+folder: runs/tiny
+seed: 11
+books: {train: 20000, practice: 5000, test: 5000}
+searches:
+  train: {ONE: 2000, AND: 8000, OR: 3000, NOT: 7000}
+  practice: {AND: 150, NOT: 150}
+  test: {ONE: 60, AND: 450, OR: 250, NOT: 450}
+  unseen: {ONE: 15, AND: 275}      # test searches that want a fact no training search or lesson names
+model: {layers: 2, width: 128, heads: 4, vectors: 64, slots: 12, conditions: 4, dropout: 0.1, reader_layers: 2}
+training: {steps: 6000, searches: 64, books: 8, near: 4, rate: 0.001, warmup: 300, lessons: 64}
+repeats: [1, 2, 3]
+difficulty:                        # tried in this order, with today's way only
+  low: 0.30                        # today's way must score at least this on both deciding scores,
+  high: 0.75                       # and at most this,
+  facts: 0.90                      # and find this share for a single fact, on average for each kind of fact
+  first: 6                         # tries 1 to 5 used another rule: a reader had to be 15 points better
+  # Tries 1 to 3 used an earlier version of the world, in which searches said "women" and texts "woman", and gender
+  # could be the unwanted fact. Their results are in EXPERIMENTS.md, entry 25. None fitted:
+  #   1: near misses drawn from all alike, so books with an unwanted fact hardly ever came up.
+  #   2: each condition broken equally often. Too easy, and the reader forgot the author's gender.
+  #   3: half of the sentences twisted ({twisted: 0.5}). Neither model learned the author's gender.
+  settings:
+    # 4: the two changes above, and only 8 numbers per vector, so that facts no longer fit in easily.
+    - {number: 4, misleading: 6, quiet: 0.5, filler: 1, model: {vectors: 8}}
+    # 5: the last try under the old rule. Setting 4 was just too easy for today's way (79% on quiet facts).
+    - {number: 5, misleading: 6, quiet: 0.5, filler: 1, model: {vectors: 5}}
+    # 6: approved on 2026-12-28 with the new rule, like up to two more after it (PLAN-11.md, section 12).
+    - {number: 6, misleading: 6, quiet: 0.5, filler: 1, model: {vectors: 7}}
+    # 7: with 7 numbers, today's way forgot periods and gender. With 8, only twisted sentences make it harder (checked
+    #    with the trained model of try 4). One misleading sentence and the filler go, so that texts don't get longer.
+    - {number: 7, misleading: 5, quiet: 0.5, filler: 0, twisted: 0.2, model: {vectors: 8}}
+margin: 0.10                       # rule 1
+harm: 0.03                         # rule 2
+today: words
+idea: facts + scoring + lessons
+small:                             # the small run
+  books: {train: 300, practice: 300, test: 300}
+  searches:
+    train: {ONE: 20, AND: 100, OR: 20, NOT: 60}
+    practice: {AND: 5, NOT: 5}
+    test: {ONE: 2, AND: 8, OR: 2, NOT: 8}
+    unseen: {AND: 2}
+  steps: 60
+  shuffled_steps: 1000

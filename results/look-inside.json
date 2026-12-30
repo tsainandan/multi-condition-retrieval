@@ -1,0 +1,162 @@
+{
+ "close meanings": {
+  "A novel set in Kenya.": 1.0,
+  "A story that takes place in Nairobi.": 0.9225219488143921,
+  "A novel set in Norway.": 0.8531386256217957,
+  "How to repair a bicycle tyre.": 0.5911978483200073
+ },
+ "the same document alone and among 1,200 others": 1.0,
+ "same word": {
+  "'bank' of a river / with money": [
+   0.9735497236251831,
+   0.9755381345748901
+  ],
+  "'bank' with money, twice": [
+   0.9903019666671753,
+   0.9918609261512756
+  ],
+  "'romance' wanted / not wanted": [
+   0.81230229139328,
+   0.8892290592193604
+  ],
+  "'romance' / 'crime'": [
+   0.5181468725204468,
+   0.8466974496841431
+  ]
+ },
+ "beats": {
+  "one vector per document": {
+   "wrong place": 1.0,
+   "written by a man": 1.0,
+   "the unwanted kind": 0.016666666666666666,
+   "all three": 0.016666666666666666
+  },
+  "one vector per word": {
+   "wrong place": 1.0,
+   "written by a man": 1.0,
+   "the unwanted kind": 0.0,
+   "all three": 0.0
+  },
+  "one vector per word, trained by us": {
+   "wrong place": 1.0,
+   "written by a man": 1.0,
+   "the unwanted kind": 0.49666666666666665,
+   "all three": 0.49666666666666665
+  },
+  "reranker": {
+   "wrong place": 1.0,
+   "written by a man": 1.0,
+   "the unwanted kind": 0.0033333333333333335,
+   "all three": 0.0033333333333333335
+  },
+  "reranker, trained by us": {
+   "wrong place": 1.0,
+   "written by a man": 1.0,
+   "the unwanted kind": 1.0,
+   "all three": 1.0
+  }
+ },
+ "other words for not": {
+  "that are not": {
+   "one vector per document": 0.03,
+   "one vector per word": 0.0,
+   "one vector per word, trained by us": 0.44,
+   "reranker": 0.0,
+   "reranker, trained by us": 1.0
+  },
+  "other than": {
+   "one vector per document": 0.01,
+   "one vector per word": 0.0,
+   "one vector per word, trained by us": 0.44,
+   "reranker": 0.0,
+   "reranker, trained by us": 1.0
+  },
+  "excluding": {
+   "one vector per document": 0.03,
+   "one vector per word": 0.0,
+   "one vector per word, trained by us": 0.44,
+   "reranker": 0.0,
+   "reranker, trained by us": 1.0
+  },
+  "that are": {
+   "one vector per document": 0.0,
+   "one vector per word": 0.0,
+   "one vector per word, trained by us": 0.0,
+   "reranker": 0.0,
+   "reranker, trained by us": 0.0
+  }
+ },
+ "indirect": {
+  "one vector per document": {
+   "wrong place": 0.96,
+   "written by a man": 0.18
+  },
+  "one vector per word": {
+   "wrong place": 0.87,
+   "written by a man": 0.0
+  },
+  "one vector per word, trained by us": {
+   "wrong place": 1.0,
+   "written by a man": 0.29
+  },
+  "reranker": {
+   "wrong place": 1.0,
+   "written by a man": 0.0
+  },
+  "reranker, trained by us": {
+   "wrong place": 1.0,
+   "written by a man": 0.82
+  }
+ },
+ "longer": {
+  "one vector per document": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "4": 1.0,
+   "8": 0.98,
+   "16": 0.91,
+   "32": 0.57
+  },
+  "one vector per word": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "4": 1.0,
+   "8": 1.0,
+   "16": 1.0,
+   "32": 1.0
+  },
+  "one vector per word, trained by us": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "4": 1.0,
+   "8": 1.0,
+   "16": 1.0,
+   "32": 1.0
+  },
+  "reranker": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "4": 1.0,
+   "8": 1.0,
+   "16": 1.0,
+   "32": 1.0
+  },
+  "reranker, trained by us": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "4": 1.0,
+   "8": 1.0,
+   "16": 1.0,
+   "32": 1.0
+  }
+ },
+ "before and after training": {
+  "in documents": 0.996800012512003,
+  "in searches": 0.9681458105382167
+ }
+}

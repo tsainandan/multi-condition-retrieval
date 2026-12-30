@@ -1,0 +1,22 @@
+{
+ "AND, recall@100 without 0% of the new mistakes": 0.4840258202747168,
+ "AND, recall@100 without 10% of the new mistakes": 0.4894705649240069,
+ "AND, recall@100 without 20% of the new mistakes": 0.49912186563567923,
+ "AND, recall@100 without 30% of the new mistakes": 0.5066075101564477,
+ "AND, recall@100 without 50% of the new mistakes": 0.5342190818613592,
+ "ALL, recall@100 without 0% of the new mistakes": 0.529698165274719,
+ "ALL, recall@100 without 10% of the new mistakes": 0.5348460707111522,
+ "ALL, recall@100 without 20% of the new mistakes": 0.5430369988580773,
+ "ALL, recall@100 without 30% of the new mistakes": 0.5506312075453372,
+ "ALL, recall@100 without 50% of the new mistakes": 0.5702792988559385,
+ "old mistakes that the reranker puts above the middle correct document": 0.18820574413362134,
+ "new mistakes that the reranker puts above the middle correct document": 0.057561500063375015,
+ "PLAN-13, real gain": -0.0070827583260933795,
+ "today, real recall@100": 0.529698165274719,
+ "today, guessed from a sample: average of 20 samples": 0.535914126466801,
+ "PLAN-13, gain guessed from a sample: average, lowest, highest of 20 samples": [
+  -0.004556668883290685,
+  -0.008381161436358659,
+  -0.0009985291992085932
+ ]
+}

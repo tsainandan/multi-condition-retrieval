@@ -1,0 +1,58 @@
+{
+ "documents": 24100,
+ "searches": 541,
+ "recall@100, before, after and gain": {
+  "AND": [
+   36.2,
+   32.7,
+   -3.5,
+   -6.8,
+   -0.5
+  ],
+  "ONE": [
+   69.6,
+   68.6,
+   -0.9,
+   -3.8,
+   1.8
+  ],
+  "OR": [
+   54.1,
+   53.1,
+   -0.9,
+   -2.3,
+   0.5
+  ],
+  "NOT": [
+   28.7,
+   29.6,
+   0.9,
+   -0.6,
+   2.5
+  ],
+  "ALL": [
+   44.2,
+   43.0,
+   -1.2,
+   -2.4,
+   -0.0
+  ]
+ },
+ "correct documents, share near the top before and after": {
+  "still unsaid": [
+   2337,
+   22.6,
+   22.6
+  ],
+  "said all along": [
+   1086,
+   56.3,
+   56.7
+  ],
+  "the ladder says one more": [
+   310,
+   24.2,
+   26.5
+  ]
+ }
+}

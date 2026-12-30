@@ -1,0 +1,165 @@
+{
+ "found in the first 100, one document changed at a time": {
+  "AND, says everything": {
+   "as it is": 88.4,
+   "hide others": 88.4,
+   "hide": 15.2
+  },
+  "AND, one unsaid": {
+   "as it is": 57.2,
+   "write another": 50.4,
+   "write": 92.9
+  },
+  "AND, two or more unsaid": {
+   "as it is": 27.8,
+   "write another": 18.1,
+   "write": 97.5
+  },
+  "AND-2, says everything": {
+   "as it is": 89.1,
+   "hide others": 89.1,
+   "hide": 17.2
+  },
+  "AND-2, one unsaid": {
+   "as it is": 57.3,
+   "write another": 49.0,
+   "write": 94.3
+  },
+  "AND-2, two or more unsaid": {
+   "as it is": 23.3,
+   "write another": 15.2,
+   "write": 98.8
+  },
+  "AND-3, says everything": {
+   "as it is": 84.4,
+   "hide others": 84.4,
+   "hide": 3.1
+  },
+  "AND-3, one unsaid": {
+   "as it is": 57.0,
+   "write another": 54.0,
+   "write": 89.5
+  },
+  "AND-3, two or more unsaid": {
+   "as it is": 30.8,
+   "write another": 20.1,
+   "write": 96.7
+  },
+  "ONE, says everything": {
+   "as it is": 90.9,
+   "hide others": 90.5,
+   "hide": 19.4
+  },
+  "ONE, one unsaid": {
+   "as it is": 52.1,
+   "write another": 42.5,
+   "write": 94.3
+  }
+ },
+ "recall@100, all changed at once": {
+  "AND": {
+   "as it is": [
+    48.4,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide": [
+    41.0,
+    -7.3,
+    -9.3,
+    -5.5
+   ],
+   "write": [
+    95.9,
+    47.5,
+    44.3,
+    50.7
+   ],
+   "write another": [
+    41.3,
+    -7.0,
+    -9.0,
+    -5.1
+   ]
+  },
+  "AND-2": {
+   "as it is": [
+    53.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide": [
+    40.8,
+    -12.2,
+    -15.6,
+    -8.9
+   ],
+   "write": [
+    95.8,
+    42.8,
+    38.4,
+    47.2
+   ],
+   "write another": [
+    47.5,
+    -5.5,
+    -7.7,
+    -3.3
+   ]
+  },
+  "AND-3": {
+   "as it is": [
+    43.4,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide": [
+    41.2,
+    -2.2,
+    -3.9,
+    -0.8
+   ],
+   "write": [
+    96.0,
+    52.6,
+    47.8,
+    57.4
+   ],
+   "write another": [
+    34.7,
+    -8.7,
+    -12.0,
+    -5.5
+   ]
+  },
+  "ONE": {
+   "as it is": [
+    75.7,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide": [
+    35.6,
+    -40.1,
+    -45.0,
+    -35.3
+   ],
+   "write": [
+    93.4,
+    17.7,
+    14.6,
+    21.0
+   ],
+   "write another": [
+    71.9,
+    -3.7,
+    -5.4,
+    -2.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "searches": 203,
+ "part 0": {
+  "same word, average similarity": 0.965,
+  "same word, lowest 5%": 0.895,
+  "the word next to it, average": 0.882
+ },
+ "part 1": {
+  "same word, average similarity": 0.964,
+  "same word, lowest 5%": 0.893,
+  "the word next to it, average": 0.88
+ },
+ "part 2": {
+  "same word, average similarity": 0.96,
+  "same word, lowest 5%": 0.884,
+  "the word next to it, average": 0.882
+ }
+}

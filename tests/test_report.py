@@ -4,10 +4,12 @@ from mcr.metrics import recall_at_k
 from mcr.report import (
     breaks_down,
     depth_to_build,
+    facts_win,
     finds_more,
     first_page_stays,
     gain_is_real,
     holds_in_general,
+    no_harm,
     query_scores,
     verdict,
 )
@@ -98,3 +100,23 @@ def test_the_cheaper_depth_is_built_if_it_keeps_most_of_the_gain():
     assert depth_to_build({500: 0.024, 1000: 0.03}, share=0.8) == 500  # exactly 80%
     assert depth_to_build({500: 0.023, 1000: 0.03}, share=0.8) == 1000
     assert depth_to_build({500: 0.031, 1000: 0.03}, share=0.8) == 500
+
+
+# The rules of PLAN-11.md, section 7.
+
+
+def test_storing_facts_must_win_on_both_scores_and_in_every_repeat():
+    good, small, chance = (0.12, 0.05, 0.2), (0.09, 0.05, 0.2), (0.12, -0.01, 0.2)
+    always, once_behind = (
+        {"not": [True] * 3, "quiet": [True] * 3},
+        {"not": [True] * 3, "quiet": [True, False, True]},
+    )
+    assert facts_win({"not": good, "quiet": good}, always, 0.10)
+    assert not facts_win({"not": good, "quiet": small}, always, 0.10)
+    assert not facts_win({"not": chance, "quiet": good}, always, 0.10)
+    assert not facts_win({"not": good, "quiet": good}, once_behind, 0.10)
+
+
+def test_storing_facts_may_lose_three_points_elsewhere():
+    assert no_harm({"and": (-0.03, -0.05, 0.0), "or": (0.1, 0.0, 0.2)}, 0.03)
+    assert not no_harm({"and": (-0.031, -0.05, 0.0), "or": (0.1, 0.0, 0.2)}, 0.03)

@@ -1,0 +1,12 @@
+# PLAN-18.md: a language model reads the first results of each search. All fixed before any score.
+base: knows.yaml
+judge:
+  model: small
+  limit: 9000                    # seconds on the graphics card for the whole plan, practice and tests included
+  loses: 0.02                    # step 1: what the whole search as one question may cost against single conditions
+  depth: 100                     # results that are read
+  sizes: {whole: {AND: 150, NOT: 60, OR: 40, ONE: 40}, conditions: {AND: 120}}
+  # Rules
+  first: 20
+  gain: 0.05                     # rule 1: recall@20 on AND
+  seconds: 30                    # rule 3: more time per search

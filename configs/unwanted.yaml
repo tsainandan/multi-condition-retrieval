@@ -1,0 +1,8 @@
+# PLAN-12.md: subtract what a search doesn't want. All fixed before any result was seen.
+base: full.yaml
+name: full                       # the trained models, vectors and results of the development queries
+unwanted:
+  weights: [0, 0.1, 0.2, 0.3, 0.5, 0.7, 1]
+  gain: 0.03                     # rule 1: recall@100 of the search alone, on NOT queries
+  gain_reranked: 0.02            # rule 2: the same after the reranker
+  small: 20                      # queries of the small run

@@ -1,0 +1,60 @@
+{
+ "speed": {
+  "vectors per document": 308.3684166666667,
+  "disk, GB per second": 0.20771529635475144,
+  "1 looks, 1 searches at once, 32 words each": {
+   "documents per second": 171386.12202646473,
+   "seconds for all": 1.8987943489948909
+  },
+  "1 looks, 8 searches at once, 32 words each": {
+   "documents per second": 486083.60113090655,
+   "seconds for all": 0.6694877161930004
+  },
+  "1 looks, 8 searches at once, 16 words each": {
+   "documents per second": 812079.1077587076,
+   "seconds for all": 0.40073312672475975
+  },
+  "numbers in a network with 1 looks": 264705,
+  "3 looks, 1 searches at once, 32 words each": {
+   "documents per second": 67947.24237457915,
+   "seconds for all": 4.789407025615374
+  },
+  "3 looks, 8 searches at once, 32 words each": {
+   "documents per second": 149462.94877505567,
+   "seconds for all": 2.1773088425397873
+  },
+  "3 looks, 8 searches at once, 16 words each": {
+   "documents per second": 254014.8628904663,
+   "seconds for all": 1.2811336954732737
+  },
+  "numbers in a network with 3 looks": 793857
+ },
+ "hidden": {
+  "searches": 484,
+  "wrong document in the first 100 has the weaker weakest condition than a missed correct one": [
+   0.2986095293078859,
+   0.2734452778844812,
+   0.3247916064546718
+  ],
+  "recall@100 on AND, with the match of each condition added": {
+   "weakest": {
+    "0": 0.4840258202747168,
+    "0.1": 0.4840888254513584,
+    "0.25": 0.4860848074549524,
+    "0.5": 0.4853965053747408,
+    "1": 0.47909240057768515,
+    "2": 0.4640181718503815,
+    "4": 0.4418013610628526
+   },
+   "average": {
+    "0": 0.4840258202747168,
+    "0.1": 0.48333465537900655,
+    "0.25": 0.48531832081825044,
+    "0.5": 0.4901366964038074,
+    "1": 0.4888268271354428,
+    "2": 0.48637206197406607,
+    "4": 0.4783216889987257
+   }
+  }
+ }
+}

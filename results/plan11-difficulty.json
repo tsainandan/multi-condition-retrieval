@@ -1,0 +1,311 @@
+{
+ "tries": {
+  "1": {
+   "change": "first version",
+   "words": {
+    "quiet": 62.7,
+    "and": 79.8,
+    "and, gender not asked": 100.0,
+    "not": 53.9,
+    "not, gender not asked": 64.8,
+    "seconds": 330
+   },
+   "reader": {
+    "quiet": 66.8,
+    "and": 79.2,
+    "and, gender not asked": 100.0,
+    "not": 53.4,
+    "not, gender not asked": 65.2,
+    "seconds": 536
+   }
+  },
+  "2": {
+   "change": "each condition broken equally often in the wrong training books",
+   "words": {
+    "quiet": 90.1,
+    "and": 99.8,
+    "and, gender not asked": 100.0,
+    "not": 80.5,
+    "not, gender not asked": 71.3,
+    "seconds": 334
+   },
+   "reader": {
+    "quiet": 76.3,
+    "and": 80.1,
+    "and, gender not asked": 100.0,
+    "not": 73.7,
+    "not, gender not asked": 100.0,
+    "seconds": 539
+   }
+  },
+  "3": {
+   "change": "half of the sentences twisted; the reranker's borrowed part learns slower",
+   "words": {
+    "quiet": 63.0,
+    "and": 79.2,
+    "and, gender not asked": 100.0,
+    "not": 53.1,
+    "not, gender not asked": 65.4,
+    "seconds": 488
+   },
+   "reader": {
+    "quiet": 67.5,
+    "and": 79.6,
+    "and, gender not asked": 100.0,
+    "not": 53.1,
+    "not, gender not asked": 64.6,
+    "seconds": 822
+   }
+  },
+  "4": {
+   "change": "same word for gender in searches and texts, never unwanted; 8 numbers per vector; no twisted sentences",
+   "words": {
+    "quiet": 79.0,
+    "and": 97.7,
+    "and, gender not asked": 97.9,
+    "not": 66.5,
+    "not, gender not asked": 66.3,
+    "seconds": 332,
+    "one fact alone, by kind": {
+     "place": 100.0,
+     "kind": 100.0,
+     "period": 92.6,
+     "author": 99.9,
+     "theme": 98.9
+    },
+    "wrong books on NOT searches": {
+     "has the unwanted fact": 96.4,
+     "misses a wanted fact": 3.8
+    }
+   }
+  },
+  "5": {
+   "change": "5 numbers per vector",
+   "words": {
+    "quiet": 53.8,
+    "and": 65.7,
+    "and, gender not asked": 79.2,
+    "not": 50.2,
+    "not, gender not asked": 54.9,
+    "seconds": 329
+   },
+   "reader": {
+    "quiet": 54.4,
+    "and": 61.7,
+    "and, gender not asked": 74.7,
+    "not": 50.2,
+    "not, gender not asked": 54.9,
+    "seconds": 539
+   }
+  },
+  "6": {
+   "change": "7 numbers per vector",
+   "words": {
+    "quiet": 63.7,
+    "and": 68.3,
+    "and, gender not asked": 84.6,
+    "not": 64.5,
+    "not, gender not asked": 70.5,
+    "seconds": 329,
+    "one fact alone, by kind": {
+     "place": 100.0,
+     "kind": 100.0,
+     "period": 58.1,
+     "author": 52.8,
+     "theme": 99.0
+    },
+    "wrong books on NOT searches": {
+     "has the unwanted fact": 72.1,
+     "misses a wanted fact": 32.0
+    }
+   }
+  },
+  "7": {
+   "change": "8 numbers per vector, a fifth of the sentences twisted, one misleading sentence and the filler dropped",
+   "words": {
+    "quiet": 83.4,
+    "and": 99.9,
+    "and, gender not asked": 100.0,
+    "not": 68.8,
+    "not, gender not asked": 69.5,
+    "seconds": 364,
+    "one fact alone, by kind": {
+     "place": 100.0,
+     "kind": 100.0,
+     "period": 99.8,
+     "author": 100.0,
+     "theme": 98.7
+    },
+    "wrong books on NOT searches": {
+     "has the unwanted fact": 99.5,
+     "misses a wanted fact": 0.5
+    }
+   }
+  }
+ },
+ "one fact alone": {
+  "words": {
+   "Peru": 1.0,
+   "Kenya": 1.0,
+   "Norway": 1.0,
+   "Brazil": 1.0,
+   "Egypt": 0.8518518518518519,
+   "Canada": 1.0,
+   "India": 1.0,
+   "Greece": 1.0,
+   "Poland": 1.0,
+   "Spain": 1.0,
+   "Italy": 1.0,
+   "France": 1.0,
+   "Turkey": 1.0,
+   "Cuba": 1.0,
+   "Chile": 1.0,
+   "Morocco": 1.0,
+   "Vietnam": 1.0,
+   "Portugal": 1.0,
+   "Sweden": 1.0,
+   "Austria": 1.0,
+   "Nepal": 1.0,
+   "Mexico": 1.0,
+   "Finland": 1.0,
+   "Tunisia": 0.875,
+   "crime": 1.0,
+   "war": 1.0,
+   "horror": 1.0,
+   "fantasy": 1.0,
+   "spy": 1.0,
+   "western": 1.0,
+   "adventure": 1.0,
+   "comic": 1.0,
+   "political": 1.0,
+   "sports": 1.0,
+   "1890s": 0.14583333333333334,
+   "1900s": 0.18248175182481752,
+   "1910s": 0.11450381679389313,
+   "1920s": 0.17307692307692307,
+   "1930s": 0.9067796610169492,
+   "1950s": 1.0,
+   "woman": 0.4816326530612245,
+   "man": 0.515686274509804,
+   "gardening": 0.9545454545454546,
+   "cooking": 1.0,
+   "music": 1.0,
+   "sailing": 1.0,
+   "farming": 1.0,
+   "medicine": 1.0,
+   "law": 0.927536231884058,
+   "mining": 1.0,
+   "astronomy": 1.0,
+   "fishing": 0.6428571428571429,
+   "weaving": 1.0,
+   "teaching": 1.0,
+   "railways": 1.0,
+   "flying": 1.0,
+   "photography": 1.0,
+   "beekeeping": 1.0,
+   "climbing": 1.0,
+   "grief": 1.0,
+   "theatre": 1.0,
+   "journalism": 1.0,
+   "horses": 0.5666666666666667,
+   "wine": 0.937007874015748,
+   "prison": 0.8974358974358975,
+   "family": 1.0,
+   "dance": 1.0,
+   "architecture": 1.0,
+   "birds": 1.0,
+   "trade": 1.0,
+   "mathematics": 0.9615384615384616,
+   "languages": 1.0,
+   "clocks": 1.0,
+   "pottery": 1.0
+  },
+  "reader": {
+   "Peru": 1.0,
+   "Kenya": 1.0,
+   "Norway": 1.0,
+   "Brazil": 1.0,
+   "Egypt": 0.8518518518518519,
+   "Canada": 1.0,
+   "India": 1.0,
+   "Greece": 0.9714285714285714,
+   "Poland": 1.0,
+   "Spain": 1.0,
+   "Italy": 1.0,
+   "France": 1.0,
+   "Turkey": 1.0,
+   "Cuba": 1.0,
+   "Chile": 1.0,
+   "Morocco": 1.0,
+   "Vietnam": 1.0,
+   "Portugal": 1.0,
+   "Sweden": 1.0,
+   "Austria": 1.0,
+   "Nepal": 1.0,
+   "Mexico": 0.9767441860465116,
+   "Finland": 1.0,
+   "Tunisia": 0.875,
+   "crime": 1.0,
+   "war": 1.0,
+   "horror": 1.0,
+   "fantasy": 1.0,
+   "spy": 1.0,
+   "western": 1.0,
+   "adventure": 1.0,
+   "comic": 1.0,
+   "political": 1.0,
+   "sports": 1.0,
+   "1890s": 0.1527777777777778,
+   "1900s": 0.08759124087591241,
+   "1910s": 0.09923664122137404,
+   "1920s": 0.08653846153846154,
+   "1930s": 0.8305084745762712,
+   "1950s": 1.0,
+   "woman": 0.47346938775510206,
+   "man": 0.5254901960784314,
+   "gardening": 0.9090909090909091,
+   "cooking": 1.0,
+   "music": 1.0,
+   "sailing": 1.0,
+   "farming": 1.0,
+   "medicine": 1.0,
+   "law": 0.9130434782608695,
+   "mining": 1.0,
+   "astronomy": 1.0,
+   "fishing": 0.5714285714285714,
+   "weaving": 1.0,
+   "teaching": 1.0,
+   "railways": 1.0,
+   "flying": 1.0,
+   "photography": 1.0,
+   "beekeeping": 1.0,
+   "climbing": 1.0,
+   "grief": 1.0,
+   "theatre": 1.0,
+   "journalism": 1.0,
+   "horses": 0.4666666666666667,
+   "wine": 0.9448818897637795,
+   "prison": 0.7948717948717948,
+   "family": 1.0,
+   "dance": 1.0,
+   "architecture": 1.0,
+   "birds": 1.0,
+   "trade": 1.0,
+   "mathematics": 0.8846153846153846,
+   "languages": 1.0,
+   "clocks": 1.0,
+   "pottery": 1.0
+  },
+  "correlation": 0.99
+ },
+ "gain of today's way from try 1 to 2, and": [
+  20.0,
+  16.2,
+  23.9
+ ],
+ "gain of today's way from try 1 to 2, not": [
+  26.6,
+  22.9,
+  30.4
+ ]
+}

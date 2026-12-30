@@ -1,0 +1,92 @@
+{
+ "AND": {
+  "searches": 243,
+  "words": {
+   "found": 0.6011632714564813,
+   "missed": 0.4783472330564439,
+   "wrong": 0.4825663369291919
+  },
+  "a condition with none of its words": {
+   "found": 0.2504474492128813,
+   "missed": 0.39269280169788523,
+   "wrong": 0.4035779371803152
+  },
+  "wrong minus missed, words": "0.4 (-1.7 to 2.5)",
+  "found minus missed, words": "12.3 (9.7 to 14.9)"
+ },
+ "AND-2": {
+  "searches": 130,
+  "words": {
+   "found": 0.6461400821400822,
+   "missed": 0.5072414223952685,
+   "wrong": 0.5108675908752037
+  },
+  "a condition with none of its words": {
+   "found": 0.20663003663003662,
+   "missed": 0.3391258100873485,
+   "wrong": 0.35729345033765003
+  },
+  "wrong minus missed, words": "0.4 (-2.6 to 3.3)",
+  "found minus missed, words": "13.9 (10.2 to 17.7)"
+ },
+ "AND-3": {
+  "searches": 113,
+  "words": {
+   "found": 0.5494200379266752,
+   "missed": 0.445106130277265,
+   "wrong": 0.4500073722125412
+  },
+  "a condition with none of its words": {
+   "found": 0.30085686191880884,
+   "missed": 0.4543185442586796,
+   "wrong": 0.45682557691081505
+  },
+  "wrong minus missed, words": "0.5 (-2.5 to 3.5)",
+  "found minus missed, words": "10.4 (6.7 to 14.2)"
+ },
+ "NOT": {
+  "searches": 380,
+  "words": {
+   "found": 0.505730465038017,
+   "missed": 0.4160377829836149,
+   "wrong": 0.4608747382425023
+  },
+  "a condition with none of its words": {
+   "found": 0.2835700200212584,
+   "missed": 0.3203783951528167,
+   "wrong": 0.28626596641924995
+  },
+  "wrong minus missed, words": "4.5 (3.3 to 5.7)",
+  "found minus missed, words": "9.0 (7.7 to 10.3)"
+ },
+ "ONE": {
+  "searches": 116,
+  "words": {
+   "found": 0.6819215180244593,
+   "missed": 0.528151071470037,
+   "wrong": 0.49919174742870526
+  },
+  "a condition with none of its words": {
+   "found": 0.05513276235258993,
+   "missed": 0.1422680049835222,
+   "wrong": 0.16410197433073667
+  },
+  "wrong minus missed, words": "-2.9 (-6.9 to 1.0)",
+  "found minus missed, words": "15.4 (11.0 to 19.8)"
+ },
+ "OR": {
+  "searches": 429,
+  "words": {
+   "found": 0.5495132775808738,
+   "missed": 0.39948445972424834,
+   "wrong": 0.38752487003213865
+  },
+  "a condition with none of its words": {
+   "found": 0.23438466822876533,
+   "missed": 0.311796520625192,
+   "wrong": 0.3189112994149722
+  },
+  "wrong minus missed, words": "-1.2 (-2.4 to -0.0)",
+  "found minus missed, words": "15.0 (13.8 to 16.3)"
+ }
+}

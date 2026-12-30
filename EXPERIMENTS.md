@@ -2,6 +2,525 @@
 
 Newest first. "AND queries" are queries whose documents must meet every condition. They are development queries unless an entry says otherwise. Recall@100 is the share of correct documents found in the top 100. Brackets show 95% confidence intervals.
 
+## 36. PLAN-18: does the first page get better if a language model reads the first 100 results? (2026-12-29)
+
+**Question:** our best search sorts the results as today. Then Qwen3.5-4B, not trained by us, reads the first 100 and says for each whether it fits the search. Do the first 20 get better?
+
+**Setup:** `scripts/judge.py`, `configs/judge.yaml`, seed 0. Rules set before the run: recall@20 on AND rises by at least 5 points and surely more than 0; no other type surely loses; at most 30 seconds more per search. New order: the average of today's place and the model's place.
+
+**Step 1, which question:** on the 120 searches of PLAN-17, asking about the whole search is as good as asking about each condition: 88.4 against 88.8 (-0.4, -1.8 to +1.0). So the whole search was used.
+
+**Step 2 failed its deciding rule, narrowly.** Searches that PLAN-17 didn't use, recall@20:
+
+| Searches | Number | Today | With the model | Change |
+|---|---|---|---|---|
+| **AND** | 150 | 34.9 | 39.1 | **+4.2 (+1.5 to +7.3)** |
+| NOT | 60 | 22.8 | 24.2 | +1.5 (-3.0 to +4.7) |
+| OR | 40 | 47.6 | 48.8 | +1.2 (-1.8 to +4.3) |
+| One condition | 40 | 66.1 | 67.3 | +1.3 (-2.2 to +4.8) |
+
+The other two rules passed: no type surely loses, and a search takes 19.7 seconds more.
+
+**Not rules, AND, recall@20:** the model's order alone +1.0 (-3.4 to +5.5); 50 results read +2.9 (+0.8 to +5.4).
+
+**Why** (`scripts/planning/judge_why.py`, afterwards):
+
+- In 85 of the 150 AND searches no order of the first 100 could improve the first 20: in 38 none of the 100 is correct, in 47 all correct ones are in the first 20 already. Of the other 65, 27 got better and 7 worse.
+- Among the first 100, the model alone puts a correct document above a wrong one in 80.7% of the pairs, today's order in 79.0%, the mix in 82.4%. The model says yes to 88% of the correct and 37% of the wrong documents.
+- Without the five searches that gained most, the gain is 1.6 points.
+- With other balances between the two places the gain is 0.8 to 5.1 points, and 5.1 only at one of nine. That can't be used, because it was looked up afterwards.
+- NOT: against wrong documents that say the unwanted part, the model beats today's order by 10.2 points (4.3 to 16.2), and against other wrong ones by 3.5 (-1.0 to 7.9). 45 searches, simple word check.
+
+**Checks:** separate code gives the same numbers for both steps.
+
+**What went wrong:** the first wording was too strict. It was replaced before any score, after comparing three wordings on 40 made-up searches.
+
+**Limits:** one small model and one wording. It has read Wikipedia. It doesn't fit on the graphics card next to the tool. The labels weren't checked by hand. Nothing was run on the test set.
+
+**Cost:** 1.8 GPU-hours of 2.5 approved, practice included. About 106 in total. Guesses beforehand: 45%, 80% and 85% for the three rules.
+
+**Decision:** as the plan's table says, the owner chose to stop looking for a better search and to finish the article.
+
+## 35. Check before PLAN-18: how good are the first 20 results? (2026-12-29)
+
+**Question:** how many correct documents are in the first 20 results today, and how many could a better order of the first 100 bring there?
+
+**Setup:** `scripts/planning/first_page.py`, saved results of all 1,620 development searches, no GPU. A perfect order puts every correct document among the first results at the top. It needs the correct answers, so it is an upper limit.
+
+| Recall@20 | AND (484) | One condition (218) | OR (474) | NOT (444) |
+|---|---|---|---|---|
+| Trained LateOn | 29.2 | 58.0 | 37.8 | 15.8 |
+| **With the trained reranker (today)** | **38.3** (35.0 to 41.6) | 68.4 | 48.9 | 24.6 |
+| Perfect order of the first 50 | 49.0 | 75.9 | 62.3 | 37.3 |
+| Perfect order of the first 100 | 55.8 | 81.0 | 68.7 | 47.1 |
+| Perfect order of the first 300 | 63.1 | 83.9 | 74.0 | 55.6 |
+
+- **34.3% of the AND searches show no correct document in the first 20.** For NOT it is 18.0%.
+- **Size of a test:** if changes vary as much as the reranker's did, 150 AND searches give an interval of 3.9 points to each side.
+
+**Limits:** the labels weren't checked by hand.
+
+**Cost:** no GPU time.
+
+**Decision:** the owner approved [PLAN-18.md](plans/PLAN-18.md), which lets the small language model read the first 100 results (entry 36).
+
+## 34. PLAN-17: do free language models know what documents leave unsaid? (2026-12-29)
+
+**Question:** can a free language model tell that a document meets a condition it doesn't say? And does it write such facts down before anyone searches?
+
+**Setup:** `scripts/knows.py`, `configs/knows.yaml`, seed 0. Qwen3.5-4B ("small") and Gemma 4 12B in Google's 4-bit form ("large"), without any training. Rules set before the run: stop if neither model puts correct documents above wrong ones as often as our reranker; facts must raise recall@100 on AND by 5 points.
+
+**Stage 1 passed.** 120 AND searches, their correct documents that leave a condition unsaid, and 20 random wrong ones each, all from the first 300 results. How often a correct one stands above a wrong one, in percent:
+
+| | Correct above wrong | Against the reranker |
+|---|---|---|
+| Trained LateOn | 72.1 (67.8 to 76.4) | |
+| Trained reranker | 86.5 (83.8 to 89.0) | |
+| Small: text and title / name hidden / title only | 88.8 / 88.9 / 62.1 | +2.4 (-0.2 to +5.0) / +2.4 (-0.1 to +5.0) / -24.4 |
+| **Large: text and title** / title only | **90.0** / 62.2 | **+3.5 (+0.7 to +6.3)** / -24.2 |
+
+**Stage 2 failed.** 100 AND searches, 4,258 documents, 15 facts each by the small model, stored as extra LateOn vectors. Recall@100, guessed from one in 25 of the wrong documents:
+
+| | Recall@100 | Change |
+|---|---|---|
+| Trained LateOn | 47.9 | |
+| **With the document's facts** | 43.9 | **-4.0 (-8.9 to +1.0)** |
+| Control: facts of another document | 19.4 | -28.5 (-34.9 to -22.1) |
+
+**Why** (`knows_why.py`, afterwards): one fact states an unsaid condition in 7.2% of cases for correct documents (3.4% for wrong ones), and all facts together in 21.3% (7.1%). 53% of the facts of correct documents only repeat words of the text. The scores of the first 1,000 results spread by only 0.012, and the facts add 0.04 to 0.05 with a spread of 0.016, so they mix up the order.
+
+**Not a rule, and rough:** 68.7% of these correct documents would have fewer than 20 wrong ones above them if the large model sorted the first 300 results, against 53.5% with the reranker (+15.2, +7.2 to +23.3). For the small model it is 64.5%.
+
+**Checks:** separate code gives the same numbers for stage 1. On the processor, 95 searches of stage 2 scored again give the same averages. Correct above wrong there: 84.3 without facts, 81.3 with them (-3.0, -6.2 to +0.2). The real recall@100 on these searches is 51.8; the guess is 47.9, and 50.3 on average over many draws.
+
+**What went wrong:**
+
+- **It went over the approved 4 GPU-hours by about 0.6.** Writing took 1.9 hours instead of 1.2, and the run had no stop for the limit.
+- A practice run with a batch that was too large filled the graphics card and crawled for about 10 minutes. The code now limits the memory, so that it fails at once.
+- Before any score, one in ten wrong documents became one in 25, and the request for facts was reworded after reading practice answers.
+
+**Limits:** 30 searches are in both stages. One wording per model, and only the small one wrote. The models have read Wikipedia. The labels weren't checked by hand. Nothing was run on the test set.
+
+**Cost:** about 4.6 GPU-hours, about 104 in total.
+
+**Decision:** the owner chose to plan a test where a language model reads the first results of each search ([PLAN-18.md](plans/PLAN-18.md)).
+
+## 33. Checks before PLAN-17: can a reader work out what is unsaid? (2026-12-29)
+
+**Question:** when a correct document leaves a condition unsaid, is the answer in the text at all? And how well do today's models tell such documents from wrong ones?
+
+**Setup:** `scripts/planning/evidence.py`, seed 0, the 484 development AND queries, no GPU. "Unsaid" uses the word check that knows more endings. QUEST had people rate whether a document's text is evidence that it fits the search.
+
+| Correct AND documents | Rated complete | Rated partial or none | Not rated |
+|---|---|---|---|
+| Say every condition | 160 (82.1% of the rated) | 35 | 177 |
+| **Leave a condition unsaid** | **452 (53.9%)** | 386 | 1,068 |
+
+- **In about half of the rated cases, a person sees it in the text.** So entry 32's reading, that the missing facts must come from outside the document, was too strong. It is corrected in PLAN-16.md, REPORT.md and ARTICLE.md.
+- **Today's best search finds fewer of them:** 66.2% of the unsaid ones rated complete are in its first 100, against 89.4% of those that say everything.
+- **What a language model has to beat:** a correct document with something unsaid stands above a random wrong one of the first 300 in 74.3% of cases for the search alone (72.0 to 76.6) and 85.2% for the trained reranker (83.3 to 86.8), over 369 searches. For the 120 searches drawn for PLAN-17: 72.1% and 86.5%.
+
+**Limits:** one person rated almost every document. The rated ones are easier: only 33.9% of the unrated documents that leave something unsaid are in the first 100. The labels weren't checked by hand.
+
+**Cost:** no GPU time.
+
+**Decision:** [PLAN-17.md](plans/PLAN-17.md) proposes asking two free language models. The owner approved it, and entry 34 has the results.
+
+## 32. PLAN-16: extra vectors for what a document leaves unsaid (2026-12-29)
+
+**Question:** can a document get 16 extra "silent vectors" for what it means but doesn't say, learned only by deleting words from documents and finding them anyway?
+
+**Setup:** `scripts/silent.py`, `configs/silent.yaml`, seed 0. A copy of published LateOn, trained for 3,125 steps on about 79,000 different documents, without any QUEST search. The vectors for what documents say, and the search side, stay as they were. Rules set before the run: stop if exam A wins back less than 25%, stop if exam B gains less than 3 points on AND.
+
+**Result: failed, and stopped after exam B.** Recall@100 in percent, guessed from a random eighth of all documents:
+
+| Exam | Before | After | Difference |
+|---|---|---|---|
+| A: documents found by a deleted word (1,999) | 23.8 | 32.8 | wins back 32.5% of what deleting cost, passed |
+| A: the same documents with nothing deleted | 51.6 | 40.7 | -10.9 |
+| **B: AND (262 searches)** | 31.6 | 31.3 | **-0.4 (-0.9 to 0.0), failed** |
+| B: one condition (59) | 77.5 | 78.0 | +0.5 (-1.1 to +2.6) |
+| B: OR (66) | 63.4 | 63.7 | +0.3 (-0.5 to +1.3) |
+| B: NOT (256) | 27.6 | 27.6 | +0.1 (-0.2 to +0.3) |
+
+**Why** (`silent_why.py`, afterwards):
+
+- **Exam B can see a gain.** With vectors that really hold the unsaid conditions, AND goes from 31.6 to 82.9 (+51.3, +46.6 to +55.9). This uses the correct answers.
+- **The silent vectors know the topic, not the fact.** On an unsaid condition, a correct document beats 93.8% of all documents that don't say it either, but only 48.7% of those among the first 50 wrong results. These were picked for ranking high, and some may really meet the condition, so 48.7% is a little too strict.
+- **The search side isn't the reason.** With LateOn as published: AND -1.3 (-3.1 to +0.5).
+- The silent vectors of one document have a similarity of 0.96. Using only the first one, a document beats 88.1% of the others for a deleted word, and 94.8% with all 16.
+
+**Checks:** with empty silent vectors, the search gives today's results. Today's scores in exam B match those of PLAN-15 in another random eighth (46.4, 33.9 and 34.1 for the three parts, against 47.4, 34.3 and 34.0). They also follow the full search on the same searches (37.5 against 43.1, correlation 0.90).
+
+**What went wrong:**
+
+- The first check with empty silent vectors failed. It asked for exactly equal scores, but the graphics card rounds sums differently each time (by less than 0.00001). It now allows for that.
+- The first exercises deleted many empty words such as "including". The choice of words was changed twice after reading examples, before any score.
+- Two starts of the training were stopped after minutes, to test and undo a faster setting that filled the graphics card.
+- Exam A was too easy: it compared with random documents, and knowing the topic is enough to beat those.
+
+**A correction to entry 31:** its word check doesn't see that "Kenyan" says "Kenya". With a check that knows more endings (`unsaid.py --lenient`), 84% of the correct AND documents leave a condition unsaid instead of 86%. The best search finds 93.4% of those that say everything and 30.5% of those that leave out two or more, instead of 94.2% and 31.5%. The conclusion stays.
+
+**Limits:** one training of one small model. The 643 searches are only 451 different ones, so the intervals are a little too narrow. The labels weren't checked by hand. Nothing was run on the test set.
+
+**Cost:** about 2.4 GPU-hours, 99 in total.
+
+**Decision:** stop here. The silent vectors aren't used anywhere.
+
+## 31. Checks before PLAN-16: what documents leave unsaid (2026-12-28)
+
+**Question:** why are correct documents missed on AND queries, and which idea could fix it? These are checks to choose a plan, not tests with a rule. The scripts are in `scripts/planning/`, the seed is 0, and nothing was run on the test set.
+
+**1. Most correct documents leave a condition unsaid** (`unsaid.py --count`). A condition is said if all its key words are in the text, other endings allowed. Found by test M's search (first 100) and by test J's (first 1,000):
+
+| Correct documents | Share, AND | In the first 100 | In LateOn's first 1,000 | Share, one condition | In the first 100 |
+|---|---|---|---|---|---|
+| Say everything in the part that is read | 9.8% | 94.2% | 99.1% | 52.8% | 95.3% |
+| Say everything, but partly after 512 word pieces | 4.6% | 63.5% | 89.4% | 5.0% | 48.8% |
+| Leave one condition unsaid | 39.8% | 62.8% | 85.1% | 42.2% | 60.0% |
+| Leave two or three unsaid | 45.8% | 31.5% | 64.8% | | |
+
+**2. It is the cause** (`cause.py`). Texts of correct documents were changed, one at a time, and scored again by test J's models. Share in the first 100, in percent:
+
+| Documents, AND | Number | As they are | Key words deleted | As many other words deleted | Condition written in | Another search's condition written in |
+|---|---|---|---|---|---|---|
+| Say everything | 224 | 88.4 | **15.2** | 88.4 | | |
+| Leave one unsaid | 813 | 57.2 | | | **92.9** | 50.4 |
+| Leave two or three unsaid | 1,241 | 27.8 | | | **97.5** | 18.1 |
+
+- With every missing condition written into all correct documents at once, recall@100 on AND is 95.9 instead of 48.4 (+47.5, +44.3 to +50.7). This uses the correct answers, so it is an upper limit.
+- Unchanged texts got their saved scores back (largest difference 0.003).
+- Here "unsaid" means not in the part that is read, so the groups differ a little from check 1.
+
+**3. How good must a writer be?** (`writer_needed.py`) Each condition is stored as separate vectors. Every wrong document in the first 1,000 is treated as if it met all conditions but one. Recall@100 on AND, in percent, today 48.4:
+
+| True conditions written | No false ones | 1% of wrong documents get a false one | 3% | 10% | 30% |
+|---|---|---|---|---|---|
+| All | 94.4 | 94.3 | 93.8 | 82.0 | 33.8 |
+| Three quarters | 62.0 | 61.3 | 60.0 | 53.6 | 22.0 |
+| Half | 43.0 | 42.5 | 40.9 | 34.4 | 15.3 |
+| A quarter | 31.3 | 30.6 | 28.9 | 23.5 | 11.5 |
+
+**4. Four simple ideas, none of them good enough:**
+
+| Idea | Result |
+|---|---|
+| Write decade and century, region and continent into the text (`ladders.py`; one part, 541 queries, a sixteenth of all documents) | AND -3.5 points (-6.8 to -0.5), all -1.2 (-2.4 to -0.0) |
+| Copy from the 30 most similar documents (`neighbours.py`; 250 AND queries) | At least 10% of them say the condition for 35% of the correct documents and 26% of the wrong ones |
+| Tune a condition's search vectors on documents with the words deleted (`unsaid.py --learn`; 100 cases of part 0) | A correct document beats a wrong one in 73.8% of pairs instead of 71.5% (+2.3, -0.8 to +5.5) |
+| Learn from a yes or no after each result, played by the labels (`ask_back.py`) | All +0.7 points at most (+0.4 to +1.0), AND +0.6 (-0.1 to +1.3), after 100 answers |
+
+- The hiding test was meant for all three parts. I stopped after part 0, because it showed no clear gain and took too long.
+- **The three trained models and published LateOn** give the same word of a search a similarity of 0.96, against 0.88 for the word next to it (`same_words.py`).
+
+**What went wrong:** the first version of the hiding test kept all texts in memory, reached 4.2 GB and would have saved only at the end, so I stopped it. A repair didn't apply, and the old version ran again. The third version saves after every case.
+
+**Limits:** the word check is crude. It misses other wordings, so some "unsaid" conditions are said. The labels weren't checked by hand.
+
+**Cost:** about 1 GPU-hour, 97 in total.
+
+**Decision:** [PLAN-16.md](plans/PLAN-16.md) proposes to store extra vectors for what a document leaves unsaid. Entry 32 has the result.
+
+## 30. PLAN-15: a small network reads every stored document (2026-12-28)
+
+**Question:** can a small trained attention network, the reader, find more than adding up word matches, if it reads the stored word vectors of all 325,427 documents?
+
+**Rules, set beforehand** ([PLAN-15.md](plans/PLAN-15.md)): on AND queries at least 5 points more alone and 3 with the reranker, both intervals above 0, and no type of search that surely loses. **The first two fail, the third passes.**
+
+Recall@100 on the 1,620 development queries, in percent. Every query is scored by models that never saw its conditions:
+
+| Queries | Alone: test J | Reader | Gain, in points | With the reranker: test M | New | Gain, in points |
+|---|---|---|---|---|---|---|
+| **AND** (decides) | 48.4 | 50.4 | **+2.0 (+0.3 to +3.7)** | 55.8 | 57.2 | **+1.4 (-0.1 to +3.0)** |
+| AND, 2 conditions | 53.1 | 56.2 | +3.1 (+0.9 to +5.3) | 60.7 | 62.8 | +2.1 (+0.3 to +4.1) |
+| AND, 3 conditions | 43.3 | 44.2 | +0.9 (-1.7 to +3.5) | 50.5 | 51.2 | +0.6 (-1.8 to +3.1) |
+| One condition | 75.8 | 77.9 | +2.0 (+0.8 to +3.3) | 81.0 | 81.0 | +0.0 (-1.0 to +1.1) |
+| OR | 60.9 | 66.9 | +6.0 (+5.0 to +7.0) | 68.7 | 71.9 | +3.2 (+2.4 to +3.9) |
+| Contains NOT | 38.2 | 45.6 | +7.4 (+6.1 to +8.7) | 47.1 | 51.1 | +4.0 (+2.9 to +5.1) |
+| All | 53.0 | 57.6 | +4.7 (+4.0 to +5.4) | 60.6 | 63.0 | +2.4 (+1.8 to +3.0) |
+
+- **It is a real gain, but not where we aimed.** Over all queries the reader is the best search without a reranker so far. With the reranker, it gains about as much as reading 1,000 documents instead of 300 did (entry 20, +2.5). Whether the two add up wasn't tested.
+- **The first page hardly changes with the reranker:** +0.3 points in the first 20 over all queries (-0.2 to +0.8). On AND with three conditions it surely loses, -1.8 (-3.5 to -0.2).
+
+**The early stops.** Gains over test J on the 643 queries kept aside, all types together, in a random eighth of all documents:
+
+| Check | Part 0 | Part 1 | Part 2 | Average | Needed |
+|---|---|---|---|---|---|
+| Reader on today's vectors (end of stage 1) | +4.1 | +3.8 | +6.3 | +4.8 | above 0 |
+| Reader and vectors trained together (end of stage 2) | +5.4 | +4.5 | +6.5 | +5.5 | 3 |
+
+- The real gain over all types is 4.7, so this kind of check works much better than the pool of entry 28. But it mixed all types and hid how weak AND was. It should have shown AND on its own.
+- On average over parts and checks, the extra searches helped the reader: +4.0 points with them, +1.5 without. One look gained 3.8 and three looks 4.2 with them, so looking again hardly mattered.
+
+**What did the reader learn?** (`reader_why.py`, looked up afterwards, so not a test)
+
+| Queries | Gain from the new vectors alone | Gain from the reader on top |
+|---|---|---|
+| AND | +1.3 (-0.0 to +2.6) | +0.7 (-0.6 to +2.2) |
+| One condition | +1.8 (+1.0 to +2.8) | +0.2 (-0.7 to +1.2) |
+| OR | +2.8 (+2.1 to +3.6) | +3.2 (+2.4 to +4.0) |
+| Contains NOT | +4.1 (+3.2 to +4.9) | +3.3 (+2.3 to +4.3) |
+
+Each query was also asked again in QUEST's own pattern, and then with a wrong joining word or without the "not" part. Only the first 1,000 documents of both searches were scored again. Changes in recall@100, in points:
+
+| Change | Without the reader | With the reader |
+|---|---|---|
+| AND queries: "or" instead of "also" | -0.7 (-2.0 to +0.6) | -1.0 (-2.4 to +0.5) |
+| OR queries: "also" instead of "or" | -1.9 (-2.6 to -1.2) | -1.4 (-2.2 to -0.6) |
+| NOT queries: "also" instead of "not" | -12.3 (-13.9 to -10.7) | -14.9 (-16.5 to -13.3) |
+| NOT queries: the "not" part left out | +1.4 (+0.6 to +2.3) | +0.6 (-0.2 to +1.4) |
+
+- **It has not learned to exclude.** Without the "not" part, the reader finds as much as with it. So it learned to ignore the unwanted part, not to push down documents that match it.
+- **It hardly tells "and" from "or".** Swapping the words costs about 1 point, with or without the reader. So its gain on OR doesn't come from the word "or", and we don't know where it does come from.
+
+**What went wrong:** the first run hit its 4.5 GB memory limit in the check after part 0's joint training, because one process first searched and then embedded. The two now have their own processes, and the numbers that were run both ways are identical. The finished training was kept.
+
+**Checks:** an untrained reader gives today's first 100 documents for 16 queries over all documents. With it, the whole script gives gains of 0.0 for every type.
+
+**Limits:** one training run with one seed. The development queries were used for many decisions before this one. The labels weren't checked by hand.
+
+**Cost:** about 10.6 GPU-hours, estimated at 8.5. The limit was raised from 10 to 11.5 during the run, with the owner's approval. Guess beforehand: 25% that rule 1 passes, 55% that it stops early.
+
+Config `configs/reader.yaml`, seed 0. `scripts/reader.py`, then `scripts/planning/reader_why.py`. Results in `results/reader.json` and `results/reader-why.json`; `results/reader-small.json` is the small run that checked the code.
+
+## 29. Checks before PLAN-14 and PLAN-15 (2026-12-28)
+
+Quick checks for planning, with no rule set beforehand. Nothing was trained. All use saved results or vectors of test J and the development queries.
+
+**1. What would fixing the new mistakes bring?** (`own_mistakes.py`) A new mistake is a wrong document in the first 100 that untrained LateOn didn't have in its first 300. Recall@100 on AND queries after taking some of them out at random:
+
+| Taken out | None | 10% | 20% | 30% | 50% |
+|---|---|---|---|---|---|
+| Recall@100 | 48.4 | 49.0 | 49.9 | 50.7 | 53.4 |
+
+- The trained reranker puts 6% of the new mistakes above the middle correct document, against 19% of the old ones.
+
+**2. Which early check would have caught PLAN-13's failure?** (`own_mistakes.py`) A search of a random eighth of all documents, simulated on the saved lists with 20 different samples: -0.5 points on average, from -0.8 to -0.1. The real change was -0.7. The old check on a pool showed a gain.
+
+**3. Does adding up matches hide a missed condition?** (`reader_facts.py --hidden`) **Hardly.** On 484 AND queries, the match with each single condition was added to today's score, for the first 1,000 documents:
+
+| Weight of the extra part | 0 (today) | 0.1 | 0.25 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|---|
+| Weakest condition | 48.4 | 48.4 | 48.6 | 48.5 | 47.9 | 46.4 | 44.2 |
+| Average of the conditions | 48.4 | 48.3 | 48.5 | 49.0 | 48.9 | 48.6 | 47.8 |
+
+- The best weight was read off the same queries, so even these small gains are optimistic.
+- Of the wrong documents in the first 100, only 30% (27 to 32) have a weaker weakest condition than a correct document that was missed. LateOn believes that most of them meet every condition.
+
+**4. How fast can a small attention network read stored documents?** (`reader_facts.py --speed`) Untrained, 32 words per search, 12,000 random documents already on the graphics card:
+
+| Network | One search at a time | Eight at once |
+|---|---|---|
+| One look, 0.26 million numbers | 171,000 documents per second | 486,000 |
+| Three looks, 0.79 million numbers | 68,000 | 149,000 |
+
+- The trained reranker reads 57 per second. Loading the vectors from disk isn't included.
+
+**Cost:** about 0.15 GPU-hours.
+
+Results in `results/plan14-own-mistakes.json` and `results/plan15-reader-facts.json`, scripts in `scripts/planning/`.
+
+## 28. PLAN-13: LateOn learns from 5,000 more searches (2026-12-28)
+
+**Question:** does LateOn find more if it first learns from QUEST's 5,000 extra searches, plus 796 AND searches made from them, and then from QUEST's own as in test J?
+
+**Rules, set beforehand** ([PLAN-13.md](plans/PLAN-13.md)): on AND queries at least 3 points more alone and 2 with the reranker, both intervals above 0, and no type of search that surely loses. **All three fail.**
+
+Recall@100 on the 1,620 development queries, in percent. Every query is scored by a model that never saw its conditions:
+
+| Queries | Alone: test J | New | Gain, in points | With the reranker: test M | New | Gain, in points |
+|---|---|---|---|---|---|---|
+| **AND** (decides) | 48.4 | 48.3 | **-0.1 (-2.1 to +1.8)** | 55.8 | 55.3 | **-0.4 (-2.3 to +1.4)** |
+| AND, 2 conditions | 53.1 | 53.8 | +0.7 (-1.9 to +3.3) | 60.7 | 60.2 | -0.5 (-2.8 to +1.7) |
+| AND, 3 conditions | 43.3 | 42.3 | -1.0 (-4.0 to +1.9) | 50.5 | 50.2 | -0.3 (-3.3 to +2.5) |
+| One condition | 75.8 | 73.5 | **-2.4 (-4.0 to -0.8)** | 81.0 | 79.3 | -1.7 (-3.7 to +0.3) |
+| OR | 60.9 | 59.9 | **-1.0 (-2.1 to -0.0)** | 68.7 | 68.3 | -0.4 (-1.3 to +0.5) |
+| Contains NOT | 38.2 | 38.1 | -0.2 (-1.3 to +1.0) | 47.1 | 47.7 | +0.5 (-0.5 to +1.6) |
+| All | 53.0 | 52.3 | -0.7 (-1.5 to +0.0) | 60.6 | 60.3 | -0.3 (-1.1 to +0.4) |
+
+- **Deeper down it finds a little more on AND.** At 300 documents, which is what the reranker reads, LateOn alone gains 0.8 points (-1.1 to 2.8), which could be chance. At 1,000 it gains 2.0 (0.3 to 3.6), from 79.4 to 81.3. No rule was set for that, and the other types show no sure gain.
+- **It got worse on documents it wasn't shown.** Over all queries, correct documents in none of the extra lists lost 1.2 points (0.4 to 2.1). Those in a list gained 0.9 (-0.6 to 2.5).
+
+**The early check misled us.** It gave +1.3 points on the 643 queries kept aside (+4.4, -0.5 and +0.5 in the three parts), so the run went on. It only searches a pool: the first 300 of untrained LateOn for these queries, plus their correct documents. On the development queries, the new model gains 2.4 points in such a pool (1.6 to 3.2) and loses 0.7 in all documents.
+
+**Why it failed** (`more_why.py`, looked up afterwards, so not a test). Wrong documents in the first 100 that untrained LateOn didn't have in its first 300 for the same query:
+
+| Model | AND | One condition | All |
+|---|---|---|---|
+| Untrained | 0 | 0 | 0 |
+| Test J | 53 | 45 | 51 |
+| New | 63 | 56 | 60 |
+
+- All wrong examples in training come from untrained LateOn's first 300, in test J too. The model learns to push those down, and wrong documents of a new kind take their place. Nothing in the training corrects them, unless they are drawn for another query in the same step.
+- The loss at the end of the second training, on the same queries in the same order, is 0.80 instead of 0.97. So the model fits its training better and finds no more.
+- Test J chose its learning rate and number of steps with the same kind of pool. Its scores used all documents, so they stand.
+- Taking new wrong examples from the trained model itself is a known method. It hasn't been tested here.
+
+**Checks:** given test J's own lists, the script reproduces test M's order exactly for all 1,620 queries. Stopping and continuing a training gives the same losses as running it in one go.
+
+**Limits:** one training run with one seed. The development queries were used for many decisions before this one. The labels weren't checked by hand.
+
+**Cost:** about 6 GPU-hours. Guess beforehand: 35% that rule 1 passes.
+
+Config `configs/more.yaml`, seed 0. `scripts/more.py`, then `scripts/planning/more_why.py`. Results in `results/more.json` and `results/more-why.json`; `results/more-small.json` is the small run that checked the code.
+
+## 27. PLAN-12: subtracting the unwanted part (2026-12-28)
+
+**Question:** on real searches with "not", do we find more by searching for the wanted part and subtracting how well a document matches the unwanted part? Nothing is trained.
+
+**Rule, set beforehand** ([PLAN-12.md](plans/PLAN-12.md)): at least 3 points more than today in the first 100, with the 95% interval above 0, and more than leaving the unwanted part out. **It fails, so the reranker step wasn't run.**
+
+All 444 development searches with NOT, trained LateOn alone, first 1,000 documents of today's search:
+
+| Run | Recall@20 | Recall@100 | Gain at 100, in points |
+|---|---|---|---|
+| Today: the whole search | 15.8 | 38.2 | – |
+| The whole search in QUEST's wording | 14.9 | 36.6 | -1.7 (-2.8 to -0.6) |
+| Wanted part only, QUEST's marks | 16.0 | 39.6 | +1.4 (+0.2 to +2.5) |
+| **Subtract, QUEST's marks** (decides) | 17.8 | 39.9 | **+1.7 (+0.3 to +3.1)** |
+| Wanted part only, simple cut | 16.0 | 39.3 | +1.1 (+0.0 to +2.1) |
+| Subtract, simple cut | 16.8 | 39.7 | +1.5 (+0.3 to +2.7) |
+
+- **Subtracting adds almost nothing** to leaving the unwanted part out: 0.3 points with QUEST's marks (-0.5 to 1.1), 0.4 with the simple cut (-0.3 to 1.0).
+- **The first page gets a little better:** 2.0 points at 20 (1.0 to 3.0). No rule was set for that.
+- **Why it does so little** (`unwanted_why.py`): correct documents match the unwanted part slightly *better* than wrong ones, in 54% of pairs (53 to 56). The unwanted part is about something close to the wanted one, such as a neighbouring region. Among documents that match the wanted part equally well, the correct one matches the unwanted part less in 59% of pairs, which is a weak signal.
+- **The simple cut** at words like "not", "except" and "non-" recognises 427 of the 444 searches and cuts none of the 1,176 without NOT. I wrote it after reading development searches, so expect a bit less on new ones.
+- **The made-up world misled us here.** There, 99.5% of the wrong books had the unwanted fact, and "not" looked like a problem of scoring alone (entry 26). On real documents, it isn't.
+
+**How it was done:** a match is the average over the words of a search part of their best match in the document. The weight of the unwanted part (0.1 or 0.2) was chosen for each of the three parts on the other two. Recomputed scores of today's search match test J's to 0.002.
+
+**Limits:** only the first 1,000 documents of today's search could move. The labels weren't checked by hand, and there is no list of which documents have the unwanted fact.
+
+**Cost:** about 0.15 GPU-hours. Guess beforehand: 40% that rule 1 passes.
+
+Config `configs/unwanted.yaml`, seed 0. `scripts/unwanted.py`, then `scripts/planning/unwanted_why.py`. Results in `results/unwanted.json` and `results/unwanted-why.json`.
+
+## 26. PLAN-11, two more tries with a new yardstick (2026-12-28)
+
+The owner approved a new rule ([PLAN-11.md](plans/PLAN-11.md), section 12): today's way still has to score 30 to 75% on "not" and on quiet facts. Instead of comparing it with a reranker, a search for a single fact must find at least 90%, on average for each kind of fact. Up to three more tries were allowed. **Two were used and neither fits. The ten models weren't trained, so there is still no result on storing facts.**
+
+| Try | What changed | AND | Not | Quiet | Weakest kind of single fact |
+|---|---|---|---|---|---|
+| 4, for comparison | 8 numbers per vector | 97.7 | 66.5 | 79.0 | Period, 92.6 |
+| 6 | 7 numbers per vector | 68.3 | 64.5 | 63.7 | Author's gender, 51.3 |
+| 7 | 8 numbers, a fifth of the sentences twisted, shorter books | 99.9 | 68.8 | 83.4 | Theme, 99.2 |
+
+- **The two halves of the rule work against each other.** When today's way knows the single facts, it finds nearly everything on AND searches, hinted facts included, and quiet facts score 79% or more. They only score lower when it hasn't learned some kind of fact.
+- **So the last try wasn't used.** A setting could now fit only by luck or by holding today's way back, and a win over it would mean little.
+- **What is left is "not".** In try 7, 99.5% of the wrong books shown on NOT searches have the unwanted fact, and 0.5% miss a wanted one. A likely reason: today's way adds up each word's best match, which rewards what a book has but has no direct way to punish it. That is about scoring, not about storing words or facts.
+- **What this means for storing facts:** in this world, today's way has no problem that storing facts would solve. This wasn't tested on real documents, and AND searches are much harder there.
+
+**Limits:** one training run per try. Between tries 6 and 7, the trained model of try 4 was scored on new books from 11 other settings to see what makes them harder. Those numbers chose try 7 and weren't saved.
+
+**Cost:** about 0.3 GPU-hours, 2.9 in total for PLAN-11.
+
+Config `configs/tiny.yaml`, seed 11. `scripts/tiny.py --difficulty`, then `scripts/planning/tiny_difficulty.py`. Results in `results/plan11-difficulty.json`. That script uses 1,000 books for single facts instead of all 5,000, so its numbers differ slightly.
+
+## 25. PLAN-11 stopped: no difficulty setting fits (2026-12-28)
+
+Step 3 of [PLAN-11.md](plans/PLAN-11.md) looked for a made-up world of the right difficulty, with today's way and a tiny reranker only. **None of the five settings fits, so the ten models weren't trained. There is no result on storing facts.** The new designs were never scored on the practice searches.
+
+The rule: today's way (one vector per word, matches added up) scores 30 to 75% on both "not" and quiet facts, and the reranker at least 15 points more on both. The score is the share of the N right books among the first N results. There are 150 AND and 150 NOT practice searches over 5,000 books, and one training run per number.
+
+| Try | What changed | Today's way: AND / not / quiet | Reranker: AND / not / quiet | Why it doesn't fit |
+|---|---|---|---|---|
+| 1 | First version | 79.8 / 53.9 / 62.7 | 79.2 / 53.4 / 66.8 | Reranker not better |
+| 2 | Wrong training books break each condition equally often | 99.8 / 80.5 / 90.1 | 80.1 / 73.7 / 76.3 | Too easy, reranker worse |
+| 3 | Half of the sentences twisted, reranker's borrowed part learns slower | 79.2 / 53.1 / 63.0 | 79.6 / 53.1 / 67.5 | Reranker not better |
+| 4 | Same word for gender in searches and texts, never unwanted; 8 numbers per vector instead of 64; no twists | 97.7 / 66.5 / 79.0 | not trained | Quiet facts 4 points too easy |
+| 5 | 5 numbers per vector | 65.7 / 50.2 / 53.8 | 61.7 / 50.2 / 54.4 | Reranker not better |
+
+**Why the reranker was a bad yardstick.** It starts from the trained model of today's way, because it learned almost nothing from scratch. So it also starts with that model's gaps. In try 5, the two find the same facts: the correlation over single facts is 0.99, and both miss the author's gender and the years 1890 to 1929. A search that knows every fact scores 100%, so there is room above today's way. The reranker just couldn't show it.
+
+**The author's gender hid most of what happened.** NOT searches that don't ask for it:
+
+| Try | Today's way | Reranker |
+|---|---|---|
+| 1 | 64.8 | 65.2 |
+| 2 | 71.3 | 100.0 |
+| 3 | 65.4 | 64.6 |
+| 4 | 66.3 | – |
+| 5 | 54.9 | 54.9 |
+
+- **"Not" stays hard for today's way,** at 55 to 71% in all five tries. The one reranker that learned it got 100%.
+- **AND isn't hard here:** without gender, today's way finds 100% in tries 1 to 3, also when facts are only hinted at. Real AND searches get 48.4%. So this world doesn't contain what makes real AND searches hard.
+- **Fairer wrong books helped less than it looked.** From try 1 to try 2, today's way gained 26.6 points on NOT (22.9 to 30.4) and 20.0 on AND (16.2 to 23.9). Most of that is gender, which try 1 never learned. Without gender the gain on NOT is 6.5 points.
+
+**Not answered:** whether LateOn's real training also showed too few documents that break a "not". None of the 444 NOT development queries has a list of the documents with the unwanted fact. Wikipedia's categories would tell, but using them isn't approved.
+
+**Limits:** one training run per number, so luck in training isn't covered by the brackets. Tries 1 to 3 used an earlier version of `src/mcr/world.py` that wasn't committed, so only their saved scores remain and they can't be rerun exactly.
+
+**Cost:** about 2.6 GPU-hours, of which 1.2 for the five tries and the rest for trials, the small run and its check with shuffled answers. That check passed: 1.6% and 1.5%, where chance is 1.45%.
+
+Config `configs/tiny.yaml`, seed 11. `scripts/tiny.py --difficulty`, then `scripts/planning/tiny_difficulty.py`. Results in `results/plan11-difficulty.json`. [Twenty books and searches to read](results/plan11-examples.md).
+
+## 24. Three checks before PLAN-11 (2026-12-27)
+
+Quick checks for planning [PLAN-11.md](plans/PLAN-11.md), with no rule set beforehand. All use trained LateOn and development queries. Scripts are in `scripts/planning/`, results in `results/plan11-*.json`.
+
+**1. Do the stored vectors know more than the search gets out of them?** (`ideal_query.py`) For 120 AND queries with at least 4 correct documents in the first 1,000, half of the correct and half of the wrong documents taught an "ideal" query. The other halves tested it. The score is the share of the correct documents in the best 10%.
+
+| Method, same stored documents | Score | Against today |
+|---|---|---|
+| Today: add up all word matches | 58.5 | – |
+| The weakest word counts most | 59.1 | +0.6 (-1.1 to +2.5) |
+| The ideal weight for each word | 60.8 | +2.3 (+1.0 to +3.8) |
+| Documents that look like the examples, mixed with today's way (best of three mixes) | 61.4 | +2.9 (+0.0 to +5.7) |
+| Trained reranker, which reads the text | 68.7 | +10.3 (+6.9 to +13.8) |
+| **Ideal query vectors** | 76.0 | +17.5 (+11.8 to +23.1) |
+
+- The stored vectors hold more than today's queries ask for. With made-up answers, the ideal query scores 8.4, and chance is 10.
+- **This is an upper limit, not a result.** The ideal query learned from correct answers that a real search doesn't have.
+
+**2. Which side did our training change?** (`which_side.py`) Recall@100 of 90 AND queries with old and new vectors mixed, among the documents that either model found:
+
+| | Old documents | New documents |
+|---|---|---|
+| **Old queries** | 34.5 | 44.0 |
+| **New queries** | 34.4 | 42.9 |
+
+- The gain sits in the document vectors, although they moved less than the query vectors (similarity 0.993 against 0.953). So changing only the query side, which check 1 seemed to suggest, is probably not enough.
+
+**3. Do we miss quiet documents?** (`quiet.py`) The share of the search's words that also appear in the document:
+
+| Queries | Correct, found | Correct, missed | Wrong, in the top 100 | Wrong minus missed |
+|---|---|---|---|---|
+| One condition (116) | 68.2 | 52.8 | 49.9 | -2.9 (-6.9 to 1.0) |
+| AND (243) | 60.1 | 47.8 | 48.3 | 0.4 (-1.7 to 2.5) |
+| OR (429) | 55.0 | 39.9 | 38.8 | -1.2 (-2.4 to -0.0) |
+| Contains NOT (380) | 50.6 | 41.6 | 46.1 | 4.5 (3.3 to 5.7) |
+
+- **We do miss quiet documents:** the correct ones we miss repeat fewer of the search's words.
+- **Loud ones don't push them out,** except on NOT queries. This limits what entry 23 found with made-up sentences.
+- Sharing words is a rough measure: "Peruvian" doesn't count as "Peru".
+
+**Limits:** small samples, picked for having enough correct documents. The labels weren't checked by hand.
+
+**Cost:** about 0.3 GPU-hours.
+
+## 23. Looking inside the models with sentences we can read (2026-12-27)
+
+There was no rule and no plan for this: it is a look at how embedding models behave, before planning anything new.
+
+- **Question:** with simple made-up books, which conditions do the models get right, and which not?
+- **Setup:** `scripts/look_inside.py`, results in `results/look-inside.json`. Searches such as "novels set in Greece, written by women, that are not spy novels" (300 of them), each with one book that meets every condition and books that break exactly one. The numbers say how often the right book scores higher; 50% is a coin toss.
+
+| Model | Beats the wrong place | Beats a man as author | Beats the unwanted kind (NOT) | Says its facts indirectly, against a man in the search's own words (100) | Has 32 extra sentences, against a short book with the wrong place (100) |
+|---|---|---|---|---|---|
+| One vector per document | 100% | 100% | 2% | 18% | 57% |
+| One vector per word | 100% | 100% | 0% | 0% | 100% |
+| One vector per word, trained by us | 100% | 100% | 50% | 29% | 100% |
+| Reranker | 100% | 100% | 0% | 0% | 100% |
+| Reranker, trained by us | 100% | 100% | 100% | 82% | 100% |
+
+- **When a text states its facts plainly, AND is easy.** Every model gets the place and the author right each time.
+- **The published models ignore "not".** They nearly always prefer the unwanted kind, just as they do for the same search without "not". "Other than" and "excluding" give the same. Our training repaired the reranker, and got LateOn to about a coin toss.
+- **Loud beats quiet.** "She tells the story of two families in Lima" meets "novels set in Peru, written by women". But a book that repeats the search's words and has a male author usually beats it.
+- **One vector per document gets diluted.** With 8 extra sentences the right book still wins 98%, with 16 it's 91% and with 32 it's 57%. One vector per word piece doesn't have this problem here.
+- **A document's vector doesn't depend on the other documents:** the same text alone and among 1,200 others gets the same vector (similarity 1.0000).
+- **Limits:** a few sentence patterns with different names filled in, so the percentages describe these patterns, not real documents.
+- **Cost:** a few minutes.
+
 ## 22. How much comes from training? (2026-12-27)
 
 [PLAN-10.md](plans/PLAN-10.md), section 3. There was no rule to pass: the plan was to report whatever came out.

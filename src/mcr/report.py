@@ -56,3 +56,13 @@ def depth_to_build(gains, share):
     """The smaller depth if it keeps this share of the larger one's average gain. `gains` maps depth to gain."""
     small, large = sorted(gains)
     return small if gains[small] >= share * gains[large] - 1e-12 else large
+
+
+def facts_win(gains, ahead, margin):
+    """Rule 1 of PLAN-11.md: on every deciding score, large enough, not by chance, and ahead in each repeat."""
+    return all(finds_more(gain, margin) for gain in gains.values()) and all(map(all, ahead.values()))
+
+
+def no_harm(gains, limit):
+    """Rule 2 of PLAN-11.md: no group loses more than the limit on average."""
+    return all(gain[0] >= -limit for gain in gains.values())

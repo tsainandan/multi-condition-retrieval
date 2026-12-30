@@ -1,0 +1,102 @@
+{
+ "searches": 120,
+ "made-up answers": {
+  "looks like the examples": 0.07947845934402376,
+  "looks like one example": 0.10666099935770035,
+  "today + 0.5 x looks like the examples": 0.12096561092351164,
+  "today + 1.0 x looks like the examples": 0.11600529322666782,
+  "today + 2.0 x looks like the examples": 0.1001322769692966,
+  "ideal weight for each word": 0.12830688050460248,
+  "ideal query vectors": 0.0840419511355105
+ },
+ "found in the top 10%": {
+  "today: add up all words": {
+   "score": 0.584788364606599,
+   "against today": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "weakest word counts most": {
+   "score": 0.5911904803166786,
+   "against today": [
+    0.00640211571007967,
+    -0.010765873367587725,
+    0.024614913558276996
+   ]
+  },
+  "whole + weakest condition": {
+   "score": 0.559184859196345,
+   "against today": [
+    -0.025603505410254003,
+    -0.05152352091390639,
+    -0.000918898312374948
+   ]
+  },
+  "trained reranker (reads the text)": {
+   "score": 0.687498351248602,
+   "against today": [
+    0.10270998664200306,
+    0.06885991255752742,
+    0.13759379086084664
+   ]
+  },
+  "looks like the examples": {
+   "score": 0.39225364246716105,
+   "against today": [
+    -0.19253472213943798,
+    -0.2635812660011773,
+    -0.12048887973961729
+   ]
+  },
+  "looks like one example": {
+   "score": 0.37332837798943125,
+   "against today": [
+    -0.21145998661716778,
+    -0.2849570938805118,
+    -0.13686334260739386
+   ]
+  },
+  "today + 0.5 x looks like the examples": {
+   "score": 0.6041088016082843,
+   "against today": [
+    0.0193204370016853,
+    0.0002539696730673321,
+    0.03920506906385223
+   ]
+  },
+  "today + 1.0 x looks like the examples": {
+   "score": 0.61382606284072,
+   "against today": [
+    0.029037698234121005,
+    0.00019444442664583547,
+    0.05741720350614439
+   ]
+  },
+  "today + 2.0 x looks like the examples": {
+   "score": 0.5960251374170185,
+   "against today": [
+    0.0112367728104194,
+    -0.03275851460484167,
+    0.05596234360865008
+   ]
+  },
+  "ideal weight for each word": {
+   "score": 0.608075401186943,
+   "against today": [
+    0.02328703658034404,
+    0.010185185071701804,
+    0.03807928168680519
+   ]
+  },
+  "ideal query vectors": {
+   "score": 0.759837967529893,
+   "against today": [
+    0.1750496029232939,
+    0.11798825988080353,
+    0.23112793456452588
+   ]
+  }
+ }
+}

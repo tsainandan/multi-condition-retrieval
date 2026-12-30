@@ -1,0 +1,26 @@
+# PLAN-16.md: 16 extra vectors per document for what it doesn't say. All fixed before any score.
+base: reader.yaml
+name: full                       # the models, vectors and results of the development queries
+silent:
+  vectors: 16                    # per document
+  # Exercises
+  counted: 60000                 # random documents, to see how often each word is used
+  least: 4                       # of them must use a word before it can be deleted, so about 20 of all documents
+  group: 16                      # similar documents that come together: one and its nearest others
+  gaps: 3                        # words or names deleted from a document, at most
+  said: 2                        # words that a search also asks for and the document still says, at most
+  # Training
+  per_step: 32                   # documents in each step, so two groups
+  steps: 3125                    # 100,000 documents
+  rate: 0.00002                  # as chosen for LateOn in test J
+  save_every: 250
+  # Exam A: words deleted from documents never used in training
+  exam: 2000
+  share: 8                       # exams read one in this many documents
+  wins_back: 0.25                # early stop: the least share of the loss that comes back
+  # Exam B: the QUEST searches kept aside
+  goes_on: 0.03                  # early stop: the least gain on AND
+  # Rules
+  gain: 0.05                     # rule 1: recall@100 on AND, without the reranker
+  gain_reranked: 0.03            # rule 2: the same with the reranker
+  small: {steps: 6, per_step: 8, group: 4, counted: 3000, exam: 40, share: 400, aside: 5, read: 16, least: 2}

@@ -1,0 +1,174 @@
+{
+ "recall@100, guessed": {
+  "AND": {
+   "today": 31.6,
+   "silent": 31.3,
+   "true": 82.9,
+   "published today": 27.9,
+   "published silent": 26.5,
+   "gain, silent": [
+    -0.4,
+    -0.9,
+    0.0
+   ],
+   "gain, true": [
+    51.3,
+    46.6,
+    55.9
+   ],
+   "gain, published silent": [
+    -1.3,
+    -3.1,
+    0.5
+   ],
+   "raised per search word, correct and first 50 wrong": [
+    0.0001,
+    0.0001
+   ]
+  },
+  "ONE": {
+   "today": 77.5,
+   "silent": 78.0,
+   "true": 91.9,
+   "published today": 75.9,
+   "published silent": 74.6,
+   "gain, silent": [
+    0.5,
+    -1.1,
+    2.6
+   ],
+   "gain, true": [
+    14.4,
+    9.2,
+    20.5
+   ],
+   "gain, published silent": [
+    -1.3,
+    -7.0,
+    4.6
+   ],
+   "raised per search word, correct and first 50 wrong": [
+    0.0001,
+    0.0002
+   ]
+  },
+  "OR": {
+   "today": 63.4,
+   "silent": 63.7,
+   "true": 85.5,
+   "published today": 61.0,
+   "published silent": 61.1,
+   "gain, silent": [
+    0.3,
+    -0.5,
+    1.3
+   ],
+   "gain, true": [
+    22.1,
+    16.8,
+    27.8
+   ],
+   "gain, published silent": [
+    0.0,
+    -2.2,
+    2.3
+   ],
+   "raised per search word, correct and first 50 wrong": [
+    0.0001,
+    0.0001
+   ]
+  },
+  "NOT": {
+   "today": 27.6,
+   "silent": 27.6,
+   "true": 74.3,
+   "published today": 19.7,
+   "published silent": 20.6,
+   "gain, silent": [
+    0.0,
+    -0.2,
+    0.3
+   ],
+   "gain, true": [
+    46.7,
+    42.8,
+    50.6
+   ],
+   "gain, published silent": [
+    0.9,
+    -0.1,
+    2.1
+   ],
+   "raised per search word, correct and first 50 wrong": [
+    0.0,
+    0.0
+   ]
+  },
+  "ALL": {
+   "today": 37.5,
+   "silent": 37.4,
+   "true": 80.6,
+   "published today": 32.4,
+   "published silent": 32.1,
+   "gain, silent": [
+    -0.1,
+    -0.3,
+    0.2
+   ],
+   "gain, true": [
+    43.1,
+    40.4,
+    45.9
+   ],
+   "gain, published silent": [
+    -0.3,
+    -1.3,
+    0.8
+   ],
+   "raised per search word, correct and first 50 wrong": [
+    0.0001,
+    0.0001
+   ]
+  }
+ },
+ "beats a document that doesn't say it either": {
+  "AND": {
+   "searches": 260,
+   "pairs": 2053,
+   "silent vectors, all": 93.8,
+   "silent vectors, first 50": 48.7,
+   "what it says, all": 97.4,
+   "what it says, first 50": 45.0
+  },
+  "ONE": {
+   "searches": 41,
+   "pairs": 156,
+   "silent vectors, all": 93.6,
+   "silent vectors, first 50": 46.4,
+   "what it says, all": 99.4,
+   "what it says, first 50": 70.7
+  }
+ },
+ "a deleted word: beats other documents": {
+  "no more than 1 of 15": {
+   "words": 229,
+   "16 silent vectors": 91.6,
+   "the first only": 84.4
+  },
+  "2 to 5": {
+   "words": 986,
+   "16 silent vectors": 94.0,
+   "the first only": 87.0
+  },
+  "6 or more": {
+   "words": 784,
+   "16 silent vectors": 96.7,
+   "the first only": 90.7
+  },
+  "all": {
+   "words": 1999,
+   "16 silent vectors": 94.8,
+   "the first only": 88.1
+  }
+ }
+}

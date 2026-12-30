@@ -1,0 +1,545 @@
+{
+ "AND": {
+  "searches": 150,
+  "1. today": [
+   34.9,
+   29.0,
+   40.8
+  ],
+  "1. new order": [
+   39.1,
+   32.9,
+   45.3
+  ],
+  "1. gain": [
+   4.2,
+   1.3,
+   7.1
+  ],
+  "2. perfect order of the first 100": [
+   51.8,
+   45.4,
+   58.2
+  ],
+  "2. share of the possible gain that was reached": 25.0,
+  "2. searches better, worse, the same": [
+   27,
+   7,
+   116
+  ],
+  "2. searches where no order of the first 100 could be better": 85,
+  "2. gain without the 5 searches that gained most": 1.6,
+  "2. searches with no correct document in the first 20": [
+   39.3,
+   36.7
+  ],
+  "seconds per search, average and longest": [
+   20.2,
+   25.6
+  ],
+  "4. correct above wrong within the first 100": {
+   "today": [
+    79.0,
+    75.1,
+    83.0
+   ],
+   "the model": [
+    80.7,
+    76.7,
+    84.7
+   ],
+   "mixed": [
+    82.4,
+    78.7,
+    86.1
+   ]
+  },
+  "4. the model says yes to": {
+   "correct": 87.6,
+   "wrong": 37.1
+  },
+  "4. yes per search among the first 100, median": 34.5,
+  "6. gain by the weight of the model's place": {
+   "0.1": [
+    0.8,
+    -0.5,
+    2.2
+   ],
+   "0.2": [
+    1.6,
+    -0.0,
+    3.2
+   ],
+   "0.3": [
+    1.9,
+    0.0,
+    3.7
+   ],
+   "0.4": [
+    3.1,
+    0.7,
+    5.5
+   ],
+   "0.5": [
+    4.2,
+    1.3,
+    7.1
+   ],
+   "0.6": [
+    5.1,
+    1.7,
+    8.5
+   ],
+   "0.7": [
+    4.2,
+    0.8,
+    7.6
+   ],
+   "0.8": [
+    4.3,
+    0.5,
+    8.2
+   ],
+   "0.9": [
+    1.6,
+    -2.6,
+    5.9
+   ]
+  },
+  "3. documents": {
+   "correct, says every condition": {
+    "in the first 100": 112,
+    "in the first 20 today": 92,
+    "moved in": 6,
+    "moved out": 4
+   },
+   "wrong, says every condition": {
+    "in the first 100": 932,
+    "in the first 20 today": 346,
+    "moved in": 75,
+    "moved out": 72
+   },
+   "correct, leaves something unsaid": {
+    "in the first 100": 235,
+    "in the first 20 today": 134,
+    "moved in": 25,
+    "moved out": 8
+   },
+   "wrong, leaves something unsaid": {
+    "in the first 100": 13721,
+    "in the first 20 today": 2428,
+    "moved in": 814,
+    "moved out": 836
+   }
+  },
+  "3. correct above wrong within the first 100": {
+   "says every condition, today": [
+    88.6,
+    83.6,
+    93.7
+   ],
+   "says every condition, the model": [
+    85.3,
+    79.2,
+    91.5
+   ],
+   "leaves something unsaid, today": [
+    75.2,
+    70.8,
+    79.7
+   ],
+   "leaves something unsaid, the model": [
+    79.1,
+    74.7,
+    83.6
+   ]
+  }
+ },
+ "NOT": {
+  "searches": 60,
+  "1. today": [
+   22.8,
+   17.7,
+   27.9
+  ],
+  "1. new order": [
+   24.2,
+   19.1,
+   29.4
+  ],
+  "1. gain": [
+   1.5,
+   -2.5,
+   5.4
+  ],
+  "2. perfect order of the first 100": [
+   47.0,
+   39.4,
+   54.6
+  ],
+  "2. share of the possible gain that was reached": 6.0,
+  "2. searches better, worse, the same": [
+   24,
+   11,
+   25
+  ],
+  "2. searches where no order of the first 100 could be better": 9,
+  "2. gain without the 5 searches that gained most": -0.3,
+  "2. searches with no correct document in the first 20": [
+   23.3,
+   18.3
+  ],
+  "seconds per search, average and longest": [
+   19.9,
+   24.9
+  ],
+  "4. correct above wrong within the first 100": {
+   "today": [
+    70.4,
+    66.7,
+    74.1
+   ],
+   "the model": [
+    74.9,
+    70.4,
+    79.3
+   ],
+   "mixed": [
+    75.9,
+    71.9,
+    79.8
+   ]
+  },
+  "4. the model says yes to": {
+   "correct": 91.4,
+   "wrong": 61.4
+  },
+  "4. yes per search among the first 100, median": 66.5,
+  "6. gain by the weight of the model's place": {
+   "0.1": [
+    0.6,
+    -0.6,
+    1.7
+   ],
+   "0.2": [
+    1.8,
+    0.2,
+    3.4
+   ],
+   "0.3": [
+    2.5,
+    1.0,
+    4.0
+   ],
+   "0.4": [
+    3.4,
+    1.5,
+    5.2
+   ],
+   "0.5": [
+    1.5,
+    -2.5,
+    5.4
+   ],
+   "0.6": [
+    1.6,
+    -2.6,
+    5.7
+   ],
+   "0.7": [
+    1.4,
+    -2.7,
+    5.5
+   ],
+   "0.8": [
+    2.1,
+    -2.3,
+    6.5
+   ],
+   "0.9": [
+    1.4,
+    -3.3,
+    6.0
+   ]
+  },
+  "5. the unwanted part": {
+   "correct above wrong ones that say the unwanted part, today": [
+    46,
+    70.8,
+    65.5,
+    76.0
+   ],
+   "correct above wrong ones that say the unwanted part, the model": [
+    46,
+    81.0,
+    75.7,
+    86.3
+   ],
+   "correct above wrong ones that don't, today": [
+    52,
+    70.9,
+    67.1,
+    74.7
+   ],
+   "correct above wrong ones that don't, the model": [
+    52,
+    74.1,
+    69.4,
+    78.8
+   ]
+  },
+  "5. what the model adds to today, in the same searches": {
+   "searches": 45,
+   "against wrong ones that say the unwanted part": [
+    10.2,
+    4.3,
+    16.2
+   ],
+   "against wrong ones that don't": [
+    3.5,
+    -1.0,
+    7.9
+   ],
+   "difference": [
+    6.7,
+    1.9,
+    11.5
+   ]
+  }
+ },
+ "OR": {
+  "searches": 40,
+  "1. today": [
+   47.6,
+   39.6,
+   55.6
+  ],
+  "1. new order": [
+   48.8,
+   41.1,
+   56.4
+  ],
+  "1. gain": [
+   1.2,
+   -2.0,
+   4.3
+  ],
+  "2. perfect order of the first 100": [
+   66.1,
+   58.6,
+   73.5
+  ],
+  "2. share of the possible gain that was reached": 6.3,
+  "2. searches better, worse, the same": [
+   13,
+   12,
+   15
+  ],
+  "2. searches where no order of the first 100 could be better": 6,
+  "2. gain without the 5 searches that gained most": -1.5,
+  "2. searches with no correct document in the first 20": [
+   2.5,
+   2.5
+  ],
+  "seconds per search, average and longest": [
+   19.4,
+   25.5
+  ],
+  "4. correct above wrong within the first 100": {
+   "today": [
+    85.0,
+    80.6,
+    89.5
+   ],
+   "the model": [
+    83.0,
+    79.5,
+    86.6
+   ],
+   "mixed": [
+    86.7,
+    82.9,
+    90.5
+   ]
+  },
+  "4. the model says yes to": {
+   "correct": 67.9,
+   "wrong": 27.5
+  },
+  "4. yes per search among the first 100, median": 21.5,
+  "6. gain by the weight of the model's place": {
+   "0.1": [
+    1.9,
+    0.7,
+    3.2
+   ],
+   "0.2": [
+    2.3,
+    0.1,
+    4.5
+   ],
+   "0.3": [
+    2.1,
+    -0.2,
+    4.4
+   ],
+   "0.4": [
+    1.3,
+    -1.3,
+    4.0
+   ],
+   "0.5": [
+    1.2,
+    -2.0,
+    4.3
+   ],
+   "0.6": [
+    0.2,
+    -3.3,
+    3.8
+   ],
+   "0.7": [
+    -0.7,
+    -4.8,
+    3.3
+   ],
+   "0.8": [
+    -2.1,
+    -7.0,
+    2.8
+   ],
+   "0.9": [
+    -3.2,
+    -8.5,
+    2.0
+   ]
+  }
+ },
+ "ONE": {
+  "searches": 40,
+  "1. today": [
+   66.1,
+   55.9,
+   76.2
+  ],
+  "1. new order": [
+   67.3,
+   57.0,
+   77.6
+  ],
+  "1. gain": [
+   1.3,
+   -2.3,
+   4.8
+  ],
+  "2. perfect order of the first 100": [
+   80.4,
+   71.7,
+   89.1
+  ],
+  "2. share of the possible gain that was reached": 8.8,
+  "2. searches better, worse, the same": [
+   6,
+   4,
+   30
+  ],
+  "2. searches where no order of the first 100 could be better": 22,
+  "2. gain without the 5 searches that gained most": -2.1,
+  "2. searches with no correct document in the first 20": [
+   7.5,
+   7.5
+  ],
+  "seconds per search, average and longest": [
+   18.0,
+   24.7
+  ],
+  "4. correct above wrong within the first 100": {
+   "today": [
+    88.5,
+    83.9,
+    93.2
+   ],
+   "the model": [
+    88.9,
+    84.8,
+    93.0
+   ],
+   "mixed": [
+    90.3,
+    86.3,
+    94.4
+   ]
+  },
+  "4. the model says yes to": {
+   "correct": 96.5,
+   "wrong": 40.7
+  },
+  "4. yes per search among the first 100, median": 34.5,
+  "6. gain by the weight of the model's place": {
+   "0.1": [
+    0.7,
+    -0.8,
+    2.2
+   ],
+   "0.2": [
+    2.7,
+    0.0,
+    5.3
+   ],
+   "0.3": [
+    1.4,
+    -2.0,
+    4.8
+   ],
+   "0.4": [
+    1.9,
+    -1.0,
+    4.8
+   ],
+   "0.5": [
+    1.3,
+    -2.3,
+    4.8
+   ],
+   "0.6": [
+    1.4,
+    -2.5,
+    5.2
+   ],
+   "0.7": [
+    1.5,
+    -2.4,
+    5.4
+   ],
+   "0.8": [
+    1.3,
+    -3.0,
+    5.6
+   ],
+   "0.9": [
+    1.2,
+    -3.5,
+    6.0
+   ]
+  }
+ },
+ "1. step 1 again": {
+  "searches": 120,
+  "whole search": [
+   88.4,
+   85.9,
+   91.0
+  ],
+  "single conditions": [
+   88.8,
+   86.3,
+   91.4
+  ],
+  "change": [
+   -0.4,
+   -1.8,
+   1.0
+  ]
+ },
+ "GPU-hours": 1.79
+}

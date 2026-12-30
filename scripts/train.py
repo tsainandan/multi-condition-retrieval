@@ -119,39 +119,57 @@ class TrainExperiment(WordExperiment):
 
     def _train(self, part, queries, rate, folders):
         """Train for the set number of steps, saving the model at each check. Returns the average losses."""
-        s = self.settings
-        rng = np.random.default_rng([self.config["seed"], part])  # the same documents for every rate
+        order = self._order(len(queries), self.settings["steps"])
+        batches = [[queries[i] for i in picked] for picked in order]
+        # The same documents for every rate.
+        return self._learn(f"part {part} rate {rate}", f"train-{part}-{rate}", batches, rate, folders, part)
+
+    def _order(self, n, steps):
+        return order_of_queries(n, min(self.settings["per_step"], n), steps, self.config["seed"])
+
+    def _learn(self, label, log, batches, rate, folders, draws, model=None, found=None, save_every=None):
+        """One training step per batch of queries, starting from `model` (plain LateOn if not given).
+
+        `folders` get the model at equal distances. `draws` sets which documents are drawn, the wrong ones from
+        `found`. With `save_every`, a stopped training continues from its last saved step.
+        """
+        s, found, steps = self.settings, found or self.found, len(batches)
+        rng = np.random.default_rng([self.config["seed"], draws])
         trainer = WordTrainer(
-            **self.plain,
+            **(model or self.plain),
             device=DEVICE,
             max_tokens=self.limits["max_tokens"],
             rate=rate,
-            steps=s["steps"],
+            steps=steps,
             temperature=s["temperature"],
             token_budget=s["token_budget"],
         )
-        start, losses, average = time.time(), [], []
-        every = s["steps"] // s["checks"]
-        order = order_of_queries(
-            len(queries), min(s["per_step"], len(queries)), s["steps"], self.config["seed"]
-        )
-        for step, picked in enumerate(order, 1):
-            batch = [queries[i] for i in picked]
+        state, done, losses = self.runs / "models" / f"{log}-state.pt", 0, []
+        state.parent.mkdir(exist_ok=True)
+        if save_every and state.exists():
+            saved = trainer.load_state(state)
+            done, losses, rng.bit_generator.state = saved["done"], saved["losses"], saved["random"]
+        start, every = time.time(), steps // len(folders)
+        for step, batch in enumerate(batches[done:], done + 1):
             drawn = [
-                draw({d for d in self.gold[q.id] if d >= 0}, self.found[q.id], s["correct"], s["wrong"], rng)
+                draw({d for d in self.gold[q.id] if d >= 0}, found[q.id], s["correct"], s["wrong"], rng)
                 for q in batch
             ]
             docs = sorted({doc for correct, wrong in drawn for doc in correct + wrong})
             # A document drawn for one query can be correct for another.
             correct = torch.tensor([[doc in self.gold[q.id] for doc in docs] for q in batch], device=DEVICE)
             losses.append(trainer.step([q.text for q in batch], [self.text(doc) for doc in docs], correct))
-            if step % 25 == 0 or step == s["steps"]:
-                average.append(round(float(np.mean(losses[-25:])), 3))
-                print(f"part {part} rate {rate} step {step}: loss {average[-1]}", flush=True)
+            if step % 25 == 0 or step == steps:
+                print(f"{label} step {step}: loss {np.mean(losses[-25:]):.3f}", flush=True)
             if step % every == 0:
                 trainer.model.save_pretrained(folders[step // every - 1])
-        self.log(f"train-{part}-{rate}", seconds=time.time() - start)
-        return average
+            if save_every and step % save_every == 0 and step < steps:
+                trainer.save_state(state, done=step, losses=losses, random=rng.bit_generator.state)
+                self.log(log, seconds=time.time() - start)
+                start = time.time()
+        self.log(log, seconds=time.time() - start)
+        state.unlink(missing_ok=True)
+        return [round(float(np.mean(losses[max(0, i - 25) : i])), 3) for i in [*range(25, steps, 25), steps]]
 
     def _search_pool(self, model, queries):
         """Search only what plain LateOn found for these queries, plus their correct documents."""

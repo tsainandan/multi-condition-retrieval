@@ -12,6 +12,9 @@ from mcr.train import (
     and_searches,
     contrastive_loss,
     draw,
+    grouped_order,
+    mixed_order,
+    or_and_not_searches,
     order_of_queries,
     shares_condition,
     split_by_condition,
@@ -116,3 +119,66 @@ def test_and_searches_with_too_many_correct_documents_are_left_out():
 def test_searches_with_a_known_condition_are_left_out_despite_capitals():
     extra = [one("1", "Birds of Belgium", "p"), one("2", "Films set in Oslo", "q")]
     assert [q.id for q in without_conditions(extra, {"birds of belgium "})] == ["2"]
+
+
+def test_and_searches_are_trained_with_the_searches_they_are_made_of():
+    """Searches 0 to 9 have one condition. Search 10 joins 1 and 2, search 11 joins 2, 3 and 4."""
+    groups = [[1, 2], [2, 3, 4]]
+    steps = grouped_order(10, groups, per_step=8, groups_per_step=2, steps=20, seed=0)
+    assert len(steps) == 20
+    for step in steps:
+        assert len(step) == len(set(step)) == 8
+        assert {10, 11, 1, 2, 3, 4} <= set(step)  # both groups fit into every step
+
+
+def test_every_search_gets_its_turn():
+    groups = [[i, i + 1] for i in range(20)]
+    steps = grouped_order(100, groups, per_step=16, groups_per_step=2, steps=100, seed=1)
+    times = np.bincount([i for step in steps for i in step], minlength=120)
+    assert (times[100:] == 10).all()  # 200 places for 20 joined searches
+    assert times[50:100].min() >= 9 and times[50:100].max() - times[50:100].min() <= 1  # those in no group
+    for step in steps:
+        for joined in (i for i in step if i >= 100):
+            assert set(groups[joined - 100]) <= set(step)
+
+
+def test_the_order_depends_only_on_the_seed():
+    settings = {"per_step": 6, "groups_per_step": 1, "steps": 5}
+    first, again, other = (grouped_order(30, [[0, 1], [4, 5]], **settings, seed=seed) for seed in (3, 3, 4))
+    assert first == again != other
+
+
+def test_groups_that_do_not_fit_are_an_error():
+    with pytest.raises(ValueError):
+        grouped_order(10, [[0, 1, 2]], per_step=3, groups_per_step=1, steps=1, seed=0)
+
+
+def single(name, *titles):
+    return Query(name, name, name, (name,), "ONE", titles, ())
+
+
+def test_or_searches_join_two_lists_and_not_searches_take_one_from_the_other():
+    singles = [single("a", "1", "2", "3", "4"), single("b", "3", "4", "5"), single("c", "8", "9")]
+    ors, nots = or_and_not_searches(singles, least=2, most=20)
+    # c shares no document with the others, so it isn't joined with them.
+    assert [(q.text, q.gold, q.type) for q in ors] == [("a or b", ("1", "2", "3", "4", "5"), "OR")]
+    # "b that are not a" would leave only document 5, and 2 are needed.
+    assert [(q.text, q.gold, q.type) for q in nots] == [("a that are not b", ("1", "2"), "NOT")]
+    assert nots[0].conditions == ("a", "b")
+
+
+def test_not_searches_need_enough_documents_to_leave_out():
+    singles = [single("a", "1", "2", "3", "4"), single("b", "4", "5")]
+    assert or_and_not_searches(singles, least=2, most=20)[1] == []  # only document 4 would be left out
+
+
+def test_or_searches_with_too_many_documents_are_left_out():
+    singles = [single("a", "1", "2", "3"), single("b", "3", "4")]
+    assert or_and_not_searches(singles, least=1, most=3)[0] == []
+
+
+def test_a_mixed_step_takes_the_same_number_from_each_kind():
+    order = mixed_order([5, 3], [2, 1], steps=4, seed=0)
+    # Searches 0 to 4 are of the first kind, 5 to 7 of the second.
+    assert all(sum(i < 5 for i in step) == 2 and sum(i >= 5 for i in step) == 1 for step in order)
+    assert sorted(i for step in order[:3] for i in step if i >= 5) == [5, 6, 7]  # each once before any again

@@ -1,0 +1,13 @@
+{
+ "queries": 90,
+ "recall@100": {
+  "old query, old docs": 0.34510743398901295,
+  "new query, old docs": 0.3442275828460039,
+  "old query, new docs": 0.44023026518640557,
+  "new query, new docs": 0.42908561467771994
+ },
+ "same word before and after": {
+  "documents": 0.9931045919656754,
+  "queries": 0.9534452047612932
+ }
+}

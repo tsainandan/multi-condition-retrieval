@@ -1,0 +1,377 @@
+{
+ "count": {
+  "OR": {
+   "says all, in the part that is read": {
+    "documents": 3646,
+    "share": 54.6,
+    "in the first 100": 85.5,
+    "in LateOn's first 1,000": 94.3
+   },
+   "says all, some only after the cut": {
+    "documents": 454,
+    "share": 6.8,
+    "in the first 100": 55.1,
+    "in LateOn's first 1,000": 78.9
+   },
+   "one unsaid": {
+    "documents": 2582,
+    "share": 38.6,
+    "in the first 100": 45.0,
+    "in LateOn's first 1,000": 72.8
+   }
+  },
+  "ALL": {
+   "says all, in the part that is read": {
+    "documents": 6264,
+    "share": 36.6,
+    "in the first 100": 85.8,
+    "in LateOn's first 1,000": 95.2
+   },
+   "says all, some only after the cut": {
+    "documents": 976,
+    "share": 5.7,
+    "in the first 100": 49.5,
+    "in LateOn's first 1,000": 75.2
+   },
+   "one unsaid": {
+    "documents": 7376,
+    "share": 43.1,
+    "in the first 100": 48.1,
+    "in LateOn's first 1,000": 76.0
+   },
+   "two or more unsaid": {
+    "documents": 2505,
+    "share": 14.6,
+    "in the first 100": 26.3,
+    "in LateOn's first 1,000": 60.0
+   }
+  },
+  "AND-3": {
+   "says all, in the part that is read": {
+    "documents": 32,
+    "share": 3.1,
+    "in the first 100": 90.6,
+    "in LateOn's first 1,000": 96.9
+   },
+   "says all, some only after the cut": {
+    "documents": 37,
+    "share": 3.6,
+    "in the first 100": 59.5,
+    "in LateOn's first 1,000": 86.5
+   },
+   "one unsaid": {
+    "documents": 307,
+    "share": 30.2,
+    "in the first 100": 63.5,
+    "in LateOn's first 1,000": 88.9
+   },
+   "two or more unsaid": {
+    "documents": 640,
+    "share": 63.0,
+    "in the first 100": 33.9,
+    "in LateOn's first 1,000": 67.7
+   }
+  },
+  "AND": {
+   "says all, in the part that is read": {
+    "documents": 224,
+    "share": 9.8,
+    "in the first 100": 94.2,
+    "in LateOn's first 1,000": 99.1
+   },
+   "says all, some only after the cut": {
+    "documents": 104,
+    "share": 4.6,
+    "in the first 100": 63.5,
+    "in LateOn's first 1,000": 89.4
+   },
+   "one unsaid": {
+    "documents": 907,
+    "share": 39.8,
+    "in the first 100": 62.8,
+    "in LateOn's first 1,000": 85.1
+   },
+   "two or more unsaid": {
+    "documents": 1043,
+    "share": 45.8,
+    "in the first 100": 31.5,
+    "in LateOn's first 1,000": 64.8
+   }
+  },
+  "ONE": {
+   "says all, in the part that is read": {
+    "documents": 866,
+    "share": 52.8,
+    "in the first 100": 95.3,
+    "in LateOn's first 1,000": 97.7
+   },
+   "says all, some only after the cut": {
+    "documents": 82,
+    "share": 5.0,
+    "in the first 100": 48.8,
+    "in LateOn's first 1,000": 68.3
+   },
+   "one unsaid": {
+    "documents": 692,
+    "share": 42.2,
+    "in the first 100": 60.0,
+    "in LateOn's first 1,000": 82.1
+   }
+  },
+  "AND-2": {
+   "says all, in the part that is read": {
+    "documents": 192,
+    "share": 15.2,
+    "in the first 100": 94.8,
+    "in LateOn's first 1,000": 99.5
+   },
+   "says all, some only after the cut": {
+    "documents": 67,
+    "share": 5.3,
+    "in the first 100": 65.7,
+    "in LateOn's first 1,000": 91.0
+   },
+   "one unsaid": {
+    "documents": 600,
+    "share": 47.5,
+    "in the first 100": 62.5,
+    "in LateOn's first 1,000": 83.2
+   },
+   "two or more unsaid": {
+    "documents": 403,
+    "share": 31.9,
+    "in the first 100": 27.8,
+    "in LateOn's first 1,000": 60.3
+   }
+  },
+  "NOT": {
+   "says all, in the part that is read": {
+    "documents": 1528,
+    "share": 23.4,
+    "in the first 100": 80.0,
+    "in LateOn's first 1,000": 95.4
+   },
+   "says all, some only after the cut": {
+    "documents": 336,
+    "share": 5.2,
+    "in the first 100": 37.8,
+    "in LateOn's first 1,000": 67.6
+   },
+   "one unsaid": {
+    "documents": 3195,
+    "share": 49.0,
+    "in the first 100": 43.9,
+    "in LateOn's first 1,000": 74.6
+   },
+   "two or more unsaid": {
+    "documents": 1462,
+    "share": 22.4,
+    "in the first 100": 22.6,
+    "in LateOn's first 1,000": 56.6
+   }
+  }
+ },
+ "learn": {
+  "pairs of a condition and a search, part 0": 100,
+  "a correct document beats a wrong one, neither says the condition": {
+   "whole search": 71.5,
+   "condition": 63.6,
+   "condition, tuned": 60.6,
+   "whole + condition": 71.5,
+   "whole + tuned": 73.8
+  },
+  "gain of tuning": {
+   "condition, tuned minus condition": [
+    -3.0,
+    -8.7,
+    2.6
+   ],
+   "whole + tuned minus whole + condition": [
+    2.3,
+    -1.2,
+    5.8
+   ],
+   "whole + tuned minus whole search": [
+    2.3,
+    -0.8,
+    5.5
+   ]
+  }
+ },
+ "unsaid_cases": {
+  "all": 276,
+  "said by at least 40 of 60000 documents": 213
+ },
+ "count, more endings": {
+  "ALL": {
+   "says all, in the part that is read": {
+    "documents": 6724,
+    "share": 39.3,
+    "in the first 100": 84.8,
+    "in LateOn's first 1,000": 94.8
+   },
+   "says all, some only after the cut": {
+    "documents": 1033,
+    "share": 6.0,
+    "in the first 100": 45.6,
+    "in LateOn's first 1,000": 72.9
+   },
+   "one unsaid": {
+    "documents": 7030,
+    "share": 41.1,
+    "in the first 100": 46.8,
+    "in LateOn's first 1,000": 75.3
+   },
+   "two or more unsaid": {
+    "documents": 2334,
+    "share": 13.6,
+    "in the first 100": 25.8,
+    "in LateOn's first 1,000": 59.2
+   }
+  },
+  "OR": {
+   "says all, in the part that is read": {
+    "documents": 3842,
+    "share": 57.5,
+    "in the first 100": 84.5,
+    "in LateOn's first 1,000": 93.6
+   },
+   "says all, some only after the cut": {
+    "documents": 471,
+    "share": 7.0,
+    "in the first 100": 51.8,
+    "in LateOn's first 1,000": 76.4
+   },
+   "one unsaid": {
+    "documents": 2369,
+    "share": 35.5,
+    "in the first 100": 44.0,
+    "in LateOn's first 1,000": 72.5
+   }
+  },
+  "AND": {
+   "says all, in the part that is read": {
+    "documents": 259,
+    "share": 11.4,
+    "in the first 100": 93.4,
+    "in LateOn's first 1,000": 98.8
+   },
+   "says all, some only after the cut": {
+    "documents": 113,
+    "share": 5.0,
+    "in the first 100": 60.2,
+    "in LateOn's first 1,000": 84.1
+   },
+   "one unsaid": {
+    "documents": 917,
+    "share": 40.3,
+    "in the first 100": 61.5,
+    "in LateOn's first 1,000": 85.2
+   },
+   "two or more unsaid": {
+    "documents": 989,
+    "share": 43.4,
+    "in the first 100": 30.5,
+    "in LateOn's first 1,000": 63.8
+   }
+  },
+  "AND-3": {
+   "says all, in the part that is read": {
+    "documents": 41,
+    "share": 4.0,
+    "in the first 100": 87.8,
+    "in LateOn's first 1,000": 97.6
+   },
+   "says all, some only after the cut": {
+    "documents": 37,
+    "share": 3.6,
+    "in the first 100": 64.9,
+    "in LateOn's first 1,000": 83.8
+   },
+   "one unsaid": {
+    "documents": 321,
+    "share": 31.6,
+    "in the first 100": 62.0,
+    "in LateOn's first 1,000": 87.9
+   },
+   "two or more unsaid": {
+    "documents": 617,
+    "share": 60.7,
+    "in the first 100": 33.1,
+    "in LateOn's first 1,000": 67.4
+   }
+  },
+  "ONE": {
+   "says all, in the part that is read": {
+    "documents": 915,
+    "share": 55.8,
+    "in the first 100": 95.0,
+    "in LateOn's first 1,000": 97.8
+   },
+   "says all, some only after the cut": {
+    "documents": 79,
+    "share": 4.8,
+    "in the first 100": 44.3,
+    "in LateOn's first 1,000": 64.6
+   },
+   "one unsaid": {
+    "documents": 646,
+    "share": 39.4,
+    "in the first 100": 58.2,
+    "in LateOn's first 1,000": 81.1
+   }
+  },
+  "AND-2": {
+   "says all, in the part that is read": {
+    "documents": 218,
+    "share": 17.3,
+    "in the first 100": 94.5,
+    "in LateOn's first 1,000": 99.1
+   },
+   "says all, some only after the cut": {
+    "documents": 76,
+    "share": 6.0,
+    "in the first 100": 57.9,
+    "in LateOn's first 1,000": 84.2
+   },
+   "one unsaid": {
+    "documents": 596,
+    "share": 47.2,
+    "in the first 100": 61.2,
+    "in LateOn's first 1,000": 83.7
+   },
+   "two or more unsaid": {
+    "documents": 372,
+    "share": 29.5,
+    "in the first 100": 26.3,
+    "in LateOn's first 1,000": 57.8
+   }
+  },
+  "NOT": {
+   "says all, in the part that is read": {
+    "documents": 1708,
+    "share": 26.2,
+    "in the first 100": 78.9,
+    "in LateOn's first 1,000": 95.1
+   },
+   "says all, some only after the cut": {
+    "documents": 370,
+    "share": 5.7,
+    "in the first 100": 33.5,
+    "in LateOn's first 1,000": 66.8
+   },
+   "one unsaid": {
+    "documents": 3098,
+    "share": 47.5,
+    "in the first 100": 42.3,
+    "in LateOn's first 1,000": 73.4
+   },
+   "two or more unsaid": {
+    "documents": 1345,
+    "share": 20.6,
+    "in the first 100": 22.4,
+    "in LateOn's first 1,000": 55.8
+   }
+  }
+ }
+}

@@ -1,10 +1,8 @@
 # Searching with several conditions
 
-*Draft, not published.*
-
 Searches such as "novels set in Kenya, written by women, that aren't romances" often return documents that meet only some of the conditions. This project tests what helps, on public data and one laptop.
 
-**The short answer:** a word-level search model plus a reranker, both trained on example searches. Splitting the search into its conditions doesn't help.
+**The short answer:** a word-level search model plus a reranker, both trained on example searches. Splitting the search into its conditions doesn't help. What is still missed is mostly documents that never say one of the conditions: our best search finds 94.2% of the correct documents that say all of them, and 31.5% of those that leave out two or more (development searches with *and*).
 
 | On the 1,727 test searches of [QUEST](https://arxiv.org/abs/2305.11694) | Correct documents found in the first 100 results |
 |---|---|
@@ -14,7 +12,7 @@ Searches such as "novels set in Kenya, written by women, that aren't romances" o
 | LateOn, trained on QUEST | 56.0% |
 | **The same, plus a trained reranker** | **64.8%** (63.3 to 66.3) |
 
-Read the table with care: most published scores come from search alone, without a second model that rereads the results. The 49.5% paper doesn't say which of QUEST's searches it used, and our setup may be worth a few points. [ARTICLE.md](ARTICLE.md) explains this, what failed, and the other limits in about five minutes.
+Read the table with care: most published scores come from search alone, without a second model that rereads the results. The 49.5% paper doesn't say which of QUEST's searches it used, and our setup may be worth a few points. [ARTICLE.md](ARTICLE.md) explains this, what failed, and the other limits in about ten minutes.
 
 ## Search your own files
 
@@ -44,7 +42,7 @@ uv run python scripts/download.py                          # QUEST, about 0.4 GB
 uv run python scripts/run.py --config configs/pilot.yaml   # a small run from start to end, about 3 minutes
 ```
 
-The full set took about 76 GPU-hours on an RTX 5070 Laptop (12 GB) and about 250 GB of disk. [REPORT.md](REPORT.md) lists every command in order. Long runs can be stopped and continued. The test set only opens with `--final`.
+The full set took about 106 GPU-hours on an RTX 5070 Laptop (12 GB) and about 250 GB of disk. [REPORT.md](REPORT.md) lists every command in order. Long runs can be stopped and continued. The test set only opens with `--final`.
 
 ## What is where
 
@@ -64,4 +62,4 @@ The code and texts are under the [Apache 2.0 licence](LICENSE). No documents and
 
 - **Data:** [QUEST](https://github.com/google-research/language/tree/master/language/quest) (no licence stated for its data; its texts come from Wikipedia, CC BY-SA 4.0), [ProSearch](https://arxiv.org/abs/2610.41396) (CC BY 4.0) and [LIMIT](https://github.com/google-deepmind/limit) (CC BY 4.0). The scripts download them from their makers.
 - **Models:** [LateOn and DenseOn](https://huggingface.co/lightonai/LateOn), [ettin-reranker](https://huggingface.co/cross-encoder/ettin-reranker-400m-v1), [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) and [Qwen3](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B).
-- **How it was made:** Claude, an AI model by Anthropic, proposed the plans, wrote the code and the texts, and ran the experiments. The project's owner set the goal and approved every step.
+- **How it was made:** Claude, an AI model by Anthropic, proposed the plans, wrote the code and the texts, and ran the experiments. [tsainandan](https://github.com/tsainandan) set the goal and approved every step.
